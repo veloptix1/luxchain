@@ -91,22 +91,22 @@ export default function Home() {
 
   const validateForm = (): boolean => {
     if (!formData.fullName || !formData.email || !formData.phone || !formData.country || !formData.password) {
-      setError("Veuillez remplir tous les champs obligatoires."); return false;
+      setError("Veuillez remplir tous les champs."); return false;
     }
     if (!/^[a-zA-ZÀ-ÿ\s\-]{3,50}$/.test(formData.fullName)) {
-      setError("Le nom contient des caractères invalides."); return false;
+      setError("Nom invalide."); return false;
     }
     if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(formData.email)) {
-      setError("L'adresse e-mail n'est pas valide."); return false;
+      setError("E-mail invalide."); return false;
     }
     if (!/^\+?[0-9\s\-]{8,15}$/.test(formData.phone)) {
-      setError("Le numéro de téléphone n'est pas valide."); return false;
+      setError("Numéro invalide."); return false;
     }
     if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/.test(formData.password)) {
-      setError("Le mot de passe doit contenir 8 caractères, une majuscule, un chiffre et un caractère spécial."); return false;
+      setError("Mot de passe trop faible."); return false;
     }
     if (formData.password !== formData.confirmPassword) {
-      setError("Les mots de passe ne correspondent pas."); return false;
+      setError("Mots de passe différents."); return false;
     }
     setError(""); return true;
   };
@@ -117,90 +117,136 @@ export default function Home() {
     setIsLoading(true);
     setTimeout(() => {
       setIsLoading(false);
-      alert("Compte créé avec succès ! Bienvenue sur LuxChain.");
+      alert("Compte créé avec succès !");
     }, 1500);
   };
 
   return (
-    <div className="min-h-screen relative flex items-center justify-center p-4 bg-white overflow-hidden">
-      {/* FOND ANIMÉ MULTICOLORE (Vert, Rouge, Or, Bleu Ciel) */}
-      <div className="absolute inset-0 z-0 opacity-40">
-        <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob" style={{ backgroundColor: '#10b981' }}></div>
-        <div className="absolute top-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000" style={{ backgroundColor: '#ef4444' }}></div>
-        <div className="absolute bottom-[-20%] left-[20%] w-[50vw] h-[50vw] rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-4000" style={{ backgroundColor: '#f59e0b' }}></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-6000" style={{ backgroundColor: '#0ea5e9' }}></div>
-      </div>
+    <div className="min-h-screen relative flex items-center justify-center p-4 bg-[#09090b] overflow-hidden selection:bg-amber-500/30">
+      
+      {/* ORBES LUMINEUX (Effet premium en arrière-plan) */}
+      <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-emerald-500/20 rounded-full blur-[100px]"></div>
+      <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-red-500/20 rounded-full blur-[100px]"></div>
+      <div className="absolute top-[30%] right-[10%] w-64 h-64 bg-sky-500/20 rounded-full blur-[100px]"></div>
+      <div className="absolute bottom-[20%] left-[20%] w-72 h-72 bg-amber-500/20 rounded-full blur-[100px]"></div>
 
-      <div className="w-full max-w-[420px] bg-white/80 backdrop-blur-2xl border border-white/50 shadow-2xl rounded-[40px] overflow-hidden relative p-8 min-h-[700px] flex flex-col z-10">
+      {/* CONTENEUR PRINCIPAL (Effet verre noir) */}
+      <div className="w-full max-w-[400px] bg-[#121215]/80 backdrop-blur-3xl border border-white/10 shadow-[0_0_50px_-12px_rgba(0,0,0,0.8)] rounded-[40px] overflow-hidden relative p-6 h-[800px] max-h-[90vh] flex flex-col z-10">
         
-        {/* ONBOARDING */}
+        {/* ONBOARDING PREMIUM */}
         {step < 4 && (
-          <div className="flex flex-col h-full flex-1 items-center justify-center animate-in fade-in zoom-in duration-500">
-            <div className="w-28 h-28 rounded-[32px] flex items-center justify-center text-5xl mb-8 shadow-2xl transform rotate-3 hover:rotate-0 transition-transform" style={{ background: 'linear-gradient(135deg, #10b981, #ef4444, #f59e0b)' }}>
-              {step === 1 ? "🌍" : step === 2 ? "💸" : "🛡️"}
+          <div className="flex flex-col h-full flex-1 relative">
+            
+            {/* Zone de texte animée */}
+            <div key={step} className="flex-1 flex flex-col items-center justify-center animate-in fade-in zoom-in slide-in-from-bottom-4 duration-500 ease-out">
+              
+              <div className="relative mb-12">
+                <div className="absolute inset-0 blur-2xl opacity-50" style={{ background: step === 1 ? '#10b981' : step === 2 ? '#0ea5e9' : '#f59e0b' }}></div>
+                <div className="w-28 h-28 rounded-3xl flex items-center justify-center text-6xl shadow-2xl border border-white/20 relative z-10" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05))' }}>
+                  {step === 1 ? "🌍" : step === 2 ? "💸" : "🛡️"}
+                </div>
+              </div>
+
+              <h1 className="text-3xl font-black text-center text-white mb-4 tracking-tight">
+                {step === 1 ? "Bienvenue sur LuxChain" : step === 2 ? "Transactions en Dollars" : "Sécurité Inégalée"}
+              </h1>
+              <p className="text-center text-slate-400 text-sm leading-relaxed max-w-[80%]">
+                {step === 1 && "La plateforme qui connecte l'Afrique aux marchés mondiaux. Rejoignez l'élite financière."}
+                {step === 2 && "Envoyez, recevez et gérez vos fonds en USD avec une transparence totale."}
+                {step === 3 && "Vos données sont protégées par un chiffrement de niveau bancaire."}
+              </p>
             </div>
-            <h1 className="text-4xl font-black text-center mb-4 text-transparent bg-clip-text" style={{ backgroundImage: 'linear-gradient(to right, #0ea5e9, #10b981)' }}>
-              {step === 1 ? "LuxChain" : step === 2 ? "USD & Afrique" : "Sécurité"}
-            </h1>
-            <p className="text-center text-slate-600 font-medium mb-10 leading-relaxed text-lg">
-              {step === 1 && "Connectez l'Afrique aux marchés mondiaux en quelques secondes."}
-              {step === 2 && "Transactions en Dollars, transferts rapides et taux transparents."}
-              {step === 3 && "Vos données et vos fonds sont chiffrés avec la technologie militaire."}
-            </p>
-            <button onClick={() => setStep(step + 1)} className="w-full py-4 rounded-2xl text-white font-bold text-lg shadow-xl shadow-emerald-500/30 transition-transform active:scale-95" style={{ background: 'linear-gradient(135deg, #10b981, #0ea5e9)' }}>
-              Continuer
-            </button>
-            <button onClick={() => setStep(4)} className="mt-6 text-slate-500 font-bold hover:text-slate-800 transition-colors">Passer l'introduction</button>
+
+            {/* Contrôles en bas */}
+            <div className="mt-auto">
+              <div className="flex gap-2 justify-center mb-8">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className={`h-1.5 rounded-full transition-all duration-300 ${step === i ? 'w-8 bg-amber-500' : 'w-2 bg-white/20'}`}></div>
+                ))}
+              </div>
+              
+              <button 
+                onClick={() => setStep(step + 1)} 
+                className="w-full py-4 rounded-2xl text-black font-bold text-lg shadow-[0_0_20px_rgba(245,158,11,0.4)] transition-all active:scale-95"
+                style={{ background: 'linear-gradient(90deg, #f59e0b, #fbbf24)' }}
+              >
+                Continuer
+              </button>
+              <button onClick={() => setStep(4)} className="w-full mt-4 py-2 text-slate-500 font-semibold text-sm hover:text-white transition-colors">
+                Passer l'introduction
+              </button>
+            </div>
           </div>
         )}
 
-        {/* INSCRIPTION */}
+        {/* FORMULAIRE D'INSCRIPTION PREMIUM */}
         {step === 4 && (
-          <div className="flex flex-col h-full flex-1 animate-in slide-in-from-right duration-500 overflow-y-auto pr-2 custom-scrollbar">
-            <div className="flex items-center gap-3 mb-8">
-              <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-white font-black text-2xl shadow-lg" style={{ background: 'linear-gradient(135deg, #f59e0b, #ef4444)' }}>L</div>
-              <div>
-                <h2 className="text-2xl font-black text-slate-900 leading-none">LuxChain</h2>
-                <span className="text-xs font-bold text-amber-500 uppercase tracking-wider">Rejoignez-nous</span>
-              </div>
+          <div className="flex flex-col h-full animate-in slide-in-from-right-8 duration-500 overflow-y-auto custom-scrollbar pr-2">
+            
+            <div className="flex flex-col items-center mb-8 mt-4">
+              <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-white font-black text-3xl shadow-[0_0_20px_rgba(16,185,129,0.3)] mb-4" style={{ background: 'linear-gradient(135deg, #10b981, #0ea5e9)' }}>L</div>
+              <h2 className="text-2xl font-bold text-white">Créer un compte</h2>
             </div>
             
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-              <input name="fullName" type="text" placeholder="Nom complet" required onChange={handleChange} className="w-full p-4 bg-slate-50 rounded-2xl border-2 border-slate-200 outline-none focus:border-amber-400 focus:bg-white focus:ring-4 focus:ring-amber-400/20 transition-all text-slate-800 placeholder-slate-400 font-medium" />
-              <input name="email" type="email" placeholder="Adresse e-mail" required onChange={handleChange} className="w-full p-4 bg-slate-50 rounded-2xl border-2 border-slate-200 outline-none focus:border-amber-400 focus:bg-white focus:ring-4 focus:ring-amber-400/20 transition-all text-slate-800 placeholder-slate-400 font-medium" />
-              <input name="phone" type="tel" placeholder="Numéro de téléphone" required onChange={handleChange} className="w-full p-4 bg-slate-50 rounded-2xl border-2 border-slate-200 outline-none focus:border-amber-400 focus:bg-white focus:ring-4 focus:ring-amber-400/20 transition-all text-slate-800 placeholder-slate-400 font-medium" />
               
-              {/* SELECTEUR DE PAYS CUSTOMISÉ */}
               <div className="relative">
-                <button type="button" onClick={() => setShowCountry(!showCountry)} className="w-full p-4 bg-slate-50 rounded-2xl border-2 border-slate-200 outline-none focus:border-amber-400 transition-all text-left flex justify-between items-center">
-                  <span className={formData.country ? "text-slate-800 font-medium" : "text-slate-400 font-medium"}>
+                <input name="fullName" type="text" placeholder="Nom complet" required onChange={handleChange} className="w-full p-4 bg-white/5 rounded-2xl border border-white/10 outline-none focus:border-emerald-500/50 focus:bg-white/10 transition-all text-white placeholder-slate-500 text-sm" />
+              </div>
+
+              <div className="relative">
+                <input name="email" type="email" placeholder="Adresse e-mail" required onChange={handleChange} className="w-full p-4 bg-white/5 rounded-2xl border border-white/10 outline-none focus:border-sky-500/50 focus:bg-white/10 transition-all text-white placeholder-slate-500 text-sm" />
+              </div>
+
+              <div className="relative">
+                <input name="phone" type="tel" placeholder="Numéro de téléphone" required onChange={handleChange} className="w-full p-4 bg-white/5 rounded-2xl border border-white/10 outline-none focus:border-sky-500/50 focus:bg-white/10 transition-all text-white placeholder-slate-500 text-sm" />
+              </div>
+              
+              {/* SELECTEUR DE PAYS */}
+              <div className="relative">
+                <button type="button" onClick={() => setShowCountry(!showCountry)} className={`w-full p-4 bg-white/5 rounded-2xl border ${showCountry ? 'border-amber-500/50' : 'border-white/10'} outline-none transition-all text-left flex justify-between items-center`}>
+                  <span className={formData.country ? "text-white text-sm" : "text-slate-500 text-sm"}>
                     {formData.country || "Sélectionnez votre pays"}
                   </span>
-                  <span className="text-slate-400">▼</span>
+                  <span className={`text-slate-500 text-xs transition-transform ${showCountry ? 'rotate-180' : ''}`}>▼</span>
                 </button>
                 {showCountry && (
-                  <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-slate-100 rounded-2xl shadow-2xl max-h-60 overflow-y-auto z-50">
+                  <div className="absolute top-full left-0 right-0 mt-2 bg-[#1c1c21] border border-white/10 rounded-2xl shadow-2xl max-h-52 overflow-y-auto z-50 custom-scrollbar">
                     {AFRICAN_COUNTRIES.map((c) => (
-                      <button key={c.code} type="button" onClick={() => selectCountry(c.name)} className="w-full p-4 text-left hover:bg-slate-50 flex items-center gap-3 border-b border-slate-50 last:border-0">
-                        <span className="text-2xl">{c.flag}</span>
-                        <span className="font-medium text-slate-700">{c.name}</span>
-                        <span className="ml-auto text-sm text-slate-400 font-bold">{c.dial}</span>
+                      <button key={c.code} type="button" onClick={() => selectCountry(c.name)} className="w-full p-3 text-left hover:bg-white/5 flex items-center gap-3 border-b border-white/5 last:border-0 transition-colors">
+                        <span className="text-xl">{c.flag}</span>
+                        <span className="font-medium text-slate-300 text-sm">{c.name}</span>
+                        <span className="ml-auto text-xs text-slate-500 font-bold">{c.dial}</span>
                       </button>
                     ))}
                   </div>
                 )}
               </div>
 
-              <input name="password" type="password" placeholder="Mot de passe (8+ car., 1 Maj, 1 Chiffre, 1 Spé)" required onChange={handleChange} className="w-full p-4 bg-slate-50 rounded-2xl border-2 border-slate-200 outline-none focus:border-amber-400 focus:bg-white focus:ring-4 focus:ring-amber-400/20 transition-all text-slate-800 placeholder-slate-400 font-medium text-sm" />
-              <input name="confirmPassword" type="password" placeholder="Répétez le mot de passe" required onChange={handleChange} className="w-full p-4 bg-slate-50 rounded-2xl border-2 border-slate-200 outline-none focus:border-amber-400 focus:bg-white focus:ring-4 focus:ring-amber-400/20 transition-all text-slate-800 placeholder-slate-400 font-medium" />
-              <input name="refCode" type="text" placeholder="Code de parrainage (optionnel)" maxLength={15} onChange={handleChange} className="w-full p-4 bg-slate-50 rounded-2xl border-2 border-slate-200 outline-none focus:border-amber-400 focus:bg-white focus:ring-4 focus:ring-amber-400/20 transition-all text-slate-800 placeholder-slate-400 font-medium" />
+              <div className="relative">
+                <input name="password" type="password" placeholder="Mot de passe (8+ car., Maj, Chiffre)" required onChange={handleChange} className="w-full p-4 bg-white/5 rounded-2xl border border-white/10 outline-none focus:border-amber-500/50 focus:bg-white/10 transition-all text-white placeholder-slate-500 text-sm" />
+              </div>
+              
+              <div className="relative">
+                <input name="confirmPassword" type="password" placeholder="Confirmez le mot de passe" required onChange={handleChange} className="w-full p-4 bg-white/5 rounded-2xl border border-white/10 outline-none focus:border-amber-500/50 focus:bg-white/10 transition-all text-white placeholder-slate-500 text-sm" />
+              </div>
 
-              {error && <div className="text-red-500 text-sm text-center font-bold bg-red-50 p-3 rounded-xl border border-red-100">{error}</div>}
+              <div className="relative">
+                <input name="refCode" type="text" placeholder="Code de parrainage (Optionnel)" maxLength={15} onChange={handleChange} className="w-full p-4 bg-white/5 rounded-2xl border border-white/10 outline-none focus:border-red-500/50 focus:bg-white/10 transition-all text-white placeholder-slate-500 text-sm" />
+              </div>
 
-              <button type="submit" disabled={isLoading} className="w-full py-4 mt-2 rounded-2xl text-white font-bold text-lg shadow-xl shadow-sky-500/30 transition-transform active:scale-95 disabled:opacity-70" style={{ background: 'linear-gradient(135deg, #0ea5e9, #10b981)' }}>
-                {isLoading ? "Création..." : "Créer mon compte"}
+              {error && <div className="text-red-400 text-xs text-center font-bold bg-red-500/10 p-3 rounded-xl border border-red-500/20">{error}</div>}
+
+              <button type="submit" disabled={isLoading} className="w-full py-4 mt-2 rounded-2xl text-white font-bold text-lg shadow-[0_0_20px_rgba(14,165,233,0.3)] transition-all active:scale-95 disabled:opacity-50" style={{ background: 'linear-gradient(90deg, #0ea5e9, #3b82f6)' }}>
+                {isLoading ? "Création en cours..." : "S'inscrire"}
               </button>
             </form>
+            
+            <div className="mt-auto pt-6 text-center">
+              <p className="text-[10px] text-slate-500">
+                En continuant, vous acceptez nos <a href="#" className="text-sky-400 hover:text-sky-300">Conditions</a> et notre <a href="#" className="text-sky-400 hover:text-sky-300">Politique</a>.
+              </p>
+            </div>
           </div>
         )}
       </div>
