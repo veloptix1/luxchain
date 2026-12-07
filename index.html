@@ -2,900 +2,646 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>LuxChain — Créer un compte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
 
   :root {
-    --sky-50: #f0f9ff;
-    --sky-100: #e0f2fe;
-    --sky-200: #bae6fd;
-    --sky-300: #7dd3fc;
-    --sky-400: #38bdf8;
-    --sky-500: #0ea5e9;
-    --sky-600: #0284c7;
-    --sky-700: #0369a1;
+    --sky: #0ea5e9;
+    --sky-light: #e0f2fe;
+    --sky-deep: #0369a1;
+    --gold: #f59e0b;
+    --gold-light: #fef3c7;
+    --green: #10b981;
+    --green-light: #d1fae5;
+    --red: #ef4444;
+    --red-light: #fee2e2;
     --white: #ffffff;
-    --ink: #0c2d48;
-    --ink-soft: #3d5a72;
-    --line: #d6ecfa;
-    --ok: #0f9d76;
-    --err: #e05561;
+    --ink: #0f172a;
+    --ink-soft: #475569;
+    --line: #e2e8f0;
   }
 
-  html, body { height: 100%; }
+  html, body {
+    height: 100%;
+    overflow: hidden; /* Empêche le scroll global */
+  }
 
   body {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 28px 16px;
-    background:
-      radial-gradient(1100px 620px at 12% -10%, #e6f6ff 0%, transparent 60%),
-      radial-gradient(900px 560px at 92% 110%, #d3ecfd 0%, transparent 62%),
-      linear-gradient(158deg, #f4fbff 0%, #e9f6ff 46%, #ddf0fe 100%);
+    background-color: #f0f9ff;
+    background-image: 
+      radial-gradient(circle at 10% 10%, rgba(14,165,233,0.15) 0%, transparent 40%),
+      radial-gradient(circle at 90% 90%, rgba(245,158,11,0.1) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(16,185,129,0.05) 0%, transparent 50%);
     color: var(--ink);
-    position: relative;
-    overflow-x: hidden;
-  }
-
-  /* --- Décor : halos & vagues lumineuses --- */
-  .aurora {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(90px);
-    pointer-events: none;
-    z-index: 0;
-  }
-  .aurora.a1 { width: 520px; height: 520px; top: -180px; left: -140px; background: rgba(56,189,248,.38); animation: drift 18s ease-in-out infinite alternate; }
-  .aurora.a2 { width: 460px; height: 460px; bottom: -170px; right: -120px; background: rgba(125,211,252,.42); animation: drift 22s ease-in-out infinite alternate-reverse; }
-  .aurora.a3 { width: 320px; height: 320px; top: 40%; left: 55%; background: rgba(255,255,255,.85); filter: blur(70px); animation: drift 26s ease-in-out infinite alternate; }
-
-  @keyframes drift {
-    0%   { transform: translate(0,0) scale(1); }
-    100% { transform: translate(40px,-30px) scale(1.12); }
-  }
-
-  .grid-veil {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-image:
-      linear-gradient(rgba(14,165,233,.055) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(14,165,233,.055) 1px, transparent 1px);
-    background-size: 46px 46px;
-    mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 78%);
-    -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 78%);
-  }
-
-  /* --- Carte --- */
-  .card {
-    position: relative;
-    z-index: 5;
-    width: 452px;
-    max-width: 100%;
-    max-height: calc(100vh - 56px);
-    overflow-y: auto;
-    padding: 42px 38px 34px;
-    border-radius: 34px;
-    background: linear-gradient(180deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.88) 100%);
-    border: 1px solid rgba(255,255,255,.95);
-    box-shadow:
-      0 0 0 1px rgba(14,165,233,.08),
-      0 30px 70px -22px rgba(3,105,161,.30),
-      0 12px 28px -14px rgba(3,105,161,.18),
-      inset 0 1px 0 #fff;
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    animation: cardEnter .9s cubic-bezier(.16,1,.3,1) both;
-  }
-
-  .card::-webkit-scrollbar { width: 7px; }
-  .card::-webkit-scrollbar-track { background: transparent; }
-  .card::-webkit-scrollbar-thumb { background: var(--sky-200); border-radius: 8px; }
-  .card::-webkit-scrollbar-thumb:hover { background: var(--sky-300); }
-
-  @keyframes cardEnter {
-    from { opacity: 0; transform: translateY(34px) scale(.965); filter: blur(10px); }
-    to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-  }
-
-  /* --- En-tête --- */
-  .brand {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    margin-bottom: 6px;
-    animation: rise .8s .12s both;
+    position: relative;
   }
 
-  .brand-badge {
-    width: 46px; height: 46px;
-    display: grid; place-items: center;
-    border-radius: 15px;
-    background: linear-gradient(150deg, var(--sky-400), var(--sky-600));
-    box-shadow: 0 10px 22px -8px rgba(2,132,199,.65), inset 0 1px 0 rgba(255,255,255,.55);
-    flex: 0 0 auto;
+  /* Ligne décorative supérieure (Rouge feu / Or / Vert) */
+  .top-accent {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--red), var(--gold), var(--green), var(--sky));
+    z-index: 50;
   }
-  .brand-badge svg { width: 24px; height: 24px; stroke: #fff; }
 
-  .brand-name {
-    font-size: 1.82rem;
-    font-weight: 800;
-    letter-spacing: .5px;
-    color: var(--sky-700);
-    line-height: 1;
+  /* Conteneur Principal */
+  .app-container {
+    width: 100%;
+    max-width: 420px;
+    height: 100vh;
+    max-height: 850px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 10;
   }
-  .brand-name span { color: var(--sky-400); }
 
-  .tagline {
+  /* Carte (Scrollable uniquement à l'intérieur) */
+  .card {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 32px;
+    box-shadow: 0 20px 40px -10px rgba(3, 105, 161, 0.15), inset 0 1px 0 #fff;
+    margin: 16px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Important pour ne pas que le select déborde n'importe où */
+    position: relative;
+  }
+
+  /* En-tête de la carte */
+  .card-header {
+    padding: 32px 32px 20px;
     text-align: center;
-    font-size: .78rem;
+    flex-shrink: 0;
+  }
+
+  .logo-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--sky), var(--sky-deep));
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 8px 16px -4px rgba(14,165,233,0.4);
+  }
+  .logo-icon svg { width: 22px; height: 22px; stroke: #fff; stroke-width: 2.5; }
+
+  .logo-text {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--sky-deep);
+  }
+  .logo-text span { color: var(--sky); }
+
+  .subtitle {
+    font-size: 0.8rem;
     font-weight: 600;
-    letter-spacing: .18em;
+    letter-spacing: 1px;
     text-transform: uppercase;
     color: var(--ink-soft);
-    opacity: .72;
-    margin-bottom: 30px;
-    animation: rise .8s .2s both;
+    margin-top: 4px;
   }
 
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(14px); }
-    to   { opacity: 1; transform: translateY(0); }
+  /* Zone de défilement du formulaire */
+  .form-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 32px 32px;
+    /* Scrollbar propre */
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
   }
+  .form-scroll::-webkit-scrollbar { width: 5px; }
+  .form-scroll::-webkit-scrollbar-thumb { background: var(--line); border-radius: 10px; }
 
-  /* --- Champs --- */
-  .field {
+  /* Champs de saisie */
+  .input-group {
     position: relative;
-    margin-bottom: 15px;
-    animation: rise .7s both;
+    margin-bottom: 14px;
   }
-  .field:nth-of-type(1) { animation-delay: .26s; }
-  .field:nth-of-type(2) { animation-delay: .32s; }
-  .field:nth-of-type(3) { animation-delay: .38s; }
-  .field:nth-of-type(4) { animation-delay: .44s; }
-  .field:nth-of-type(5) { animation-delay: .50s; }
-  .field:nth-of-type(6) { animation-delay: .56s; }
 
-  .field input {
+  .input-group input {
     width: 100%;
-    height: 54px;
-    padding: 0 18px 0 50px;
-    border-radius: 16px;
-    border: 1.6px solid var(--line);
+    height: 52px;
+    padding: 0 16px 0 48px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
     background: var(--white);
     color: var(--ink);
-    font-size: .95rem;
+    font-size: 0.95rem;
     font-weight: 500;
     outline: none;
-    transition: border-color .25s, box-shadow .25s, background .25s, transform .18s;
+    transition: all 0.2s;
+  }
+  .input-group input::placeholder { color: #94a3b8; font-weight: 400; }
+  
+  .input-group input:focus {
+    border-color: var(--sky);
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.12);
   }
 
-  .field input::placeholder {
-    color: #9fb8ca;
-    font-weight: 400;
-  }
-
-  .field input:hover { border-color: var(--sky-200); }
-
-  .field input:focus {
-    border-color: var(--sky-400);
-    background: var(--sky-50);
-    box-shadow: 0 0 0 4px rgba(56,189,248,.16), 0 8px 20px -12px rgba(2,132,199,.5);
-  }
-
-  .field .ico {
+  .input-icon {
     position: absolute;
-    left: 17px;
+    left: 16px;
     top: 50%;
     transform: translateY(-50%);
-    width: 19px; height: 19px;
-    stroke: #a8c3d6;
-    transition: stroke .25s;
+    width: 20px; height: 20px;
+    stroke: #94a3b8;
+    transition: stroke 0.2s;
     pointer-events: none;
   }
-  .field input:focus ~ .ico { stroke: var(--sky-500); }
+  .input-group input:focus ~ .input-icon { stroke: var(--sky); }
 
-  /* Champ mot de passe : bouton oeil */
-  .toggle-eye {
+  /* Bouton oeil */
+  .eye-btn {
     position: absolute;
     right: 12px; top: 50%;
     transform: translateY(-50%);
-    width: 34px; height: 34px;
+    width: 32px; height: 32px;
     display: grid; place-items: center;
-    border: none;
-    border-radius: 10px;
-    background: transparent;
-    cursor: pointer;
-    transition: background .2s;
+    background: none; border: none;
+    cursor: pointer; border-radius: 8px;
+    transition: background 0.2s;
   }
-  .toggle-eye:hover { background: var(--sky-100); }
-  .toggle-eye svg { width: 18px; height: 18px; stroke: var(--ink-soft); }
+  .eye-btn:hover { background: var(--sky-light); }
+  .eye-btn svg { width: 18px; height: 18px; stroke: var(--ink-soft); }
 
-  /* Jauge mot de passe */
-  .pw-meter {
-    display: flex;
-    gap: 5px;
-    margin: -7px 2px 14px;
-    height: 4px;
-  }
-  .pw-meter i {
-    flex: 1;
-    border-radius: 4px;
-    background: var(--sky-100);
-    transition: background .3s;
-  }
-  .pw-meter.s1 i:nth-child(1) { background: var(--err); }
-  .pw-meter.s2 i:nth-child(-n+2) { background: #f2a93b; }
-  .pw-meter.s3 i:nth-child(-n+3) { background: var(--sky-400); }
-  .pw-meter.s4 i { background: var(--ok); }
-
-  /* --- Sélecteur de pays --- */
-  .country-block { margin-bottom: 15px; animation: rise .7s .62s both; }
-
+  /* Selecteur de pays (Bouton déclencheur) */
   .country-trigger {
     width: 100%;
-    height: 54px;
+    height: 52px;
     padding: 0 16px 0 14px;
     display: flex;
     align-items: center;
-    gap: 11px;
-    border-radius: 16px;
-    border: 1.6px solid var(--line);
+    gap: 10px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
     background: var(--white);
     cursor: pointer;
+    transition: all 0.2s;
     text-align: left;
-    transition: border-color .25s, box-shadow .25s, background .25s;
   }
-  .country-trigger:hover { border-color: var(--sky-200); }
-  .country-trigger:focus-visible,
-  .country-trigger.open {
-    border-color: var(--sky-400);
-    background: var(--sky-50);
-    box-shadow: 0 0 0 4px rgba(56,189,248,.16);
-    outline: none;
-  }
+  .country-trigger:focus, .country-trigger:hover { border-color: var(--sky); }
+  
+  .flag { font-size: 1.3rem; line-height: 1; }
+  .c-label { flex: 1; font-size: 0.95rem; color: var(--ink); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .c-label.ph { color: #94a3b8; font-weight: 400; }
+  .c-code { font-size: 0.75rem; font-weight: 700; color: var(--sky-deep); background: var(--sky-light); padding: 2px 8px; border-radius: 6px; }
+  .c-code:empty { display: none; }
+  
+  .chev { width: 18px; height: 18px; stroke: #94a3b8; transition: transform 0.3s; }
 
-  .flag {
-    font-size: 1.42rem;
-    line-height: 1;
-    flex: 0 0 auto;
-    filter: drop-shadow(0 1px 1px rgba(0,0,0,.12));
-  }
-
-  .c-label {
-    flex: 1;
-    font-size: .95rem;
-    font-weight: 500;
-    color: var(--ink);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .c-label.ph { color: #9fb8ca; font-weight: 400; }
-
-  .c-code {
-    font-size: .78rem;
+  /* Bouton de soumission */
+  .btn {
+    width: 100%;
+    height: 54px;
+    margin-top: 10px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(135deg, var(--sky), var(--sky-deep));
+    color: var(--white);
+    font-size: 1rem;
     font-weight: 700;
-    letter-spacing: .06em;
-    color: var(--sky-600);
-    background: var(--sky-100);
-    padding: 4px 9px;
-    border-radius: 8px;
-    flex: 0 0 auto;
-  }
-
-  .chev {
-    width: 16px; height: 16px;
-    stroke: var(--ink-soft);
-    flex: 0 0 auto;
-    transition: transform .3s;
-  }
-  .country-trigger.open .chev { transform: rotate(180deg); }
-
-  /* Panneau déroulant */
-  .country-panel {
-    position: absolute;
-    left: 0; right: 0;
-    z-index: 60;
-    margin-top: 8px;
-    border-radius: 20px;
-    background: var(--white);
-    border: 1.5px solid var(--sky-100);
-    box-shadow: 0 26px 60px -18px rgba(3,105,161,.35), 0 8px 20px -10px rgba(3,105,161,.2);
+    cursor: pointer;
+    box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
     overflow: hidden;
-    opacity: 0;
-    transform: translateY(-10px) scale(.985);
-    pointer-events: none;
-    transition: opacity .24s, transform .24s;
   }
-  .country-panel.open {
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -6px rgba(2, 132, 199, 0.6); }
+  .btn:active { transform: translateY(0); }
+  
+  /* Lien en bas */
+  .footer-link {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-top: 20px;
+    padding-bottom: 10px;
+  }
+  .footer-link a { color: var(--sky); font-weight: 700; text-decoration: none; }
+
+  /* Messages d'erreur/succès */
+  .msg {
+    display: none;
+    margin-bottom: 14px;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  .msg.error { display: block; background: var(--red-light); color: var(--red); border: 1px solid #fecaca; }
+  .msg.ok { display: block; background: var(--green-light); color: var(--green); border: 1px solid #a7f3d0; }
+
+  /* =========================================
+     MODALE SÉLECTEUR DE PAYS (Overlay complet)
+     ========================================= */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 100;
+    display: flex;
+    align-items: flex-end; /* Mobile : glisse depuis le bas */
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .modal-overlay.open {
     opacity: 1;
-    transform: translateY(0) scale(1);
     pointer-events: auto;
   }
 
-  .cp-search {
-    padding: 12px 12px 8px;
-    border-bottom: 1px solid var(--sky-50);
-    position: sticky;
-    top: 0;
+  @media (min-width: 480px) {
+    .modal-overlay { align-items: center; } /* Desktop : centré */
+  }
+
+  .country-modal {
     background: var(--white);
-    z-index: 2;
-  }
-  .cp-search input {
     width: 100%;
-    height: 42px;
-    padding: 0 14px 0 38px;
-    border-radius: 12px;
-    border: 1.5px solid var(--sky-100);
-    background: var(--sky-50);
-    font-size: .88rem;
-    color: var(--ink);
-    outline: none;
-    transition: border-color .2s, box-shadow .2s;
+    max-width: 420px;
+    max-height: 80vh;
+    border-radius: 24px 24px 0 0;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.1);
   }
-  .cp-search input::placeholder { color: #9fb8ca; }
-  .cp-search input:focus {
-    border-color: var(--sky-300);
-    box-shadow: 0 0 0 3px rgba(56,189,248,.15);
+  @media (min-width: 480px) {
+    .country-modal { border-radius: 24px; transform: translateY(20px) scale(0.95); }
   }
-  .cp-search .s-ico {
-    position: absolute;
-    left: 24px; top: 50%;
-    transform: translateY(-50%);
-    width: 16px; height: 16px;
-    stroke: var(--sky-400);
-    pointer-events: none;
-    margin-top: 2px;
+  
+  .modal-overlay.open .country-modal {
+    transform: translateY(0) scale(1);
   }
 
-  .cp-list {
-    max-height: 258px;
-    overflow-y: auto;
-    padding: 6px;
-    scroll-behavior: smooth;
-  }
-  .cp-list::-webkit-scrollbar { width: 7px; }
-  .cp-list::-webkit-scrollbar-thumb { background: var(--sky-200); border-radius: 8px; }
-  .cp-list::-webkit-scrollbar-thumb:hover { background: var(--sky-300); }
-
-  .cp-item {
+  .modal-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--line);
     display: flex;
     align-items: center;
-    gap: 11px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: background .16s;
-    border: none;
-    background: transparent;
-    width: 100%;
-    text-align: left;
-    font-size: .9rem;
-    font-weight: 500;
-    color: var(--ink);
-    font-family: inherit;
+    justify-content: space-between;
+    flex-shrink: 0;
   }
-  .cp-item:hover, .cp-item.hl { background: var(--sky-50); }
-  .cp-item[aria-selected="true"] {
-    background: var(--sky-100);
-    font-weight: 700;
-    color: var(--sky-700);
-  }
-  .cp-item .flag { font-size: 1.3rem; }
-  .cp-item .n { flex: 1; }
-  .cp-item .cc {
-    font-size: .72rem;
-    font-weight: 700;
-    letter-spacing: .06em;
-    color: var(--sky-600);
-    background: var(--sky-50);
-    padding: 3px 8px;
-    border-radius: 7px;
-  }
-  .cp-item[aria-selected="true"] .cc { background: var(--white); }
-
-  .cp-empty {
-    padding: 22px 12px;
-    text-align: center;
-    font-size: .85rem;
-    color: #9fb8ca;
+  .modal-title { font-size: 1.1rem; font-weight: 700; color: var(--ink); }
+  .close-btn {
+    background: var(--sky-light); border: none; width: 32px; height: 32px;
+    border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+    color: var(--sky-deep); font-size: 1.2rem; font-weight: bold;
   }
 
-  /* --- Messages --- */
-  .msg {
-    display: none;
-    margin: 4px 2px 14px;
-    padding: 11px 15px;
-    border-radius: 13px;
-    font-size: .85rem;
-    font-weight: 600;
-    animation: rise .3s both;
-  }
-  .msg.error { display: block; background: #fdeff0; color: var(--err); border: 1px solid #f8d4d8; }
-  .msg.ok { display: block; background: #eafaf3; color: var(--ok); border: 1px solid #c6f0e0; }
-
-  /* --- Bouton principal --- */
-  .btn {
-    width: 100%;
-    height: 56px;
-    margin-top: 6px;
-    border: none;
-    border-radius: 18px;
-    font-size: 1rem;
-    font-weight: 800;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: var(--white);
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(135deg, var(--sky-400) 0%, var(--sky-600) 100%);
-    box-shadow: 0 16px 32px -12px rgba(2,132,199,.7), inset 0 1px 0 rgba(255,255,255,.35);
-    transition: transform .2s, box-shadow .25s, filter .25s;
-    animation: rise .7s .68s both;
-  }
-
-  .btn:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.06);
-    box-shadow: 0 22px 42px -14px rgba(2,132,199,.8), inset 0 1px 0 rgba(255,255,255,.4);
-  }
-  .btn:active { transform: translateY(0) scale(.988); }
-
-  .btn::after {
-    content: '';
-    position: absolute;
-    top: 0; left: -120%;
-    width: 60%; height: 100%;
-    background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent);
-    transform: skewX(-22deg);
-    transition: left .7s ease;
-  }
-  .btn:hover::after { left: 130%; }
-
-  /* --- Pied --- */
-  .foot {
-    text-align: center;
-    margin-top: 20px;
-    font-size: .87rem;
-    color: var(--ink-soft);
-    animation: rise .7s .74s both;
-  }
-  .foot a {
-    color: var(--sky-600);
-    font-weight: 700;
-    text-decoration: none;
+  .modal-search {
+    padding: 16px 20px;
+    flex-shrink: 0;
     position: relative;
   }
-  .foot a::after {
-    content: '';
-    position: absolute;
-    left: 0; bottom: -2px;
-    width: 100%; height: 2px;
-    border-radius: 2px;
-    background: var(--sky-300);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform .28s;
+  .modal-search input {
+    width: 100%; height: 44px; padding: 0 16px 0 40px;
+    border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--sky-light); font-size: 0.9rem; outline: none;
   }
-  .foot a:hover::after { transform: scaleX(1); }
-
-  .legal {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 14px;
-    font-size: .73rem;
-    color: #93aec1;
-    animation: rise .7s .8s both;
-  }
-  .legal svg { width: 13px; height: 13px; stroke: var(--sky-400); }
-
-  /* Accessibilité focus */
-  :focus-visible { outline: 2px solid var(--sky-400); outline-offset: 2px; }
-
-  @media (max-width: 480px) {
-    .card { padding: 32px 22px 26px; border-radius: 26px; }
-    .brand-name { font-size: 1.55rem; }
-    .brand-badge { width: 40px; height: 40px; border-radius: 13px; }
+  .modal-search input:focus { border-color: var(--sky); }
+  .s-ico {
+    position: absolute; left: 32px; top: 50%; transform: translateY(-50%);
+    width: 18px; height: 18px; stroke: var(--sky); pointer-events: none;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .modal-list {
+    flex: 1; overflow-y: auto; padding: 10px 16px 30px;
+    overscroll-behavior: contain;
   }
+  
+  .c-item {
+    display: flex; align-items: center; gap: 12px; padding: 12px;
+    border-radius: 12px; cursor: pointer; transition: background 0.2s;
+    border: none; background: transparent; width: 100%; text-align: left;
+  }
+  .c-item:hover, .c-item:focus { background: var(--sky-light); outline: none; }
+  .c-item[aria-selected="true"] { background: var(--sky-light); font-weight: 700; }
+  
+  .c-item .flag { font-size: 1.4rem; }
+  .c-item .n { flex: 1; font-size: 0.95rem; color: var(--ink); }
+  .c-item .cc { font-size: 0.75rem; font-weight: 700; color: var(--sky-deep); background: var(--white); padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); }
+
+  /* Jauge de mot de passe (avec couleurs demandées) */
+  .pw-meter { display: flex; gap: 6px; margin: -4px 0 16px; padding: 0 4px; }
+  .pw-meter i { flex: 1; height: 4px; border-radius: 4px; background: var(--line); transition: background 0.3s; }
+  .pw-meter.s1 i:nth-child(1) { background: var(--red); }
+  .pw-meter.s2 i:nth-child(-n+2) { background: var(--gold); }
+  .pw-meter.s3 i:nth-child(-n+3) { background: var(--sky); }
+  .pw-meter.s4 i { background: var(--green); }
+
 </style>
 </head>
 <body>
 
-<div class="aurora a1"></div>
-<div class="aurora a2"></div>
-<div class="aurora a3"></div>
-<div class="grid-veil"></div>
+<div class="top-accent"></div>
 
-<main class="card">
-  <header class="brand">
-    <div class="brand-badge">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 2 3 7l9 5 9-5-9-5z"/>
-        <path d="m3 12 9 5 9-5"/>
-        <path d="m3 17 9 5 9-5"/>
-      </svg>
-    </div>
-    <div class="brand-name">Lux<span>Chain</span></div>
-  </header>
-  <p class="tagline">Créez votre espace en quelques secondes</p>
-
-  <form id="form" novalidate>
-
-    <!-- Nom -->
-    <div class="field">
-      <input id="name" type="text" placeholder="Nom complet" autocomplete="name" required>
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-      </svg>
-    </div>
-
-    <!-- Téléphone -->
-    <div class="field">
-      <input id="phone" type="tel" placeholder="Numéro de téléphone" autocomplete="tel" required>
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>
-      </svg>
-    </div>
-
-    <!-- Email -->
-    <div class="field">
-      <input id="email" type="email" placeholder="Adresse e-mail" autocomplete="email" required>
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/>
-      </svg>
-    </div>
-
-    <!-- Pays (54 pays d'Afrique) -->
-    <div class="field country-block" style="position:relative; margin-bottom:15px;">
-      <button type="button" class="country-trigger" id="countryTrigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="countryPanel">
-        <span class="flag" id="selFlag">🌍</span>
-        <span class="c-label ph" id="selLabel">Sélectionnez votre pays</span>
-        <span class="c-code" id="selCode" hidden></span>
-        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m6 9 6 6 6-6"/>
-        </svg>
-      </button>
-
-      <div class="country-panel" id="countryPanel" role="listbox" aria-label="Liste des pays d'Afrique">
-        <div class="cp-search">
-          <svg class="s-ico" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+<div class="app-container">
+  <main class="card">
+    
+    <header class="card-header">
+      <div class="logo-box">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 3 7l9 5 9-5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>
           </svg>
-          <input type="text" id="countrySearch" placeholder="Rechercher un pays…" aria-label="Rechercher un pays" autocomplete="off">
         </div>
-        <div class="cp-list" id="countryList"></div>
+        <div class="logo-text">Lux<span>Chain</span></div>
       </div>
-    </div>
+      <p class="subtitle">Créez votre espace</p>
+    </header>
 
-    <!-- Mot de passe -->
-    <div class="field">
-      <input id="password" type="password" placeholder="Mot de passe" autocomplete="new-password" required>
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="11" width="18" height="11" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    <div class="form-scroll">
+      <form id="form" novalidate>
+        
+        <!-- Nom -->
+        <div class="input-group">
+          <input id="name" type="text" placeholder="Nom complet" autocomplete="name" required>
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+
+        <!-- Téléphone -->
+        <div class="input-group">
+          <input id="phone" type="tel" placeholder="Numéro de téléphone" autocomplete="tel" required>
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>
+          </svg>
+        </div>
+
+        <!-- Email -->
+        <div class="input-group">
+          <input id="email" type="email" placeholder="Adresse e-mail" autocomplete="email" required>
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/>
+          </svg>
+        </div>
+
+        <!-- Pays (Déclencheur de la modale) -->
+        <div class="input-group">
+          <button type="button" class="country-trigger" id="openCountry">
+            <span class="flag" id="selFlag">🌍</span>
+            <span class="c-label ph" id="selLabel">Sélectionnez votre pays</span>
+            <span class="c-code" id="selCode"></span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mot de passe -->
+        <div class="input-group">
+          <input id="password" type="password" placeholder="Mot de passe" autocomplete="new-password" required>
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <button type="button" class="eye-btn" data-target="password" aria-label="Afficher">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Jauge avec couleurs -->
+        <div class="pw-meter" id="pwMeter"><i></i><i></i><i></i><i></i></div>
+
+        <!-- Confirmation -->
+        <div class="input-group">
+          <input id="confirm" type="password" placeholder="Répétez le mot de passe" autocomplete="new-password" required>
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-4.8"/>
+          </svg>
+          <button type="button" class="eye-btn" data-target="confirm" aria-label="Afficher">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Code Parrainage -->
+        <div class="input-group">
+          <input id="ref" type="text" placeholder="Code de parrainage (optionnel)">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.2"/>
+          </svg>
+        </div>
+
+        <div class="msg" id="msg" role="alert"></div>
+
+        <button type="submit" class="btn">S'inscrire</button>
+      </form>
+
+      <p class="footer-link">Déjà membre ? <a href="#">Se connecter</a></p>
+    </div>
+  </main>
+</div>
+
+<!-- =========================================
+     MODALE DES PAYS (Séparée pour éviter les bugs de z-index)
+     ========================================= -->
+<div class="modal-overlay" id="countryModal">
+  <div class="country-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modalTitle">Sélectionnez un pays</h2>
+      <button type="button" class="close-btn" id="closeCountry">&times;</button>
+    </div>
+    <div class="modal-search">
+      <svg class="s-ico" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
       </svg>
-      <button type="button" class="toggle-eye" data-target="password" aria-label="Afficher le mot de passe">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>
-        </svg>
-      </button>
+      <input type="text" id="searchCountry" placeholder="Rechercher un pays..." autocomplete="off">
     </div>
-
-    <div class="pw-meter" id="pwMeter"><i></i><i></i><i></i><i></i></div>
-
-    <!-- Confirmation -->
-    <div class="field">
-      <input id="confirm" type="password" placeholder="Répétez le mot de passe" autocomplete="new-password" required>
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-4.8"/>
-      </svg>
-      <button type="button" class="toggle-eye" data-target="confirm" aria-label="Afficher la confirmation">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>
-        </svg>
-      </button>
-    </div>
-
-    <!-- Code parrainage -->
-    <div class="field">
-      <input id="ref" type="text" placeholder="Code de parrainage (optionnel)" autocomplete="off">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/>
-        <circle cx="7" cy="7" r="1.2"/>
-      </svg>
-    </div>
-
-    <div class="msg" id="msg" role="alert"></div>
-
-    <button type="submit" class="btn">Créer mon compte</button>
-  </form>
-
-  <p class="foot">Déjà membre ? <a href="#">Se connecter</a></p>
-
-  <p class="legal">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-    </svg>
-    Données chiffrées et protégées
-  </p>
-</main>
+    <div class="modal-list" id="listCountry"></div>
+  </div>
+</div>
 
 <script>
-/* ============================================================
-   LISTE DES 54 PAYS D'AFRIQUE — drapeau + code téléphonique
-   ============================================================ */
+/* --- LES 54 PAYS D'AFRIQUE --- */
 const AFRICA = [
-  { n: "Afrique du Sud",        f: "🇿🇦", d: "+27"  },
-  { n: "Algérie",               f: "🇩🇿", d: "+213" },
-  { n: "Angola",                f: "🇦🇴", d: "+244" },
-  { n: "Bénin",                 f: "🇧🇯", d: "+229" },
-  { n: "Botswana",              f: "🇧🇼", d: "+267" },
-  { n: "Burkina Faso",          f: "🇧🇫", d: "+226" },
-  { n: "Burundi",               f: "🇧🇮", d: "+257" },
-  { n: "Cameroun",              f: "🇨🇲", d: "+237" },
-  { n: "Cap-Vert",              f: "🇨🇻", d: "+238" },
-  { n: "République Centrafricaine", f: "🇨🇫", d: "+236" },
-  { n: "Comores",               f: "🇰🇲", d: "+269" },
-  { n: "Congo-Brazzaville",     f: "🇨🇬", d: "+242" },
-  { n: "Congo (RDC)",           f: "🇨🇩", d: "+243" },
-  { n: "Côte d'Ivoire",         f: "🇨🇮", d: "+225" },
-  { n: "Djibouti",              f: "🇩🇯", d: "+253" },
-  { n: "Égypte",                f: "🇪🇬", d: "+20"  },
-  { n: "Érythrée",              f: "🇪🇷", d: "+291" },
-  { n: "Eswatini",              f: "🇸🇿", d: "+268" },
-  { n: "Éthiopie",              f: "🇪🇹", d: "+251" },
-  { n: "Gabon",                 f: "🇬🇦", d: "+241" },
-  { n: "Gambie",                f: "🇬🇲", d: "+220" },
-  { n: "Ghana",                 f: "🇬🇭", d: "+233" },
-  { n: "Guinée",                f: "🇬🇳", d: "+224" },
-  { n: "Guinée-Bissau",         f: "🇬🇼", d: "+245" },
-  { n: "Guinée Équatoriale",    f: "🇬🇶", d: "+240" },
-  { n: "Kenya",                 f: "🇰🇪", d: "+254" },
-  { n: "Lesotho",               f: "🇱🇸", d: "+266" },
-  { n: "Liberia",               f: "🇱🇷", d: "+231" },
-  { n: "Libye",                 f: "🇱🇾", d: "+218" },
-  { n: "Madagascar",            f: "🇲🇬", d: "+261" },
-  { n: "Malawi",                f: "🇲🇼", d: "+265" },
-  { n: "Mali",                  f: "🇲🇱", d: "+223" },
-  { n: "Maroc",                 f: "🇲🇦", d: "+212" },
-  { n: "Maurice",               f: "🇲🇺", d: "+230" },
-  { n: "Mauritanie",            f: "🇲🇷", d: "+222" },
-  { n: "Mozambique",            f: "🇲🇿", d: "+258" },
-  { n: "Namibie",               f: "🇳🇦", d: "+264" },
-  { n: "Niger",                 f: "🇳🇪", d: "+227" },
-  { n: "Nigeria",               f: "🇳🇬", d: "+234" },
-  { n: "Ouganda",               f: "🇺🇬", d: "+256" },
-  { n: "Rwanda",                f: "🇷🇼", d: "+250" },
-  { n: "Sao Tomé-et-Principe",  f: "🇸🇹", d: "+239" },
-  { n: "Sénégal",               f: "🇸🇳", d: "+221" },
-  { n: "Seychelles",            f: "🇸🇨", d: "+248" },
-  { n: "Sierra Leone",          f: "🇸🇱", d: "+232" },
-  { n: "Somalie",               f: "🇸🇴", d: "+252" },
-  { n: "Soudan",                f: "🇸🇩", d: "+249" },
-  { n: "Soudan du Sud",         f: "🇸🇸", d: "+211" },
-  { n: "Tanzanie",              f: "🇹🇿", d: "+255" },
-  { n: "Tchad",                 f: "🇹🇩", d: "+235" },
-  { n: "Togo",                  f: "🇹🇬", d: "+228" },
-  { n: "Tunisie",               f: "🇹🇳", d: "+216" },
-  { n: "Zambie",                f: "🇿🇲", d: "+260" },
-  { n: "Zimbabwe",              f: "🇿🇼", d: "+263" }
+  { n: "Afrique du Sud", f: "🇿🇦", d: "+27" }, { n: "Algérie", f: "🇩🇿", d: "+213" }, { n: "Angola", f: "🇦🇴", d: "+244" },
+  { n: "Bénin", f: "🇧🇯", d: "+229" }, { n: "Botswana", f: "🇧🇼", d: "+267" }, { n: "Burkina Faso", f: "🇧🇫", d: "+226" },
+  { n: "Burundi", f: "🇧🇮", d: "+257" }, { n: "Cameroun", f: "🇨🇲", d: "+237" }, { n: "Cap-Vert", f: "🇨🇻", d: "+238" },
+  { n: "République Centrafricaine", f: "🇨🇫", d: "+236" }, { n: "Comores", f: "🇰🇲", d: "+269" }, { n: "Congo-Brazzaville", f: "🇨🇬", d: "+242" },
+  { n: "Congo (RDC)", f: "🇨🇩", d: "+243" }, { n: "Côte d'Ivoire", f: "🇨🇮", d: "+225" }, { n: "Djibouti", f: "🇩🇯", d: "+253" },
+  { n: "Égypte", f: "🇪🇬", d: "+20" }, { n: "Érythrée", f: "🇪🇷", d: "+291" }, { n: "Eswatini", f: "🇸🇿", d: "+268" },
+  { n: "Éthiopie", f: "🇪🇹", d: "+251" }, { n: "Gabon", f: "🇬🇦", d: "+241" }, { n: "Gambie", f: "🇬🇲", d: "+220" },
+  { n: "Ghana", f: "🇬🇭", d: "+233" }, { n: "Guinée", f: "🇬🇳", d: "+224" }, { n: "Guinée-Bissau", f: "🇬🇼", d: "+245" },
+  { n: "Guinée Équatoriale", f: "🇬🇶", d: "+240" }, { n: "Kenya", f: "🇰🇪", d: "+254" }, { n: "Lesotho", f: "🇱🇸", d: "+266" },
+  { n: "Liberia", f: "🇱🇷", d: "+231" }, { n: "Libye", f: "🇱🇾", d: "+218" }, { n: "Madagascar", f: "🇲🇬", d: "+261" },
+  { n: "Malawi", f: "🇲🇼", d: "+265" }, { n: "Mali", f: "🇲🇱", d: "+223" }, { n: "Maroc", f: "🇲🇦", d: "+212" },
+  { n: "Maurice", f: "🇲🇺", d: "+230" }, { n: "Mauritanie", f: "🇲🇷", d: "+222" }, { n: "Mozambique", f: "🇲🇿", d: "+258" },
+  { n: "Namibie", f: "🇳🇦", d: "+264" }, { n: "Niger", f: "🇳🇪", d: "+227" }, { n: "Nigeria", f: "🇳🇬", d: "+234" },
+  { n: "Ouganda", f: "🇺🇬", d: "+256" }, { n: "Rwanda", f: "🇷🇼", d: "+250" }, { n: "Sao Tomé-et-Principe", f: "🇸🇹", d: "+239" },
+  { n: "Sénégal", f: "🇸🇳", d: "+221" }, { n: "Seychelles", f: "🇸🇨", d: "+248" }, { n: "Sierra Leone", f: "🇸🇱", d: "+232" },
+  { n: "Somalie", f: "🇸🇴", d: "+252" }, { n: "Soudan", f: "🇸🇩", d: "+249" }, { n: "Soudan du Sud", f: "🇸🇸", d: "+211" },
+  { n: "Tanzanie", f: "🇹🇿", d: "+255" }, { n: "Tchad", f: "🇹🇩", d: "+235" }, { n: "Togo", f: "🇹🇬", d: "+228" },
+  { n: "Tunisie", f: "🇹🇳", d: "+216" }, { n: "Zambie", f: "🇿🇲", d: "+260" }, { n: "Zimbabwe", f: "🇿🇼", d: "+263" }
 ];
 
-/* ============================ DOM ============================ */
-const trigger      = document.getElementById('countryTrigger');
-const panel        = document.getElementById('countryPanel');
-const listEl       = document.getElementById('countryList');
-const searchEl     = document.getElementById('countrySearch');
-const selFlag      = document.getElementById('selFlag');
-const selLabel     = document.getElementById('selLabel');
-const selCode      = document.getElementById('selCode');
-const phoneInput   = document.getElementById('phone');
-const form         = document.getElementById('form');
-const msgBox       = document.getElementById('msg');
-const pwMeter      = document.getElementById('pwMeter');
-const pwInput      = document.getElementById('password');
-const confirmInput = document.getElementById('confirm');
+const DOM = {
+  modal: document.getElementById('countryModal'),
+  openBtn: document.getElementById('openCountry'),
+  closeBtn: document.getElementById('closeCountry'),
+  search: document.getElementById('searchCountry'),
+  list: document.getElementById('listCountry'),
+  selFlag: document.getElementById('selFlag'),
+  selLabel: document.getElementById('selLabel'),
+  selCode: document.getElementById('selCode'),
+  phone: document.getElementById('phone'),
+  form: document.getElementById('form'),
+  msg: document.getElementById('msg'),
+  pw: document.getElementById('password'),
+  meter: document.getElementById('pwMeter')
+};
 
 let selectedCountry = null;
-let highlightIndex  = -1;
 
-/* =================== SÉLECTEUR DE PAYS ==================== */
-function normalize(s) {
-  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+// --- GESTION DE LA MODALE ---
+function openModal() {
+  DOM.modal.classList.add('open');
+  DOM.search.value = '';
+  renderList();
+  setTimeout(() => DOM.search.focus(), 300); // Focus après l'animation
 }
 
+function closeModal() {
+  DOM.modal.classList.remove('open');
+}
+
+DOM.openBtn.addEventListener('click', openModal);
+DOM.closeBtn.addEventListener('click', closeModal);
+DOM.modal.addEventListener('click', (e) => {
+  if (e.target === DOM.modal) closeModal();
+});
+
+// --- RENDU DE LA LISTE ---
 function renderList(filter = '') {
-  const q = normalize(filter.trim());
-  const data = AFRICA.filter(c => normalize(c.n).includes(q) || c.d.includes(q));
+  const q = filter.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  DOM.list.innerHTML = '';
+  
+  const filtered = AFRICA.filter(c => 
+    c.n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(q) || c.d.includes(q)
+  );
 
-  listEl.innerHTML = '';
-
-  if (!data.length) {
-    listEl.innerHTML = '<div class="cp-empty">Aucun pays trouvé</div>';
+  if (!filtered.length) {
+    DOM.list.innerHTML = '<div style="text-align:center; padding:20px; color:#94a3b8;">Aucun pays trouvé</div>';
     return;
   }
 
-  data.forEach(country => {
+  filtered.forEach(c => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'cp-item';
-    btn.setAttribute('role', 'option');
-    btn.setAttribute('aria-selected', selectedCountry && selectedCountry.n === country.n ? 'true' : 'false');
-    btn.innerHTML =
-      `<span class="flag">${country.f}</span>
-       <span class="n">${country.n}</span>
-       <span class="cc">${country.d}</span>`;
-    btn.addEventListener('click', () => selectCountry(country));
-    listEl.appendChild(btn);
+    btn.className = 'c-item';
+    if (selectedCountry && selectedCountry.n === c.n) btn.setAttribute('aria-selected', 'true');
+    btn.innerHTML = `<span class="flag">${c.f}</span><span class="n">${c.n}</span><span class="cc">${c.d}</span>`;
+    
+    btn.addEventListener('click', () => {
+      selectedCountry = c;
+      DOM.selFlag.textContent = c.f;
+      DOM.selLabel.textContent = c.n;
+      DOM.selLabel.classList.remove('ph');
+      DOM.selCode.textContent = c.d;
+      closeModal();
+      
+      // Auto-remplissage du préfixe si vide
+      if (!DOM.phone.value.trim()) DOM.phone.value = c.d + ' ';
+      DOM.phone.focus();
+    });
+    
+    DOM.list.appendChild(btn);
   });
-  highlightIndex = -1;
 }
 
-function openPanel() {
-  panel.classList.add('open');
-  trigger.classList.add('open');
-  trigger.setAttribute('aria-expanded', 'true');
-  searchEl.value = '';
-  renderList();
-  requestAnimationFrame(() => searchEl.focus());
-}
+DOM.search.addEventListener('input', (e) => renderList(e.target.value));
 
-function closePanel() {
-  panel.classList.remove('open');
-  trigger.classList.remove('open');
-  trigger.setAttribute('aria-expanded', 'false');
-  highlightIndex = -1;
-}
-
-function selectCountry(country) {
-  selectedCountry = country;
-  selFlag.textContent  = country.f;
-  selLabel.textContent = country.n;
-  selLabel.classList.remove('ph');
-  selCode.textContent  = country.d;
-  selCode.hidden       = false;
-  closePanel();
-
-  // Préfixe automatique dans le champ téléphone si vide
-  const current = phoneInput.value.trim();
-  if (!current || current === '+') phoneInput.value = country.d + ' ';
-  phoneInput.focus();
-}
-
-trigger.addEventListener('click', () => {
-  panel.classList.contains('open') ? closePanel() : openPanel();
-});
-
-searchEl.addEventListener('input', e => renderList(e.target.value));
-
-// Navigation clavier dans le panneau
-panel.addEventListener('keydown', e => {
-  const items = [...listEl.querySelectorAll('.cp-item')];
-  if (!items.length) return;
-
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-    e.preventDefault();
-    items.forEach(i => i.classList.remove('hl'));
-    if (e.key === 'ArrowDown') highlightIndex = (highlightIndex + 1) % items.length;
-    else highlightIndex = (highlightIndex - 1 + items.length) % items.length;
-    items[highlightIndex].classList.add('hl');
-    items[highlightIndex].scrollIntoView({ block: 'nearest' });
-  } else if (e.key === 'Enter' && highlightIndex >= 0) {
-    e.preventDefault();
-    items[highlightIndex].click();
-  } else if (e.key === 'Escape') {
-    closePanel();
-    trigger.focus();
-  }
-});
-
-// Fermer en cliquant ailleurs
-document.addEventListener('click', e => {
-  if (!trigger.contains(e.target) && !panel.contains(e.target)) closePanel();
-});
-
-/* ================== AFFICHER LES MOTS DE PASSE ================== */
-document.querySelectorAll('.toggle-eye').forEach(btn => {
+// --- AFFICHER / MASQUER MOT DE PASSE ---
+document.querySelectorAll('.eye-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    const target = document.getElementById(btn.dataset.target);
-    const show = target.type === 'password';
-    target.type = show ? 'text' : 'password';
-    btn.setAttribute('aria-label', show ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
-    btn.style.background = show ? 'var(--sky-100)' : 'transparent';
-    btn.querySelector('svg').style.stroke = show ? 'var(--sky-600)' : 'var(--ink-soft)';
-    target.focus();
+    const input = document.getElementById(btn.dataset.target);
+    const isPw = input.type === 'password';
+    input.type = isPw ? 'text' : 'password';
+    btn.style.background = isPw ? 'var(--sky-light)' : 'none';
   });
 });
 
-/* ================== JAUGE DE MOT DE PASSE ================== */
-pwInput.addEventListener('input', () => {
-  const v = pwInput.value;
+// --- JAUGE DE MOT DE PASSE (Rouge -> Or -> Bleu -> Vert) ---
+DOM.pw.addEventListener('input', (e) => {
+  const v = e.target.value;
   let score = 0;
   if (v.length >= 6) score++;
   if (v.length >= 10) score++;
   if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
   if (/\d/.test(v) && /[^A-Za-z0-9]/.test(v)) score++;
-  pwMeter.className = 'pw-meter' + (v ? ' s' + Math.max(1, score) : '');
+  
+  DOM.meter.className = 'pw-meter' + (v ? ' s' + Math.max(1, score) : '');
 });
 
-/* ================== VALIDATION FORMULAIRE ================== */
-function showMsg(text, type) {
-  msgBox.textContent = text;
-  msgBox.className = 'msg ' + type;
-  msgBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}
-
-form.addEventListener('submit', e => {
+// --- SOUMISSION DU FORMULAIRE ---
+DOM.form.addEventListener('submit', (e) => {
   e.preventDefault();
-  msgBox.className = 'msg';
+  DOM.msg.className = 'msg';
+  
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const phone = DOM.phone.value.trim();
+  const pass = DOM.pw.value;
+  const confirm = document.getElementById('confirm').value;
 
-  const name     = document.getElementById('name').value.trim();
-  const phone    = phoneInput.value.trim();
-  const email    = document.getElementById('email').value.trim();
-  const password = pwInput.value;
-  const confirm  = confirmInput.value;
-  const ref      = document.getElementById('ref').value.trim();
-
-  if (!name || !phone || !email || !password || !confirm) {
-    return showMsg('Merci de remplir tous les champs obligatoires.', 'error');
+  if (!name || !email || !phone || !pass || !confirm) {
+    return showError('Veuillez remplir tous les champs obligatoires.');
   }
   if (!selectedCountry) {
-    return showMsg('Veuillez sélectionner votre pays.', 'error');
+    return showError('Veuillez sélectionner votre pays.');
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-    return showMsg('L’adresse e-mail n’est pas valide.', 'error');
-  }
-  if (!/^\+?\d[\d\s().-]{5,}$/.test(phone)) {
-    return showMsg('Le numéro de téléphone n’est pas valide.', 'error');
-  }
-  if (password.length < 6) {
-    return showMsg('Le mot de passe doit contenir au moins 6 caractères.', 'error');
-  }
-  if (password !== confirm) {
-    return showMsg('Les deux mots de passe ne correspondent pas.', 'error');
+  if (pass !== confirm) {
+    return showError('Les mots de passe ne correspondent pas.');
   }
 
-  showMsg('Compte créé avec succès. Bienvenue sur LuxChain !', 'ok');
-
-  const payload = {
-    name, phone, email, password, ref,
-    country: selectedCountry.n,
-    dialCode: selectedCountry.d
-  };
-
-  // 👉 Connexion à votre backend à cet endroit :
-  console.log('Payload inscription :', payload);
-
-  form.reset();
-  pwMeter.className = 'pw-meter';
-  selectedCountry = null;
-  selFlag.textContent = '🌍';
-  selLabel.textContent = 'Sélectionnez votre pays';
-  selLabel.classList.add('ph');
-  selCode.hidden = true;
+  // SUCCÈS
+  DOM.msg.className = 'msg ok';
+  DOM.msg.textContent = 'Inscription réussie ! Bienvenue sur LuxChain.';
+  
+  // Envoyer au backend ici...
+  console.log("Données:", { name, email, phone, country: selectedCountry.n, pass });
 });
 
-/* ================== INITIALISATION ================== */
-renderList();
+function showError(text) {
+  DOM.msg.className = 'msg error';
+  DOM.msg.textContent = text;
+}
 </script>
 </body>
 </html>
