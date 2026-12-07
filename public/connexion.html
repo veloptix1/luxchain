@@ -278,7 +278,7 @@ label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
     
     submitLogin(payload).then(function(){
       // Redirection vers le tableau de bord (à créer plus tard)
-      window.location.href = "/"; 
+      window.location.href = "/dashboard.html"; 
     }).catch(function(){
       $("banner").textContent = "Identifiants incorrects ou problème de connexion. Réessayez.";
       $("banner").classList.add("show");
