@@ -7,64 +7,84 @@
 <title>Créer un compte – LuxChain</title>
 <style>
 :root{
-  --ink:#0B1B3A; --ink-2:#12285A; --gold:#C8A24A; --gold-soft:#F3E9CF;
+  --ink:#0B1B3A; --ink-2:#12285A; --gold:#C8A24A;
   --bg:#F6F5F1; --card:#fff; --text:#0F172A; --muted:#5B6577; --line:#D5DAE3;
   --ok:#0E7C5A; --err:#B42318; --err-bg:#FEF3F2;
   --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
 html{-webkit-text-size-adjust:100%}
 body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.5;-webkit-tap-highlight-color:transparent}
-button,input,select{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit;max-width:100%}
+svg{max-width:100%}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
-.shell{min-height:100dvh;display:grid;grid-template-columns:1fr}
+.shell{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr)}
 
-/* ---------- Panneau marque ---------- */
-.brand{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--ink) 0%,var(--ink-2) 100%);color:#fff;padding:calc(24px + env(safe-area-inset-top)) 24px 28px}
-.brand::after{content:"";position:absolute;right:-90px;bottom:-90px;width:340px;height:340px;border-radius:50%;
-  border:38px solid rgba(200,162,74,.14);box-shadow:-120px -70px 0 -4px transparent,inset 0 0 0 38px transparent;pointer-events:none}
-.brand::before{content:"";position:absolute;right:20px;bottom:-150px;width:340px;height:340px;border-radius:50%;border:38px solid rgba(255,255,255,.05);pointer-events:none}
-.logo{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.2px;color:#fff;text-decoration:none;position:relative;z-index:1}
-.logo-mark{width:36px;height:36px;border-radius:10px;background:var(--gold);display:grid;place-items:center}
-.logo-mark svg{width:20px;height:20px;stroke:var(--ink);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.pitch{position:relative;z-index:1;margin-top:20px}
-.pitch h1{font-size:24px;line-height:1.2;letter-spacing:-.5px;font-weight:750;max-width:18em}
-.pitch .lead{margin-top:10px;color:#C4CCDE;font-size:15px;max-width:30em}
-.points,.brand-foot{display:none}
+/* Écran de chargement */
+.splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  background:radial-gradient(circle at 50% 42%,#173172 0%,var(--ink) 62%);color:#fff;animation:out .6s ease 2.1s forwards}
+@keyframes out{to{opacity:0;visibility:hidden;pointer-events:none}}
+.sp-logo{position:relative;width:140px;height:140px;display:grid;place-items:center}
+.sp-logo .mark{position:relative;z-index:2;width:104px;height:104px;animation:pop .9s cubic-bezier(.2,1.3,.4,1) both,glow 2s ease-in-out .9s infinite}
+@keyframes pop{from{transform:scale(.2) rotate(-70deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes glow{50%{filter:drop-shadow(0 0 18px rgba(200,162,74,.8))}}
+.sp-ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(200,162,74,.55);opacity:0;animation:ring 2s ease-out infinite}
+.sp-ring.b{animation-delay:.7s}
+@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.sp-arc{position:absolute;inset:0;width:100%;height:100%;animation:spin 1.3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sp-word{font-size:32px;font-weight:800;letter-spacing:-.5px;opacity:0;animation:up .7s ease .5s forwards}
+.sp-word i{font-style:normal;font-weight:500;color:var(--gold)}
+.sp-tag{margin-top:-14px;color:#9FB0D6;font-size:14px;opacity:0;animation:up .7s ease .8s forwards}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sp-bar{width:170px;height:3px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.sp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#F3E1A6);animation:fill 2s cubic-bezier(.4,0,.2,1) .1s forwards}
+@keyframes fill{to{width:100%}}
 
-/* ---------- Panneau formulaire ---------- */
-.panel{display:flex;justify-content:center;padding:28px 20px calc(40px + env(safe-area-inset-bottom))}
-.wrap{width:100%;max-width:440px}
+/* Panneau marque */
+.brand{position:relative;overflow:hidden;display:flex;justify-content:center;color:#fff;
+  background:linear-gradient(160deg,var(--ink) 0%,var(--ink-2) 100%);padding:calc(14px + env(safe-area-inset-top)) 20px 14px}
+.brand::after{content:"";position:absolute;right:-80px;bottom:-120px;width:300px;height:300px;border-radius:50%;border:34px solid rgba(200,162,74,.12);pointer-events:none}
+.logo{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.logo .mark{width:40px;height:40px;flex:none}
+.word{font-size:22px;font-weight:800;letter-spacing:-.3px}
+.word i{font-style:normal;font-weight:500;color:var(--gold)}
+.pitch,.brand-foot{display:none}
+
+/* Panneau formulaire */
+.panel{display:flex;justify-content:center;min-width:0;padding:24px 16px calc(36px + env(safe-area-inset-bottom))}
+.wrap{width:100%;max-width:440px;min-width:0}
 .progress{margin-bottom:22px}
-.progress-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.progress-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:8px}
 .bars{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .bars i{height:5px;border-radius:99px;background:var(--line);transition:background .3s}
 .bars i.on{background:var(--ink)}
-h2{font-size:26px;letter-spacing:-.5px;line-height:1.2}
-.sub{color:var(--muted);margin:6px 0 24px;font-size:15px}
+.t{font-size:25px;letter-spacing:-.5px;line-height:1.2}
+.sub{color:var(--muted);margin:6px 0 22px;font-size:15px}
 
-.field{margin-bottom:16px}
+.field{margin-bottom:16px;min-width:0}
 label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
 .opt{font-weight:400;color:var(--muted)}
-.ctl{width:100%;height:52px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:0 14px;font-size:16px;transition:border-color .15s,box-shadow .15s}
+.ctl{display:block;width:100%;min-width:0;height:52px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:0 14px;font-size:16px;transition:border-color .15s,box-shadow .15s}
 .ctl:hover{border-color:#B7BFCF}
 .ctl:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(11,27,58,.12)}
-select.ctl{appearance:none;-webkit-appearance:none;padding-right:42px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235B6577' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center}
+select.ctl{appearance:none;-webkit-appearance:none;padding-right:42px;text-overflow:ellipsis;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235B6577' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center}
 .field.bad .ctl,.field.bad .phone{border-color:var(--err);background-color:var(--err-bg)}
 .field.bad .ctl:focus{box-shadow:0 0 0 4px rgba(180,35,24,.14)}
 .field.good .ctl{border-color:var(--ok)}
-.err{display:none;color:var(--err);font-size:13px;font-weight:500;margin-top:6px}
+.err{display:none;color:var(--err);font-size:13px;font-weight:500;margin-top:6px;overflow-wrap:anywhere}
 .field.bad .err{display:block}
 
-.phone{display:flex;border:1.5px solid var(--line);border-radius:10px;background:var(--card);transition:border-color .15s,box-shadow .15s;overflow:hidden}
+.phone{display:flex;width:100%;min-width:0;border:1.5px solid var(--line);border-radius:10px;background:var(--card);transition:border-color .15s,box-shadow .15s;overflow:hidden}
 .phone:focus-within{border-color:var(--ink);box-shadow:0 0 0 4px rgba(11,27,58,.12)}
-.phone .dial{display:flex;align-items:center;gap:6px;padding:0 12px;background:#EEF0F5;border-right:1.5px solid var(--line);font-weight:600;font-size:15px;white-space:nowrap}
-.phone input{flex:1;min-width:0;height:49px;border:0;background:transparent;padding:0 14px;font-size:16px}
+.phone .dial{flex:none;display:flex;align-items:center;padding:0 12px;background:#EEF0F5;border-right:1.5px solid var(--line);font-weight:600;font-size:15px;white-space:nowrap}
+.phone input{flex:1;min-width:0;width:100%;height:49px;border:0;background:transparent;padding:0 14px;font-size:16px}
 .phone input:focus{outline:none}
 
 .pw{position:relative}
-.pw .ctl{padding-right:70px}
+.pw .ctl{padding-right:84px}
 .pw button{position:absolute;right:6px;top:6px;height:40px;padding:0 12px;border:0;background:transparent;color:var(--ink);font-weight:600;font-size:14px;border-radius:8px;cursor:pointer}
 .pw button:hover{background:#EEF0F5}
 .meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
@@ -80,27 +100,26 @@ select.ctl{appearance:none;-webkit-appearance:none;padding-right:42px;background
 .check input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin-top:1px;border:1.5px solid #9AA4B8;border-radius:6px;background:#fff;display:grid;place-items:center;cursor:pointer}
 .check input:checked{background:var(--ink);border-color:var(--ink)}
 .check input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.check span{font-size:14px;font-weight:400;color:var(--muted)}
+.check span{min-width:0;font-size:14px;font-weight:400;color:var(--muted);overflow-wrap:anywhere}
 .check a{color:var(--ink);font-weight:600}
 
 .actions{display:flex;gap:10px;margin-top:22px}
-.btn{height:54px;border-radius:12px;border:0;font-weight:700;font-size:16px;cursor:pointer;transition:transform .1s,background .2s,opacity .2s}
+.btn{height:54px;border-radius:12px;border:0;font-weight:700;font-size:16px;cursor:pointer;min-width:0;transition:transform .1s,background .2s,opacity .2s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .btn:active{transform:scale(.98)}
 .btn-primary{flex:1;background:var(--ink);color:#fff;box-shadow:0 8px 20px -8px rgba(11,27,58,.55)}
 .btn-primary:hover{background:var(--ink-2)}
-.btn-ghost{width:100px;background:transparent;border:1.5px solid var(--line);color:var(--text)}
+.btn-ghost{flex:none;width:92px;background:transparent;border:1.5px solid var(--line);color:var(--text)}
 .btn-ghost:hover{background:#EEF0F5}
 .btn[disabled]{opacity:.65;cursor:progress}
-.spin{display:none;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:r .7s linear infinite;vertical-align:-3px;margin-right:8px}
+.spin{display:none;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-3px;margin-right:8px}
 .loading .spin{display:inline-block}
-@keyframes r{to{transform:rotate(360deg)}}
 
-.banner{display:none;background:var(--err-bg);border:1px solid #FECDCA;color:var(--err);border-radius:10px;padding:12px 14px;font-size:14px;font-weight:500;margin-bottom:16px}
+.banner{display:none;background:var(--err-bg);border:1px solid #FECDCA;color:var(--err);border-radius:10px;padding:12px 14px;font-size:14px;font-weight:500;margin-bottom:16px;overflow-wrap:anywhere}
 .banner.show{display:block}
 .login{text-align:center;margin-top:22px;color:var(--muted);font-size:15px}
 .login a{color:var(--ink);font-weight:700}
-.secure{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;color:var(--muted);font-size:13px}
-.secure svg{width:16px;height:16px;stroke:var(--ok);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.secure{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+.secure svg{flex:none;width:16px;height:16px;stroke:var(--ok);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
 .step[hidden],.done[hidden]{display:none}
 .done{text-align:center;padding:24px 0}
@@ -108,32 +127,72 @@ select.ctl{appearance:none;-webkit-appearance:none;padding-right:42px;background
 .done .ok svg{width:34px;height:34px;stroke:var(--ok);fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 .done p{color:var(--muted);margin-top:8px}
 
-/* ---------- Bureau ---------- */
+/* Bureau */
 @media (min-width:920px){
-  .shell{grid-template-columns:minmax(380px,5fr) 7fr}
-  .brand{padding:48px 56px;display:flex;flex-direction:column}
-  .pitch{margin-top:auto}
-  .pitch h1{font-size:40px;letter-spacing:-1.2px}
-  .pitch .lead{font-size:17px;margin-top:16px}
-  .points{display:grid;gap:14px;margin-top:32px;list-style:none;position:relative;z-index:1}
+  .shell{grid-template-columns:minmax(380px,5fr) minmax(0,7fr)}
+  .brand{flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:48px 56px}
+  .logo .mark{width:54px;height:54px}
+  .word{font-size:28px}
+  .pitch{display:block;margin-top:auto;position:relative;z-index:1}
+  .headline{font-size:40px;line-height:1.15;letter-spacing:-1.2px;font-weight:750;max-width:14em;color:#fff}
+  .lead{margin-top:16px;color:#C4CCDE;font-size:17px;max-width:30em}
+  .points{display:grid;gap:14px;margin-top:32px;list-style:none}
   .points li{display:flex;gap:12px;align-items:flex-start;color:#E4E9F5;font-size:15px}
   .points svg{flex:none;width:22px;height:22px;margin-top:1px;stroke:var(--gold);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
   .brand-foot{display:block;margin-top:auto;padding-top:48px;color:#8D98B3;font-size:13px;position:relative;z-index:1}
   .panel{align-items:center;padding:48px}
+  .t{font-size:28px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:360px){
+  .panel{padding-left:12px;padding-right:12px}
+  .t{font-size:22px}
+  .btn-ghost{width:78px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.splash{display:none}}
 </style>
 </head>
 <body>
+
+<!-- Logo vectoriel, défini une fois et réutilisé partout -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="lcGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6E3A1"/><stop offset=".5" stop-color="#C8A24A"/><stop offset="1" stop-color="#9C7A2B"/>
+    </linearGradient>
+    <clipPath id="lcLow"><rect x="0" y="32" width="64" height="40"/></clipPath>
+  </defs>
+  <symbol id="lc-mark" viewBox="0 0 64 64">
+    <path d="M32 3.5 56.5 17.7v28.6L32 60.5 7.5 46.3V17.7z" fill="#0D1F4A" stroke="url(#lcGold)" stroke-width="3" stroke-linejoin="round"/>
+    <g transform="rotate(-30 32 32)" fill="none" stroke-linecap="round">
+      <rect x="12" y="23.5" width="25" height="17" rx="8.5" stroke="url(#lcGold)" stroke-width="4.5"/>
+      <rect x="27" y="23.5" width="25" height="17" rx="8.5" stroke="#0D1F4A" stroke-width="9"/>
+      <rect x="27" y="23.5" width="25" height="17" rx="8.5" stroke="#fff" stroke-width="4.5"/>
+      <rect x="12" y="23.5" width="25" height="17" rx="8.5" stroke="url(#lcGold)" stroke-width="4.5" clip-path="url(#lcLow)"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- Écran de chargement -->
+<div class="splash" aria-hidden="true">
+  <div class="sp-logo">
+    <span class="sp-ring"></span><span class="sp-ring b"></span>
+    <svg class="sp-arc" viewBox="0 0 140 140"><circle cx="70" cy="70" r="66" fill="none" stroke="url(#lcGold)" stroke-width="3" stroke-linecap="round" stroke-dasharray="95 330"/></svg>
+    <svg class="mark" viewBox="0 0 64 64"><use href="#lc-mark"/></svg>
+  </div>
+  <div class="sp-word">Lux<i>Chain</i></div>
+  <div class="sp-tag">Votre compte, en toute sécurité</div>
+  <div class="sp-bar"><i></i></div>
+</div>
+
 <div class="shell">
 
   <aside class="brand">
     <a class="logo" href="/" aria-label="LuxChain, accueil">
-      <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
-      LuxChain
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#lc-mark"/></svg>
+      <span class="word">Lux<i>Chain</i></span>
     </a>
     <div class="pitch">
-      <h1>Votre compte LuxChain est prêt en moins de deux minutes.</h1>
+      <p class="headline">Votre compte LuxChain est prêt en moins de deux minutes.</p>
       <p class="lead">Inscrivez-vous gratuitement et accédez à tout depuis votre téléphone, où que vous soyez en Afrique.</p>
       <ul class="points">
         <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Inscription gratuite, sans engagement</li>
@@ -149,16 +208,15 @@ select.ctl{appearance:none;-webkit-appearance:none;padding-right:42px;background
     <div class="wrap">
 
       <form id="form" novalidate>
-        <div class="progress" id="progress">
+        <div class="progress">
           <div class="progress-top"><span id="stepLabel">Étape 1 sur 2</span><span id="stepName">Vos informations</span></div>
           <div class="bars" aria-hidden="true"><i class="on"></i><i></i></div>
         </div>
 
         <div class="banner" id="banner" role="alert"></div>
 
-        <!-- ÉTAPE 1 -->
         <section class="step" id="step1">
-          <h2>Créer votre compte</h2>
+          <h1 class="t">Créer votre compte</h1>
           <p class="sub">Commençons par vos informations personnelles.</p>
 
           <div class="field" data-f="name">
@@ -191,9 +249,8 @@ select.ctl{appearance:none;-webkit-appearance:none;padding-right:42px;background
           <div class="actions"><button type="button" class="btn btn-primary" id="next">Continuer</button></div>
         </section>
 
-        <!-- ÉTAPE 2 -->
         <section class="step" id="step2" hidden>
-          <h2>Sécurisez votre compte</h2>
+          <h1 class="t">Sécurisez votre compte</h1>
           <p class="sub">Choisissez un mot de passe solide pour protéger vos données.</p>
 
           <div class="field" data-f="password">
@@ -243,9 +300,9 @@ select.ctl{appearance:none;-webkit-appearance:none;padding-right:42px;background
 
       <section class="done" id="done" hidden aria-live="polite">
         <div class="ok"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
-        <h2 id="doneTitle">Bienvenue sur LuxChain</h2>
+        <h1 class="t" id="doneTitle">Bienvenue sur LuxChain</h1>
         <p>Votre compte est créé. Un e-mail de confirmation vient de vous être envoyé.</p>
-        <div class="actions"><a class="btn btn-primary" href="/connexion" style="display:grid;place-items:center;text-decoration:none">Accéder à mon compte</a></div>
+        <div class="actions"><a class="btn btn-primary" href="/connexion">Accéder à mon compte</a></div>
       </section>
 
     </div>
@@ -258,7 +315,7 @@ select.ctl{appearance:none;-webkit-appearance:none;padding-right:42px;background
   var $ = function(id){ return document.getElementById(id); };
   $("year").textContent = new Date().getFullYear();
 
-  /* ---------- Pays (nom | indicatif) ---------- */
+  /* Pays : code | nom | indicatif */
   var RAW = "DZ|Algérie|+213;AO|Angola|+244;BJ|Bénin|+229;BW|Botswana|+267;BF|Burkina Faso|+226;BI|Burundi|+257;CM|Cameroun|+237;CV|Cap-Vert|+238;CF|Centrafrique|+236;KM|Comores|+269;CG|Congo|+242;CD|RD Congo|+243;CI|Côte d’Ivoire|+225;DJ|Djibouti|+253;EG|Égypte|+20;ER|Érythrée|+291;SZ|Eswatini|+268;ET|Éthiopie|+251;GA|Gabon|+241;GM|Gambie|+220;GH|Ghana|+233;GN|Guinée|+224;GW|Guinée-Bissau|+245;GQ|Guinée équatoriale|+240;KE|Kenya|+254;LS|Lesotho|+266;LR|Liberia|+231;LY|Libye|+218;MG|Madagascar|+261;MW|Malawi|+265;ML|Mali|+223;MA|Maroc|+212;MU|Maurice|+230;MR|Mauritanie|+222;MZ|Mozambique|+258;NA|Namibie|+264;NE|Niger|+227;NG|Nigeria|+234;UG|Ouganda|+256;RW|Rwanda|+250;ST|Sao Tomé-et-Principe|+239;SN|Sénégal|+221;SC|Seychelles|+248;SL|Sierra Leone|+232;SO|Somalie|+252;ZA|Afrique du Sud|+27;SS|Soudan du Sud|+211;SD|Soudan|+249;TZ|Tanzanie|+255;TD|Tchad|+235;TG|Togo|+228;TN|Tunisie|+216;ZM|Zambie|+260;ZW|Zimbabwe|+263";
   var COUNTRIES = RAW.split(";").map(function(s){ var p = s.split("|"); return {code:p[0], name:p[1], dial:p[2]}; })
     .sort(function(a,b){ return a.name.localeCompare(b.name,"fr"); });
@@ -276,10 +333,10 @@ select.ctl{appearance:none;-webkit-appearance:none;padding-right:42px;background
   function current(){ return COUNTRIES.filter(function(c){ return c.code === sel.value; })[0] || null; }
   sel.addEventListener("change", function(){
     var c = current(); if (c) $("dial").textContent = c.dial;
-    validate("country", true);
+    validate("country");
   });
 
-  /* ---------- Règles de validation ---------- */
+  /* Règles de validation */
   var rules = {
     name: function(v){
       v = v.trim();
@@ -318,12 +375,12 @@ select.ctl{appearance:none;-webkit-appearance:none;padding-right:42px;background
   };
   var ids = {name:"name", email:"email", country:"country", phone:"phone", password:"password", confirm:"confirm", ref:"ref", terms:"terms"};
 
-  function validate(key, soft){
+  function validate(key){
     var el = $(ids[key]);
     var wrap = document.querySelector('[data-f="' + key + '"]');
     var msg = rules[key](key === "terms" ? "" : el.value);
     wrap.classList.toggle("bad", !!msg);
-    wrap.classList.toggle("good", !msg && key !== "terms" && !!el.value && key !== "ref");
+    wrap.classList.toggle("good", !msg && key !== "terms" && key !== "ref" && !!el.value);
     wrap.querySelector(".err").textContent = msg;
     el.setAttribute("aria-invalid", msg ? "true" : "false");
     return !msg;
@@ -344,7 +401,7 @@ select.ctl{appearance:none;-webkit-appearance:none;padding-right:42px;background
   });
   $("terms").addEventListener("change", function(){ validate("terms"); });
 
-  /* ---------- Étapes ---------- */
+  /* Étapes */
   var step = 1;
   function go(n){
     step = n;
@@ -352,8 +409,7 @@ select.ctl{appearance:none;-webkit-appearance:none;padding-right:42px;background
     $("step2").hidden = n !== 2;
     $("stepLabel").textContent = "Étape " + n + " sur 2";
     $("stepName").textContent = n === 1 ? "Vos informations" : "Sécurité";
-    var bars = document.querySelectorAll(".bars i");
-    bars[1].classList.toggle("on", n === 2);
+    document.querySelectorAll(".bars i")[1].classList.toggle("on", n === 2);
     $("banner").classList.remove("show");
     window.scrollTo({top:0});
     (n === 1 ? $("name") : $("password")).focus({preventScroll:true});
@@ -361,7 +417,7 @@ select.ctl{appearance:none;-webkit-appearance:none;padding-right:42px;background
   $("next").addEventListener("click", function(){ if (validateAll(["name","email","country","phone"])) go(2); });
   $("back").addEventListener("click", function(){ go(1); });
 
-  /* ---------- Mot de passe ---------- */
+  /* Mot de passe */
   $("togglePw").addEventListener("click", function(){
     var show = $("password").type === "password";
     $("password").type = show ? "text" : "password";
@@ -383,7 +439,7 @@ select.ctl{appearance:none;-webkit-appearance:none;padding-right:42px;background
     if ($("confirm").value) validate("confirm");
   });
 
-  /* ---------- Parrainage (pré-rempli via ?ref=CODE) ---------- */
+  /* Parrainage, pré-rempli via ?ref=CODE */
   function openRef(open){
     $("refBox").classList.toggle("open", open);
     $("refToggle").setAttribute("aria-expanded", open ? "true" : "false");
@@ -399,7 +455,7 @@ select.ctl{appearance:none;-webkit-appearance:none;padding-right:42px;background
     }
   } catch (e) {}
 
-  /* ---------- Envoi ---------- */
+  /* Envoi */
   function submitRegistration(payload){
     return new Promise(function(resolve){ setTimeout(resolve, 900); });
   }
