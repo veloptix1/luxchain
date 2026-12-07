@@ -3,439 +3,899 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LuxChain - Inscription</title>
+<title>LuxChain — Créer un compte</title>
 <style>
   * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+    font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif;
+    -webkit-tap-highlight-color: transparent;
   }
+
+  :root {
+    --sky-50: #f0f9ff;
+    --sky-100: #e0f2fe;
+    --sky-200: #bae6fd;
+    --sky-300: #7dd3fc;
+    --sky-400: #38bdf8;
+    --sky-500: #0ea5e9;
+    --sky-600: #0284c7;
+    --sky-700: #0369a1;
+    --white: #ffffff;
+    --ink: #0c2d48;
+    --ink-soft: #3d5a72;
+    --line: #d6ecfa;
+    --ok: #0f9d76;
+    --err: #e05561;
+  }
+
+  html, body { height: 100%; }
 
   body {
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #0a0a0f;
-    overflow: hidden;
+    padding: 28px 16px;
+    background:
+      radial-gradient(1100px 620px at 12% -10%, #e6f6ff 0%, transparent 60%),
+      radial-gradient(900px 560px at 92% 110%, #d3ecfd 0%, transparent 62%),
+      linear-gradient(158deg, #f4fbff 0%, #e9f6ff 46%, #ddf0fe 100%);
+    color: var(--ink);
     position: relative;
+    overflow-x: hidden;
   }
 
-  /* Fond cinématographique animé */
-  .bg-layer {
+  /* --- Décor : halos & vagues lumineuses --- */
+  .aurora {
     position: fixed;
-    inset: 0;
-    background:
-      radial-gradient(ellipse at 20% 20%, rgba(255, 180, 50, 0.15), transparent 50%),
-      radial-gradient(ellipse at 80% 80%, rgba(120, 80, 255, 0.2), transparent 50%),
-      radial-gradient(ellipse at 50% 50%, rgba(20, 20, 40, 1), #050508 80%);
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
     z-index: 0;
   }
+  .aurora.a1 { width: 520px; height: 520px; top: -180px; left: -140px; background: rgba(56,189,248,.38); animation: drift 18s ease-in-out infinite alternate; }
+  .aurora.a2 { width: 460px; height: 460px; bottom: -170px; right: -120px; background: rgba(125,211,252,.42); animation: drift 22s ease-in-out infinite alternate-reverse; }
+  .aurora.a3 { width: 320px; height: 320px; top: 40%; left: 55%; background: rgba(255,255,255,.85); filter: blur(70px); animation: drift 26s ease-in-out infinite alternate; }
 
-  .light-beam {
-    position: fixed;
-    top: -50%;
-    left: 50%;
-    width: 400px;
-    height: 200%;
-    background: linear-gradient(180deg, rgba(255, 200, 80, 0.25), transparent 70%);
-    transform: translateX(-50%) rotate(15deg);
-    filter: blur(60px);
-    animation: beam 8s ease-in-out infinite alternate;
-    z-index: 1;
-    pointer-events: none;
+  @keyframes drift {
+    0%   { transform: translate(0,0) scale(1); }
+    100% { transform: translate(40px,-30px) scale(1.12); }
   }
 
-  .light-beam.second {
-    left: 20%;
-    background: linear-gradient(180deg, rgba(120, 80, 255, 0.2), transparent 70%);
-    transform: translateX(-50%) rotate(-20deg);
-    animation-delay: 2s;
-  }
-
-  @keyframes beam {
-    0% { opacity: 0.4; transform: translateX(-50%) rotate(15deg) scaleY(1); }
-    100% { opacity: 0.8; transform: translateX(-50%) rotate(20deg) scaleY(1.2); }
-  }
-
-  /* Particules flottantes */
-  .particles {
+  .grid-veil {
     position: fixed;
     inset: 0;
-    z-index: 1;
+    z-index: 0;
     pointer-events: none;
+    background-image:
+      linear-gradient(rgba(14,165,233,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(14,165,233,.055) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 0%, transparent 78%);
   }
 
-  .particle {
-    position: absolute;
-    width: 3px;
-    height: 3px;
-    background: rgba(255, 210, 120, 0.8);
-    border-radius: 50%;
-    box-shadow: 0 0 10px rgba(255, 210, 120, 0.9);
-    animation: float 12s linear infinite;
-  }
-
-  @keyframes float {
-    0% { transform: translateY(100vh) scale(0); opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
-    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
-  }
-
-  /* Carte d'inscription */
+  /* --- Carte --- */
   .card {
     position: relative;
-    z-index: 10;
-    width: 420px;
-    max-width: 92vw;
-    max-height: 94vh;
+    z-index: 5;
+    width: 452px;
+    max-width: 100%;
+    max-height: calc(100vh - 56px);
     overflow-y: auto;
-    padding: 40px 36px;
-    border-radius: 22px;
-    background: rgba(16, 16, 24, 0.75);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    border: 1px solid rgba(255, 200, 100, 0.25);
+    padding: 42px 38px 34px;
+    border-radius: 34px;
+    background: linear-gradient(180deg, rgba(255,255,255,.94) 0%, rgba(255,255,255,.88) 100%);
+    border: 1px solid rgba(255,255,255,.95);
     box-shadow:
-      0 0 40px rgba(255, 180, 60, 0.15),
-      0 25px 60px rgba(0, 0, 0, 0.7),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    animation: cardIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+      0 0 0 1px rgba(14,165,233,.08),
+      0 30px 70px -22px rgba(3,105,161,.30),
+      0 12px 28px -14px rgba(3,105,161,.18),
+      inset 0 1px 0 #fff;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    animation: cardEnter .9s cubic-bezier(.16,1,.3,1) both;
   }
 
-  .card::-webkit-scrollbar { width: 6px; }
-  .card::-webkit-scrollbar-thumb { background: rgba(255,200,100,0.3); border-radius: 3px; }
+  .card::-webkit-scrollbar { width: 7px; }
+  .card::-webkit-scrollbar-track { background: transparent; }
+  .card::-webkit-scrollbar-thumb { background: var(--sky-200); border-radius: 8px; }
+  .card::-webkit-scrollbar-thumb:hover { background: var(--sky-300); }
 
-  @keyframes cardIn {
-    0% { opacity: 0; transform: translateY(60px) scale(0.94); filter: blur(8px); }
-    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  @keyframes cardEnter {
+    from { opacity: 0; transform: translateY(34px) scale(.965); filter: blur(10px); }
+    to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
   }
 
-  /* Logo */
-  .logo-wrap {
-    text-align: center;
-    margin-bottom: 26px;
-    animation: fadeUp 1s 0.2s both;
-  }
-
-  .logo {
-    font-size: 2.2rem;
-    font-weight: 800;
-    letter-spacing: 2px;
-    background: linear-gradient(135deg, #ffd76a, #ff9d3c, #ffd76a);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: shine 3s linear infinite;
-    display: inline-flex;
+  /* --- En-tête --- */
+  .brand {
+    display: flex;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 6px;
+    animation: rise .8s .12s both;
   }
 
-  .logo svg { width: 34px; height: 34px; filter: drop-shadow(0 0 8px rgba(255,200,80,0.8)); }
-
-  @keyframes shine {
-    to { background-position: 200% center; }
+  .brand-badge {
+    width: 46px; height: 46px;
+    display: grid; place-items: center;
+    border-radius: 15px;
+    background: linear-gradient(150deg, var(--sky-400), var(--sky-600));
+    box-shadow: 0 10px 22px -8px rgba(2,132,199,.65), inset 0 1px 0 rgba(255,255,255,.55);
+    flex: 0 0 auto;
   }
+  .brand-badge svg { width: 24px; height: 24px; stroke: #fff; }
 
-  .subtitle {
-    margin-top: 6px;
-    font-size: 0.82rem;
-    color: rgba(220, 220, 235, 0.55);
-    letter-spacing: 3px;
+  .brand-name {
+    font-size: 1.82rem;
+    font-weight: 800;
+    letter-spacing: .5px;
+    color: var(--sky-700);
+    line-height: 1;
+  }
+  .brand-name span { color: var(--sky-400); }
+
+  .tagline {
+    text-align: center;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .18em;
     text-transform: uppercase;
+    color: var(--ink-soft);
+    opacity: .72;
+    margin-bottom: 30px;
+    animation: rise .8s .2s both;
   }
 
-  /* Champs */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* --- Champs --- */
   .field {
     position: relative;
-    margin-bottom: 18px;
-    animation: fadeUp 0.8s both;
+    margin-bottom: 15px;
+    animation: rise .7s both;
   }
-
-  .field:nth-child(2) { animation-delay: 0.3s; }
-  .field:nth-child(3) { animation-delay: 0.4s; }
-  .field:nth-child(4) { animation-delay: 0.5s; }
-  .field:nth-child(5) { animation-delay: 0.6s; }
-  .field:nth-child(6) { animation-delay: 0.7s; }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  .field:nth-of-type(1) { animation-delay: .26s; }
+  .field:nth-of-type(2) { animation-delay: .32s; }
+  .field:nth-of-type(3) { animation-delay: .38s; }
+  .field:nth-of-type(4) { animation-delay: .44s; }
+  .field:nth-of-type(5) { animation-delay: .50s; }
+  .field:nth-of-type(6) { animation-delay: .56s; }
 
   .field input {
     width: 100%;
-    padding: 15px 16px 15px 46px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 12px;
-    color: #f0f0f5;
-    font-size: 0.95rem;
+    height: 54px;
+    padding: 0 18px 0 50px;
+    border-radius: 16px;
+    border: 1.6px solid var(--line);
+    background: var(--white);
+    color: var(--ink);
+    font-size: .95rem;
+    font-weight: 500;
     outline: none;
-    transition: all 0.35s ease;
+    transition: border-color .25s, box-shadow .25s, background .25s, transform .18s;
   }
 
   .field input::placeholder {
-    color: rgba(200, 200, 215, 0.4);
+    color: #9fb8ca;
+    font-weight: 400;
   }
+
+  .field input:hover { border-color: var(--sky-200); }
 
   .field input:focus {
-    border-color: rgba(255, 200, 90, 0.7);
-    background: rgba(255, 200, 90, 0.06);
-    box-shadow: 0 0 0 4px rgba(255, 190, 70, 0.12), 0 0 20px rgba(255, 190, 70, 0.15);
-    transform: translateY(-1px);
+    border-color: var(--sky-400);
+    background: var(--sky-50);
+    box-shadow: 0 0 0 4px rgba(56,189,248,.16), 0 8px 20px -12px rgba(2,132,199,.5);
   }
 
-  .field .icon {
+  .field .ico {
     position: absolute;
-    left: 15px;
+    left: 17px;
     top: 50%;
     transform: translateY(-50%);
-    width: 19px;
-    height: 19px;
-    stroke: rgba(255, 200, 100, 0.55);
-    transition: stroke 0.3s;
+    width: 19px; height: 19px;
+    stroke: #a8c3d6;
+    transition: stroke .25s;
     pointer-events: none;
   }
+  .field input:focus ~ .ico { stroke: var(--sky-500); }
 
-  .field input:focus + .icon,
-  .field input:not(:placeholder-shown) + .icon {
-    stroke: #ffd76a;
+  /* Champ mot de passe : bouton oeil */
+  .toggle-eye {
+    position: absolute;
+    right: 12px; top: 50%;
+    transform: translateY(-50%);
+    width: 34px; height: 34px;
+    display: grid; place-items: center;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .toggle-eye:hover { background: var(--sky-100); }
+  .toggle-eye svg { width: 18px; height: 18px; stroke: var(--ink-soft); }
+
+  /* Jauge mot de passe */
+  .pw-meter {
+    display: flex;
+    gap: 5px;
+    margin: -7px 2px 14px;
+    height: 4px;
+  }
+  .pw-meter i {
+    flex: 1;
+    border-radius: 4px;
+    background: var(--sky-100);
+    transition: background .3s;
+  }
+  .pw-meter.s1 i:nth-child(1) { background: var(--err); }
+  .pw-meter.s2 i:nth-child(-n+2) { background: #f2a93b; }
+  .pw-meter.s3 i:nth-child(-n+3) { background: var(--sky-400); }
+  .pw-meter.s4 i { background: var(--ok); }
+
+  /* --- Sélecteur de pays --- */
+  .country-block { margin-bottom: 15px; animation: rise .7s .62s both; }
+
+  .country-trigger {
+    width: 100%;
+    height: 54px;
+    padding: 0 16px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    border-radius: 16px;
+    border: 1.6px solid var(--line);
+    background: var(--white);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color .25s, box-shadow .25s, background .25s;
+  }
+  .country-trigger:hover { border-color: var(--sky-200); }
+  .country-trigger:focus-visible,
+  .country-trigger.open {
+    border-color: var(--sky-400);
+    background: var(--sky-50);
+    box-shadow: 0 0 0 4px rgba(56,189,248,.16);
+    outline: none;
   }
 
-  /* Bouton */
+  .flag {
+    font-size: 1.42rem;
+    line-height: 1;
+    flex: 0 0 auto;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,.12));
+  }
+
+  .c-label {
+    flex: 1;
+    font-size: .95rem;
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .c-label.ph { color: #9fb8ca; font-weight: 400; }
+
+  .c-code {
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    color: var(--sky-600);
+    background: var(--sky-100);
+    padding: 4px 9px;
+    border-radius: 8px;
+    flex: 0 0 auto;
+  }
+
+  .chev {
+    width: 16px; height: 16px;
+    stroke: var(--ink-soft);
+    flex: 0 0 auto;
+    transition: transform .3s;
+  }
+  .country-trigger.open .chev { transform: rotate(180deg); }
+
+  /* Panneau déroulant */
+  .country-panel {
+    position: absolute;
+    left: 0; right: 0;
+    z-index: 60;
+    margin-top: 8px;
+    border-radius: 20px;
+    background: var(--white);
+    border: 1.5px solid var(--sky-100);
+    box-shadow: 0 26px 60px -18px rgba(3,105,161,.35), 0 8px 20px -10px rgba(3,105,161,.2);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-10px) scale(.985);
+    pointer-events: none;
+    transition: opacity .24s, transform .24s;
+  }
+  .country-panel.open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .cp-search {
+    padding: 12px 12px 8px;
+    border-bottom: 1px solid var(--sky-50);
+    position: sticky;
+    top: 0;
+    background: var(--white);
+    z-index: 2;
+  }
+  .cp-search input {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px 0 38px;
+    border-radius: 12px;
+    border: 1.5px solid var(--sky-100);
+    background: var(--sky-50);
+    font-size: .88rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .cp-search input::placeholder { color: #9fb8ca; }
+  .cp-search input:focus {
+    border-color: var(--sky-300);
+    box-shadow: 0 0 0 3px rgba(56,189,248,.15);
+  }
+  .cp-search .s-ico {
+    position: absolute;
+    left: 24px; top: 50%;
+    transform: translateY(-50%);
+    width: 16px; height: 16px;
+    stroke: var(--sky-400);
+    pointer-events: none;
+    margin-top: 2px;
+  }
+
+  .cp-list {
+    max-height: 258px;
+    overflow-y: auto;
+    padding: 6px;
+    scroll-behavior: smooth;
+  }
+  .cp-list::-webkit-scrollbar { width: 7px; }
+  .cp-list::-webkit-scrollbar-thumb { background: var(--sky-200); border-radius: 8px; }
+  .cp-list::-webkit-scrollbar-thumb:hover { background: var(--sky-300); }
+
+  .cp-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background .16s;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    font-size: .9rem;
+    font-weight: 500;
+    color: var(--ink);
+    font-family: inherit;
+  }
+  .cp-item:hover, .cp-item.hl { background: var(--sky-50); }
+  .cp-item[aria-selected="true"] {
+    background: var(--sky-100);
+    font-weight: 700;
+    color: var(--sky-700);
+  }
+  .cp-item .flag { font-size: 1.3rem; }
+  .cp-item .n { flex: 1; }
+  .cp-item .cc {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    color: var(--sky-600);
+    background: var(--sky-50);
+    padding: 3px 8px;
+    border-radius: 7px;
+  }
+  .cp-item[aria-selected="true"] .cc { background: var(--white); }
+
+  .cp-empty {
+    padding: 22px 12px;
+    text-align: center;
+    font-size: .85rem;
+    color: #9fb8ca;
+  }
+
+  /* --- Messages --- */
+  .msg {
+    display: none;
+    margin: 4px 2px 14px;
+    padding: 11px 15px;
+    border-radius: 13px;
+    font-size: .85rem;
+    font-weight: 600;
+    animation: rise .3s both;
+  }
+  .msg.error { display: block; background: #fdeff0; color: var(--err); border: 1px solid #f8d4d8; }
+  .msg.ok { display: block; background: #eafaf3; color: var(--ok); border: 1px solid #c6f0e0; }
+
+  /* --- Bouton principal --- */
   .btn {
     width: 100%;
-    padding: 16px;
-    margin-top: 10px;
+    height: 56px;
+    margin-top: 6px;
     border: none;
-    border-radius: 12px;
+    border-radius: 18px;
     font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: 1.5px;
+    font-weight: 800;
+    letter-spacing: .06em;
     text-transform: uppercase;
+    color: var(--white);
     cursor: pointer;
-    color: #1a1206;
-    background: linear-gradient(135deg, #ffd76a, #ffab3c);
-    box-shadow: 0 8px 25px rgba(255, 170, 50, 0.35);
-    transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
-    animation: fadeUp 0.8s 0.85s both;
+    background: linear-gradient(135deg, var(--sky-400) 0%, var(--sky-600) 100%);
+    box-shadow: 0 16px 32px -12px rgba(2,132,199,.7), inset 0 1px 0 rgba(255,255,255,.35);
+    transition: transform .2s, box-shadow .25s, filter .25s;
+    animation: rise .7s .68s both;
   }
 
   .btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 35px rgba(255, 170, 50, 0.55);
+    filter: brightness(1.06);
+    box-shadow: 0 22px 42px -14px rgba(2,132,199,.8), inset 0 1px 0 rgba(255,255,255,.4);
   }
+  .btn:active { transform: translateY(0) scale(.988); }
 
-  .btn:active { transform: translateY(0) scale(0.98); }
-
-  .btn::before {
+  .btn::after {
     content: '';
     position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
-    transition: left 0.6s;
+    top: 0; left: -120%;
+    width: 60%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent);
+    transform: skewX(-22deg);
+    transition: left .7s ease;
   }
+  .btn:hover::after { left: 130%; }
 
-  .btn:hover::before { left: 100%; }
-
-  /* Lien connexion */
-  .bottom-text {
+  /* --- Pied --- */
+  .foot {
     text-align: center;
-    margin-top: 22px;
-    font-size: 0.85rem;
-    color: rgba(200, 200, 215, 0.5);
-    animation: fadeUp 0.8s 0.95s both;
+    margin-top: 20px;
+    font-size: .87rem;
+    color: var(--ink-soft);
+    animation: rise .7s .74s both;
   }
-
-  .bottom-text a {
-    color: #ffd76a;
+  .foot a {
+    color: var(--sky-600);
+    font-weight: 700;
     text-decoration: none;
-    font-weight: 600;
-    transition: color 0.3s;
+    position: relative;
   }
-
-  .bottom-text a:hover { color: #fff; }
-
-  /* Reflet animé sur la carte */
-  .card::after {
+  .foot a::after {
     content: '';
     position: absolute;
-    top: 0;
-    left: -60%;
-    width: 40%;
-    height: 100%;
-    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.06), transparent);
-    transform: skewX(-20deg);
-    animation: reflect 6s ease-in-out infinite;
-    pointer-events: none;
+    left: 0; bottom: -2px;
+    width: 100%; height: 2px;
+    border-radius: 2px;
+    background: var(--sky-300);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .28s;
+  }
+  .foot a:hover::after { transform: scaleX(1); }
+
+  .legal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-size: .73rem;
+    color: #93aec1;
+    animation: rise .7s .8s both;
+  }
+  .legal svg { width: 13px; height: 13px; stroke: var(--sky-400); }
+
+  /* Accessibilité focus */
+  :focus-visible { outline: 2px solid var(--sky-400); outline-offset: 2px; }
+
+  @media (max-width: 480px) {
+    .card { padding: 32px 22px 26px; border-radius: 26px; }
+    .brand-name { font-size: 1.55rem; }
+    .brand-badge { width: 40px; height: 40px; border-radius: 13px; }
   }
 
-  @keyframes reflect {
-    0%, 100% { left: -60%; }
-    50% { left: 130%; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   }
-
-  /* Message d'erreur / succès */
-  .msg {
-    font-size: 0.8rem;
-    margin-top: 6px;
-    padding-left: 4px;
-    display: none;
-  }
-  .msg.error { color: #ff6b6b; display: block; }
-  .msg.ok { color: #6bff9e; display: block; }
-
-  .field.invalid input { border-color: rgba(255, 90, 90, 0.7); }
 </style>
 </head>
 <body>
 
-<div class="bg-layer"></div>
-<div class="light-beam"></div>
-<div class="light-beam second"></div>
-<div class="particles" id="particles"></div>
+<div class="aurora a1"></div>
+<div class="aurora a2"></div>
+<div class="aurora a3"></div>
+<div class="grid-veil"></div>
 
-<div class="card">
-  <div class="logo-wrap">
-    <div class="logo">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-        <path d="M2 17l10 5 10-5"/>
-        <path d="M2 12l10 5 10-5"/>
+<main class="card">
+  <header class="brand">
+    <div class="brand-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2 3 7l9 5 9-5-9-5z"/>
+        <path d="m3 12 9 5 9-5"/>
+        <path d="m3 17 9 5 9-5"/>
       </svg>
-      LUXCHAIN
     </div>
-    <div class="subtitle">Rejoignez l'univers</div>
-  </div>
+    <div class="brand-name">Lux<span>Chain</span></div>
+  </header>
+  <p class="tagline">Créez votre espace en quelques secondes</p>
 
-  <form id="registerForm" novalidate>
+  <form id="form" novalidate>
+
+    <!-- Nom -->
     <div class="field">
-      <input type="text" id="name" placeholder="Nom complet" autocomplete="name">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-        <circle cx="12" cy="7" r="4"/>
+      <input id="name" type="text" placeholder="Nom complet" autocomplete="name" required>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
       </svg>
     </div>
 
+    <!-- Téléphone -->
     <div class="field">
-      <input type="tel" id="phone" placeholder="Numéro de téléphone" autocomplete="tel">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+      <input id="phone" type="tel" placeholder="Numéro de téléphone" autocomplete="tel" required>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>
       </svg>
     </div>
 
+    <!-- Email -->
     <div class="field">
-      <input type="email" id="email" placeholder="Adresse e-mail" autocomplete="email">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="2" y="4" width="20" height="16" rx="2"/>
-        <path d="m22 7-10 6L2 7"/>
+      <input id="email" type="email" placeholder="Adresse e-mail" autocomplete="email" required>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/>
       </svg>
     </div>
 
+    <!-- Pays (54 pays d'Afrique) -->
+    <div class="field country-block" style="position:relative; margin-bottom:15px;">
+      <button type="button" class="country-trigger" id="countryTrigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="countryPanel">
+        <span class="flag" id="selFlag">🌍</span>
+        <span class="c-label ph" id="selLabel">Sélectionnez votre pays</span>
+        <span class="c-code" id="selCode" hidden></span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </button>
+
+      <div class="country-panel" id="countryPanel" role="listbox" aria-label="Liste des pays d'Afrique">
+        <div class="cp-search">
+          <svg class="s-ico" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" id="countrySearch" placeholder="Rechercher un pays…" aria-label="Rechercher un pays" autocomplete="off">
+        </div>
+        <div class="cp-list" id="countryList"></div>
+      </div>
+    </div>
+
+    <!-- Mot de passe -->
     <div class="field">
-      <input type="password" id="password" placeholder="Mot de passe" autocomplete="new-password">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="11" width="18" height="11" rx="2"/>
-        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      <input id="password" type="password" placeholder="Mot de passe" autocomplete="new-password" required>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
       </svg>
+      <button type="button" class="toggle-eye" data-target="password" aria-label="Afficher le mot de passe">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
     </div>
 
+    <div class="pw-meter" id="pwMeter"><i></i><i></i><i></i><i></i></div>
+
+    <!-- Confirmation -->
     <div class="field">
-      <input type="password" id="confirm" placeholder="Répéter le mot de passe" autocomplete="new-password">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 12l2 2 4-4"/>
-        <circle cx="12" cy="12" r="10"/>
+      <input id="confirm" type="password" placeholder="Répétez le mot de passe" autocomplete="new-password" required>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-4.8"/>
       </svg>
+      <button type="button" class="toggle-eye" data-target="confirm" aria-label="Afficher la confirmation">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
     </div>
 
+    <!-- Code parrainage -->
     <div class="field">
-      <input type="text" id="ref" placeholder="Code de parrainage (optionnel)">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
-        <line x1="7" y1="7" x2="7.01" y2="7"/>
+      <input id="ref" type="text" placeholder="Code de parrainage (optionnel)" autocomplete="off">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/>
+        <circle cx="7" cy="7" r="1.2"/>
       </svg>
     </div>
 
-    <div class="msg" id="msg"></div>
+    <div class="msg" id="msg" role="alert"></div>
 
     <button type="submit" class="btn">Créer mon compte</button>
   </form>
 
-  <div class="bottom-text">
-    Déjà membre ? <a href="#">Se connecter</a>
-  </div>
-</div>
+  <p class="foot">Déjà membre ? <a href="#">Se connecter</a></p>
+
+  <p class="legal">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </svg>
+    Données chiffrées et protégées
+  </p>
+</main>
 
 <script>
-  // Génération des particules
-  const container = document.getElementById('particles');
-  for (let i = 0; i < 35; i++) {
-    const p = document.createElement('div');
-    p.className = 'particle';
-    p.style.left = Math.random() * 100 + '%';
-    p.style.animationDelay = Math.random() * 12 + 's';
-    p.style.animationDuration = (8 + Math.random() * 8) + 's';
-    p.style.opacity = 0.3 + Math.random() * 0.7;
-    p.style.width = p.style.height = (1 + Math.random() * 3) + 'px';
-    container.appendChild(p);
+/* ============================================================
+   LISTE DES 54 PAYS D'AFRIQUE — drapeau + code téléphonique
+   ============================================================ */
+const AFRICA = [
+  { n: "Afrique du Sud",        f: "🇿🇦", d: "+27"  },
+  { n: "Algérie",               f: "🇩🇿", d: "+213" },
+  { n: "Angola",                f: "🇦🇴", d: "+244" },
+  { n: "Bénin",                 f: "🇧🇯", d: "+229" },
+  { n: "Botswana",              f: "🇧🇼", d: "+267" },
+  { n: "Burkina Faso",          f: "🇧🇫", d: "+226" },
+  { n: "Burundi",               f: "🇧🇮", d: "+257" },
+  { n: "Cameroun",              f: "🇨🇲", d: "+237" },
+  { n: "Cap-Vert",              f: "🇨🇻", d: "+238" },
+  { n: "République Centrafricaine", f: "🇨🇫", d: "+236" },
+  { n: "Comores",               f: "🇰🇲", d: "+269" },
+  { n: "Congo-Brazzaville",     f: "🇨🇬", d: "+242" },
+  { n: "Congo (RDC)",           f: "🇨🇩", d: "+243" },
+  { n: "Côte d'Ivoire",         f: "🇨🇮", d: "+225" },
+  { n: "Djibouti",              f: "🇩🇯", d: "+253" },
+  { n: "Égypte",                f: "🇪🇬", d: "+20"  },
+  { n: "Érythrée",              f: "🇪🇷", d: "+291" },
+  { n: "Eswatini",              f: "🇸🇿", d: "+268" },
+  { n: "Éthiopie",              f: "🇪🇹", d: "+251" },
+  { n: "Gabon",                 f: "🇬🇦", d: "+241" },
+  { n: "Gambie",                f: "🇬🇲", d: "+220" },
+  { n: "Ghana",                 f: "🇬🇭", d: "+233" },
+  { n: "Guinée",                f: "🇬🇳", d: "+224" },
+  { n: "Guinée-Bissau",         f: "🇬🇼", d: "+245" },
+  { n: "Guinée Équatoriale",    f: "🇬🇶", d: "+240" },
+  { n: "Kenya",                 f: "🇰🇪", d: "+254" },
+  { n: "Lesotho",               f: "🇱🇸", d: "+266" },
+  { n: "Liberia",               f: "🇱🇷", d: "+231" },
+  { n: "Libye",                 f: "🇱🇾", d: "+218" },
+  { n: "Madagascar",            f: "🇲🇬", d: "+261" },
+  { n: "Malawi",                f: "🇲🇼", d: "+265" },
+  { n: "Mali",                  f: "🇲🇱", d: "+223" },
+  { n: "Maroc",                 f: "🇲🇦", d: "+212" },
+  { n: "Maurice",               f: "🇲🇺", d: "+230" },
+  { n: "Mauritanie",            f: "🇲🇷", d: "+222" },
+  { n: "Mozambique",            f: "🇲🇿", d: "+258" },
+  { n: "Namibie",               f: "🇳🇦", d: "+264" },
+  { n: "Niger",                 f: "🇳🇪", d: "+227" },
+  { n: "Nigeria",               f: "🇳🇬", d: "+234" },
+  { n: "Ouganda",               f: "🇺🇬", d: "+256" },
+  { n: "Rwanda",                f: "🇷🇼", d: "+250" },
+  { n: "Sao Tomé-et-Principe",  f: "🇸🇹", d: "+239" },
+  { n: "Sénégal",               f: "🇸🇳", d: "+221" },
+  { n: "Seychelles",            f: "🇸🇨", d: "+248" },
+  { n: "Sierra Leone",          f: "🇸🇱", d: "+232" },
+  { n: "Somalie",               f: "🇸🇴", d: "+252" },
+  { n: "Soudan",                f: "🇸🇩", d: "+249" },
+  { n: "Soudan du Sud",         f: "🇸🇸", d: "+211" },
+  { n: "Tanzanie",              f: "🇹🇿", d: "+255" },
+  { n: "Tchad",                 f: "🇹🇩", d: "+235" },
+  { n: "Togo",                  f: "🇹🇬", d: "+228" },
+  { n: "Tunisie",               f: "🇹🇳", d: "+216" },
+  { n: "Zambie",                f: "🇿🇲", d: "+260" },
+  { n: "Zimbabwe",              f: "🇿🇼", d: "+263" }
+];
+
+/* ============================ DOM ============================ */
+const trigger      = document.getElementById('countryTrigger');
+const panel        = document.getElementById('countryPanel');
+const listEl       = document.getElementById('countryList');
+const searchEl     = document.getElementById('countrySearch');
+const selFlag      = document.getElementById('selFlag');
+const selLabel     = document.getElementById('selLabel');
+const selCode      = document.getElementById('selCode');
+const phoneInput   = document.getElementById('phone');
+const form         = document.getElementById('form');
+const msgBox       = document.getElementById('msg');
+const pwMeter      = document.getElementById('pwMeter');
+const pwInput      = document.getElementById('password');
+const confirmInput = document.getElementById('confirm');
+
+let selectedCountry = null;
+let highlightIndex  = -1;
+
+/* =================== SÉLECTEUR DE PAYS ==================== */
+function normalize(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function renderList(filter = '') {
+  const q = normalize(filter.trim());
+  const data = AFRICA.filter(c => normalize(c.n).includes(q) || c.d.includes(q));
+
+  listEl.innerHTML = '';
+
+  if (!data.length) {
+    listEl.innerHTML = '<div class="cp-empty">Aucun pays trouvé</div>';
+    return;
   }
 
-  // Validation du formulaire
-  const form = document.getElementById('registerForm');
-  const msg = document.getElementById('msg');
-
-  function showMsg(text, type) {
-    msg.textContent = text;
-    msg.className = 'msg ' + type;
-  }
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    msg.className = 'msg';
-
-    const name = document.getElementById('name').value.trim();
-    const phone = document.getElementById('phone').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const password = document.getElementById('password').value;
-    const confirm = document.getElementById('confirm').value;
-    const ref = document.getElementById('ref').value.trim();
-
-    if (!name || !phone || !email || !password || !confirm) {
-      return showMsg('Veuillez remplir tous les champs obligatoires.', 'error');
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return showMsg('Adresse e-mail invalide.', 'error');
-    }
-
-    if (!/^[+\d][\d\s.-]{6,}$/.test(phone)) {
-      return showMsg('Numéro de téléphone invalide.', 'error');
-    }
-
-    if (password.length < 6) {
-      return showMsg('Le mot de passe doit contenir au moins 6 caractères.', 'error');
-    }
-
-    if (password !== confirm) {
-      return showMsg('Les mots de passe ne correspondent pas.', 'error');
-    }
-
-    showMsg('Inscription réussie ! Bienvenue sur LuxChain 🎬', 'ok');
-
-    // Ici tu peux envoyer les données à ton backend
-    const data = { name, phone, email, password, ref };
-    console.log('Données envoyées :', data);
+  data.forEach(country => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cp-item';
+    btn.setAttribute('role', 'option');
+    btn.setAttribute('aria-selected', selectedCountry && selectedCountry.n === country.n ? 'true' : 'false');
+    btn.innerHTML =
+      `<span class="flag">${country.f}</span>
+       <span class="n">${country.n}</span>
+       <span class="cc">${country.d}</span>`;
+    btn.addEventListener('click', () => selectCountry(country));
+    listEl.appendChild(btn);
   });
+  highlightIndex = -1;
+}
+
+function openPanel() {
+  panel.classList.add('open');
+  trigger.classList.add('open');
+  trigger.setAttribute('aria-expanded', 'true');
+  searchEl.value = '';
+  renderList();
+  requestAnimationFrame(() => searchEl.focus());
+}
+
+function closePanel() {
+  panel.classList.remove('open');
+  trigger.classList.remove('open');
+  trigger.setAttribute('aria-expanded', 'false');
+  highlightIndex = -1;
+}
+
+function selectCountry(country) {
+  selectedCountry = country;
+  selFlag.textContent  = country.f;
+  selLabel.textContent = country.n;
+  selLabel.classList.remove('ph');
+  selCode.textContent  = country.d;
+  selCode.hidden       = false;
+  closePanel();
+
+  // Préfixe automatique dans le champ téléphone si vide
+  const current = phoneInput.value.trim();
+  if (!current || current === '+') phoneInput.value = country.d + ' ';
+  phoneInput.focus();
+}
+
+trigger.addEventListener('click', () => {
+  panel.classList.contains('open') ? closePanel() : openPanel();
+});
+
+searchEl.addEventListener('input', e => renderList(e.target.value));
+
+// Navigation clavier dans le panneau
+panel.addEventListener('keydown', e => {
+  const items = [...listEl.querySelectorAll('.cp-item')];
+  if (!items.length) return;
+
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    items.forEach(i => i.classList.remove('hl'));
+    if (e.key === 'ArrowDown') highlightIndex = (highlightIndex + 1) % items.length;
+    else highlightIndex = (highlightIndex - 1 + items.length) % items.length;
+    items[highlightIndex].classList.add('hl');
+    items[highlightIndex].scrollIntoView({ block: 'nearest' });
+  } else if (e.key === 'Enter' && highlightIndex >= 0) {
+    e.preventDefault();
+    items[highlightIndex].click();
+  } else if (e.key === 'Escape') {
+    closePanel();
+    trigger.focus();
+  }
+});
+
+// Fermer en cliquant ailleurs
+document.addEventListener('click', e => {
+  if (!trigger.contains(e.target) && !panel.contains(e.target)) closePanel();
+});
+
+/* ================== AFFICHER LES MOTS DE PASSE ================== */
+document.querySelectorAll('.toggle-eye').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = document.getElementById(btn.dataset.target);
+    const show = target.type === 'password';
+    target.type = show ? 'text' : 'password';
+    btn.setAttribute('aria-label', show ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+    btn.style.background = show ? 'var(--sky-100)' : 'transparent';
+    btn.querySelector('svg').style.stroke = show ? 'var(--sky-600)' : 'var(--ink-soft)';
+    target.focus();
+  });
+});
+
+/* ================== JAUGE DE MOT DE PASSE ================== */
+pwInput.addEventListener('input', () => {
+  const v = pwInput.value;
+  let score = 0;
+  if (v.length >= 6) score++;
+  if (v.length >= 10) score++;
+  if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
+  if (/\d/.test(v) && /[^A-Za-z0-9]/.test(v)) score++;
+  pwMeter.className = 'pw-meter' + (v ? ' s' + Math.max(1, score) : '');
+});
+
+/* ================== VALIDATION FORMULAIRE ================== */
+function showMsg(text, type) {
+  msgBox.textContent = text;
+  msgBox.className = 'msg ' + type;
+  msgBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  msgBox.className = 'msg';
+
+  const name     = document.getElementById('name').value.trim();
+  const phone    = phoneInput.value.trim();
+  const email    = document.getElementById('email').value.trim();
+  const password = pwInput.value;
+  const confirm  = confirmInput.value;
+  const ref      = document.getElementById('ref').value.trim();
+
+  if (!name || !phone || !email || !password || !confirm) {
+    return showMsg('Merci de remplir tous les champs obligatoires.', 'error');
+  }
+  if (!selectedCountry) {
+    return showMsg('Veuillez sélectionner votre pays.', 'error');
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    return showMsg('L’adresse e-mail n’est pas valide.', 'error');
+  }
+  if (!/^\+?\d[\d\s().-]{5,}$/.test(phone)) {
+    return showMsg('Le numéro de téléphone n’est pas valide.', 'error');
+  }
+  if (password.length < 6) {
+    return showMsg('Le mot de passe doit contenir au moins 6 caractères.', 'error');
+  }
+  if (password !== confirm) {
+    return showMsg('Les deux mots de passe ne correspondent pas.', 'error');
+  }
+
+  showMsg('Compte créé avec succès. Bienvenue sur LuxChain !', 'ok');
+
+  const payload = {
+    name, phone, email, password, ref,
+    country: selectedCountry.n,
+    dialCode: selectedCountry.d
+  };
+
+  // 👉 Connexion à votre backend à cet endroit :
+  console.log('Payload inscription :', payload);
+
+  form.reset();
+  pwMeter.className = 'pw-meter';
+  selectedCountry = null;
+  selFlag.textContent = '🌍';
+  selLabel.textContent = 'Sélectionnez votre pays';
+  selLabel.classList.add('ph');
+  selCode.hidden = true;
+});
+
+/* ================== INITIALISATION ================== */
+renderList();
 </script>
 </body>
 </html>
