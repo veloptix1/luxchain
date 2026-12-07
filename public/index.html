@@ -4,27 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1B3A">
-<title>Créer un compte – LuxChain</title>
+<title>LuxChain - L'avenir financier de l'Afrique</title>
 <style>
 :root{
-  --ink:#0B1B3A; --ink-2:#12285A; --gold:#C8A24A;
-  --bg:#F6F5F1; --card:#fff; --text:#0F172A; --muted:#5B6577; --line:#D5DAE3;
-  --ok:#0E7C5A; --err:#B42318; --err-bg:#FEF3F2;
+  --ink:#0B1B3A; --ink-2:#12285A; --gold:#C8A24A; --gold-2:#F3E1A6;
+  --muted:#C4CCDE; --soft:#9FB0D6;
   --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{max-width:100%;overflow-x:hidden}
-html{-webkit-text-size-adjust:100%}
-body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.5;-webkit-tap-highlight-color:transparent}
-button,input,select{font:inherit;color:inherit;max-width:100%}
-svg{max-width:100%}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-
-.shell{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr)}
+[hidden]{display:none!important}
+html,body{height:100%;max-width:100%;overflow:hidden}
+body{font-family:var(--font);background:var(--ink);color:#fff;line-height:1.5;-webkit-tap-highlight-color:transparent}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+svg{display:block;max-width:100%}
 
 /* Écran de chargement */
 .splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
-  background:radial-gradient(circle at 50% 42%,#173172 0%,var(--ink) 62%);color:#fff;animation:out .6s ease 2.1s forwards}
+  background:radial-gradient(circle at 50% 42%,#173172 0%,var(--ink) 62%);animation:out .6s ease 2.1s forwards}
 @keyframes out{to{opacity:0;visibility:hidden;pointer-events:none}}
 .sp-logo{position:relative;width:140px;height:140px;display:grid;place-items:center}
 .sp-logo .mark{position:relative;z-index:2;width:104px;height:104px;animation:pop .9s cubic-bezier(.2,1.3,.4,1) both,glow 2s ease-in-out .9s infinite}
@@ -37,123 +34,73 @@ svg{max-width:100%}
 @keyframes spin{to{transform:rotate(360deg)}}
 .sp-word{font-size:32px;font-weight:800;letter-spacing:-.5px;opacity:0;animation:up .7s ease .5s forwards}
 .sp-word i{font-style:normal;font-weight:500;color:var(--gold)}
-.sp-tag{margin-top:-14px;color:#9FB0D6;font-size:14px;opacity:0;animation:up .7s ease .8s forwards}
+.sp-tag{margin-top:-14px;color:var(--soft);font-size:14px;opacity:0;animation:up .7s ease .8s forwards}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .sp-bar{width:170px;height:3px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
-.sp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#F3E1A6);animation:fill 2s cubic-bezier(.4,0,.2,1) .1s forwards}
+.sp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-2));animation:fill 2s cubic-bezier(.4,0,.2,1) .1s forwards}
 @keyframes fill{to{width:100%}}
 
-/* Panneau marque */
-.brand{position:relative;overflow:hidden;display:flex;justify-content:center;color:#fff;
-  background:linear-gradient(160deg,var(--ink) 0%,var(--ink-2) 100%);padding:calc(14px + env(safe-area-inset-top)) 20px 14px}
-.brand::after{content:"";position:absolute;right:-80px;bottom:-120px;width:300px;height:300px;border-radius:50%;border:34px solid rgba(200,162,74,.12);pointer-events:none}
-.logo{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
-.logo .mark{width:40px;height:40px;flex:none}
-.word{font-size:22px;font-weight:800;letter-spacing:-.3px}
-.word i{font-style:normal;font-weight:500;color:var(--gold)}
-.pitch,.brand-foot{display:none}
+/* Application */
+.app{height:100%;display:flex;flex-direction:column;position:relative;
+  background:radial-gradient(circle at 50% 0%,rgba(200,162,74,.12) 0%,transparent 55%),linear-gradient(180deg,var(--ink) 0%,#081630 100%)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 20px 6px;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.3px;text-decoration:none}
+.brand .mark{width:34px;height:34px;flex:none}
+.brand i{font-style:normal;font-weight:500;color:var(--gold)}
+.skip{background:none;border:0;color:var(--soft);font-weight:600;font-size:15px;padding:10px 4px;cursor:pointer}
 
-/* Panneau formulaire */
-.panel{display:flex;justify-content:center;min-width:0;padding:24px 16px calc(36px + env(safe-area-inset-bottom))}
-.wrap{width:100%;max-width:440px;min-width:0}
-.progress{margin-bottom:22px}
-.progress-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:8px}
-.bars{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.bars i{height:5px;border-radius:99px;background:var(--line);transition:background .3s}
-.bars i.on{background:var(--ink)}
-.t{font-size:25px;letter-spacing:-.5px;line-height:1.2}
-.sub{color:var(--muted);margin:6px 0 22px;font-size:15px}
+.viewport{flex:1;min-height:0;overflow:hidden;position:relative}
+.track{height:100%;display:flex;transition:transform .6s cubic-bezier(.2,.8,.2,1);touch-action:pan-y;will-change:transform}
+.slide{flex:0 0 100%;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 28px 0;user-select:none}
+.art{width:min(290px,76vw);aspect-ratio:1;display:grid;place-items:center}
+.art svg{width:100%;height:100%;overflow:visible}
+.title{font-size:28px;font-weight:800;letter-spacing:-.6px;line-height:1.15;margin-top:28px;max-width:14em}
+.text{color:var(--muted);font-size:16px;margin-top:14px;max-width:24em}
 
-.field{margin-bottom:16px;min-width:0}
-label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
-.opt{font-weight:400;color:var(--muted)}
-.ctl{display:block;width:100%;min-width:0;height:52px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:0 14px;font-size:16px;transition:border-color .15s,box-shadow .15s}
-.ctl:hover{border-color:#B7BFCF}
-.ctl:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px rgba(11,27,58,.12)}
-select.ctl{appearance:none;-webkit-appearance:none;padding-right:42px;text-overflow:ellipsis;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235B6577' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center}
-.field.bad .ctl,.field.bad .phone{border-color:var(--err);background-color:var(--err-bg)}
-.field.bad .ctl:focus{box-shadow:0 0 0 4px rgba(180,35,24,.14)}
-.field.good .ctl{border-color:var(--ok)}
-.err{display:none;color:var(--err);font-size:13px;font-weight:500;margin-top:6px;overflow-wrap:anywhere}
-.field.bad .err{display:block}
+/* Animations */
+.coin{animation:float 3s ease-in-out infinite}
+.coin.c2{animation-delay:-1.5s}
+@keyframes float{50%{transform:translateY(-8px)}}
+.flow{stroke-dasharray:6 8;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.slide.on .bar{transform:scaleY(1)}
+.trend{stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1.2s .6s ease}
+.slide.on .trend{stroke-dashoffset:0}
+.tick{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .9s .3s ease}
+.slide.on .tick{stroke-dashoffset:0}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25;transform:scale(1.15)}}
 
-.phone{display:flex;width:100%;min-width:0;border:1.5px solid var(--line);border-radius:10px;background:var(--card);transition:border-color .15s,box-shadow .15s;overflow:hidden}
-.phone:focus-within{border-color:var(--ink);box-shadow:0 0 0 4px rgba(11,27,58,.12)}
-.phone .dial{flex:none;display:flex;align-items:center;padding:0 12px;background:#EEF0F5;border-right:1.5px solid var(--line);font-weight:600;font-size:15px;white-space:nowrap}
-.phone input{flex:1;min-width:0;width:100%;height:49px;border:0;background:transparent;padding:0 14px;font-size:16px}
-.phone input:focus{outline:none}
-
-.pw{position:relative}
-.pw .ctl{padding-right:84px}
-.pw button{position:absolute;right:6px;top:6px;height:40px;padding:0 12px;border:0;background:transparent;color:var(--ink);font-weight:600;font-size:14px;border-radius:8px;cursor:pointer}
-.pw button:hover{background:#EEF0F5}
-.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
-.meter i{height:4px;border-radius:99px;background:var(--line);transition:background .2s}
-.meter-label{font-size:13px;color:var(--muted);margin-top:6px;min-height:20px}
-
-.ref-toggle{background:none;border:0;color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
-.ref-box{display:none;margin-top:8px}
-.ref-box.open{display:block}
-.ref-hint{font-size:13px;color:var(--muted);margin-top:6px}
-
-.check{display:flex;gap:12px;align-items:flex-start;margin:6px 0 4px;cursor:pointer}
-.check input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin-top:1px;border:1.5px solid #9AA4B8;border-radius:6px;background:#fff;display:grid;place-items:center;cursor:pointer}
-.check input:checked{background:var(--ink);border-color:var(--ink)}
-.check input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
-.check span{min-width:0;font-size:14px;font-weight:400;color:var(--muted);overflow-wrap:anywhere}
-.check a{color:var(--ink);font-weight:600}
-
-.actions{display:flex;gap:10px;margin-top:22px}
-.btn{height:54px;border-radius:12px;border:0;font-weight:700;font-size:16px;cursor:pointer;min-width:0;transition:transform .1s,background .2s,opacity .2s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+/* Bas de page */
+.bottom{padding:18px 24px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:22px;position:relative;z-index:2}
+.dots{display:flex;gap:8px}
+.dot{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.25);cursor:pointer;transition:width .3s,background .3s}
+.dot.on{width:26px;background:var(--gold)}
+.cta{width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;height:56px;padding:0 28px;border-radius:14px;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;border:0;transition:transform .2s,background .2s}
 .btn:active{transform:scale(.98)}
-.btn-primary{flex:1;background:var(--ink);color:#fff;box-shadow:0 8px 20px -8px rgba(11,27,58,.55)}
-.btn-primary:hover{background:var(--ink-2)}
-.btn-ghost{flex:none;width:92px;background:transparent;border:1.5px solid var(--line);color:var(--text)}
-.btn-ghost:hover{background:#EEF0F5}
-.btn[disabled]{opacity:.65;cursor:progress}
-.spin{display:none;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-3px;margin-right:8px}
-.loading .spin{display:inline-block}
+.btn-gold{background:var(--gold);color:var(--ink);box-shadow:0 10px 25px -5px rgba(200,162,74,.4)}
+.btn-gold:hover{background:var(--gold-2)}
+.btn-line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.2)}
+.btn-line:hover{background:rgba(255,255,255,.05)}
 
-.banner{display:none;background:var(--err-bg);border:1px solid #FECDCA;color:var(--err);border-radius:10px;padding:12px 14px;font-size:14px;font-weight:500;margin-bottom:16px;overflow-wrap:anywhere}
-.banner.show{display:block}
-.login{text-align:center;margin-top:22px;color:var(--muted);font-size:15px}
-.login a{color:var(--ink);font-weight:700}
-.secure{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
-.secure svg{flex:none;width:16px;height:16px;stroke:var(--ok);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-
-.step[hidden],.done[hidden]{display:none}
-.done{text-align:center;padding:24px 0}
-.done .ok{width:72px;height:72px;margin:0 auto 20px;border-radius:50%;background:#E3F5EE;display:grid;place-items:center}
-.done .ok svg{width:34px;height:34px;stroke:var(--ok);fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
-.done p{color:var(--muted);margin-top:8px}
-
-/* Bureau */
 @media (min-width:920px){
-  .shell{grid-template-columns:minmax(380px,5fr) minmax(0,7fr)}
-  .brand{flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:48px 56px}
-  .logo .mark{width:54px;height:54px}
-  .word{font-size:28px}
-  .pitch{display:block;margin-top:auto;position:relative;z-index:1}
-  .headline{font-size:40px;line-height:1.15;letter-spacing:-1.2px;font-weight:750;max-width:14em;color:#fff}
-  .lead{margin-top:16px;color:#C4CCDE;font-size:17px;max-width:30em}
-  .points{display:grid;gap:14px;margin-top:32px;list-style:none}
-  .points li{display:flex;gap:12px;align-items:flex-start;color:#E4E9F5;font-size:15px}
-  .points svg{flex:none;width:22px;height:22px;margin-top:1px;stroke:var(--gold);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-  .brand-foot{display:block;margin-top:auto;padding-top:48px;color:#8D98B3;font-size:13px;position:relative;z-index:1}
-  .panel{align-items:center;padding:48px}
-  .t{font-size:28px}
+  .top{padding:28px 56px 8px}
+  .brand{font-size:24px}
+  .brand .mark{width:40px;height:40px}
+  .slide{padding:8px 56px 0}
+  .art{width:380px}
+  .title{font-size:44px;margin-top:36px}
+  .text{font-size:18px;max-width:28em}
+  .cta{flex-direction:row;max-width:520px}
+  .cta .btn{width:auto;flex:1}
 }
-@media (max-width:360px){
-  .panel{padding-left:12px;padding-right:12px}
-  .t{font-size:22px}
-  .btn-ghost{width:78px}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.splash{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.splash{display:none}}
 </style>
 </head>
 <body>
 
-<!-- Logo vectoriel, défini une fois et réutilisé partout -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="lcGold" x1="0" y1="0" x2="1" y2="1">
@@ -172,7 +119,6 @@ select.ctl{appearance:none;-webkit-appearance:none;padding-right:42px;text-overf
   </symbol>
 </svg>
 
-<!-- Écran de chargement -->
 <div class="splash" aria-hidden="true">
   <div class="sp-logo">
     <span class="sp-ring"></span><span class="sp-ring b"></span>
@@ -180,314 +126,145 @@ select.ctl{appearance:none;-webkit-appearance:none;padding-right:42px;text-overf
     <svg class="mark" viewBox="0 0 64 64"><use href="#lc-mark"/></svg>
   </div>
   <div class="sp-word">Lux<i>Chain</i></div>
-  <div class="sp-tag">Votre compte, en toute sécurité</div>
+  <div class="sp-tag">Votre avenir financier</div>
   <div class="sp-bar"><i></i></div>
 </div>
 
-<div class="shell">
-
-  <aside class="brand">
-    <a class="logo" href="/" aria-label="LuxChain, accueil">
+<div class="app">
+  <header class="top">
+    <a class="brand" href="index.html" aria-label="LuxChain, accueil">
       <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#lc-mark"/></svg>
-      <span class="word">Lux<i>Chain</i></span>
+      <span>Lux<i>Chain</i></span>
     </a>
-    <div class="pitch">
-      <p class="headline">Votre compte LuxChain est prêt en moins de deux minutes.</p>
-      <p class="lead">Inscrivez-vous gratuitement et accédez à tout depuis votre téléphone, où que vous soyez en Afrique.</p>
-      <ul class="points">
-        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Inscription gratuite, sans engagement</li>
-        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Mot de passe jamais partagé, données protégées</li>
-        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Disponible dans les 54 pays d’Afrique</li>
-        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Invitez vos proches avec votre code de parrainage</li>
-      </ul>
-    </div>
-    <p class="brand-foot">© <span id="year"></span> LuxChain. Tous droits réservés.</p>
-  </aside>
+    <button type="button" class="skip" id="skip">Passer</button>
+  </header>
 
-  <main class="panel">
-    <div class="wrap">
+  <div class="viewport">
+    <div class="track" id="track">
 
-      <form id="form" novalidate>
-        <div class="progress">
-          <div class="progress-top"><span id="stepLabel">Étape 1 sur 2</span><span id="stepName">Vos informations</span></div>
-          <div class="bars" aria-hidden="true"><i class="on"></i><i></i></div>
+      <section class="slide on" aria-label="Écran 1 sur 3">
+        <div class="art">
+          <svg viewBox="0 0 300 300" aria-hidden="true">
+            <circle cx="150" cy="150" r="128" fill="rgba(200,162,74,.07)"/>
+            <circle cx="150" cy="150" r="92" fill="rgba(200,162,74,.07)"/>
+            <rect x="48" y="92" width="204" height="124" rx="20" fill="#12285A" stroke="url(#lcGold)" stroke-width="2"/>
+            <rect x="72" y="118" width="44" height="32" rx="7" fill="url(#lcGold)"/>
+            <path d="M72 186h120" stroke="rgba(255,255,255,.2)" stroke-width="8" stroke-linecap="round"/>
+            <path d="M72 200h70" stroke="rgba(255,255,255,.12)" stroke-width="8" stroke-linecap="round"/>
+            <path class="flow" d="M70 254 C120 220, 180 290, 232 250" fill="none" stroke="#C8A24A" stroke-width="3" stroke-linecap="round"/>
+            <g class="coin">
+              <circle cx="222" cy="66" r="24" fill="url(#lcGold)"/>
+              <text x="222" y="73" text-anchor="middle" font-size="20" font-weight="800" fill="#0B1B3A" font-family="system-ui,sans-serif">F</text>
+            </g>
+            <g class="coin c2"><circle cx="78" cy="60" r="16" fill="url(#lcGold)" opacity=".7"/></g>
+          </svg>
         </div>
+        <h2 class="title">Envoyez et recevez de l’argent</h2>
+        <p class="text">Transferts rapides entre pays africains et vers les marchés mondiaux, avec des frais clairs dès le premier envoi.</p>
+      </section>
 
-        <div class="banner" id="banner" role="alert"></div>
+      <section class="slide" aria-label="Écran 2 sur 3">
+        <div class="art">
+          <svg viewBox="0 0 300 300" aria-hidden="true">
+            <circle cx="150" cy="150" r="128" fill="rgba(200,162,74,.07)"/>
+            <rect x="40" y="246" width="220" height="2" fill="rgba(255,255,255,.2)"/>
+            <rect class="bar" style="transition-delay:.05s" x="62" y="176" width="36" height="70" rx="8" fill="#1E3B7A"/>
+            <rect class="bar" style="transition-delay:.15s" x="112" y="140" width="36" height="106" rx="8" fill="#2B57A8"/>
+            <rect class="bar" style="transition-delay:.25s" x="162" y="108" width="36" height="138" rx="8" fill="#3F74C9"/>
+            <rect class="bar" style="transition-delay:.35s" x="212" y="62" width="36" height="184" rx="8" fill="url(#lcGold)"/>
+            <path class="trend" d="M80 160 L130 124 L180 92 L230 46" fill="none" stroke="#F3E1A6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="pulse" cx="230" cy="46" r="7" fill="#F3E1A6"/>
+          </svg>
+        </div>
+        <h2 class="title">Investissez en toute confiance</h2>
+        <p class="text">Suivez vos placements en temps réel et faites grandir votre capital, étape par étape.</p>
+      </section>
 
-        <section class="step" id="step1">
-          <h1 class="t">Créer votre compte</h1>
-          <p class="sub">Commençons par vos informations personnelles.</p>
-
-          <div class="field" data-f="name">
-            <label for="name">Nom complet</label>
-            <input class="ctl" id="name" type="text" autocomplete="name" placeholder="Ex. Kofi Mensah" maxlength="60">
-            <div class="err"></div>
-          </div>
-
-          <div class="field" data-f="email">
-            <label for="email">Adresse e-mail</label>
-            <input class="ctl" id="email" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.com" autocapitalize="none" spellcheck="false">
-            <div class="err"></div>
-          </div>
-
-          <div class="field" data-f="country">
-            <label for="country">Pays</label>
-            <select class="ctl" id="country" autocomplete="country"></select>
-            <div class="err"></div>
-          </div>
-
-          <div class="field" data-f="phone">
-            <label for="phone">Numéro de téléphone</label>
-            <div class="phone">
-              <span class="dial" id="dial">+228</span>
-              <input id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="90 00 00 00" maxlength="16">
-            </div>
-            <div class="err"></div>
-          </div>
-
-          <div class="actions"><button type="button" class="btn btn-primary" id="next">Continuer</button></div>
-        </section>
-
-        <section class="step" id="step2" hidden>
-          <h1 class="t">Sécurisez votre compte</h1>
-          <p class="sub">Choisissez un mot de passe solide pour protéger vos données.</p>
-
-          <div class="field" data-f="password">
-            <label for="password">Mot de passe</label>
-            <div class="pw">
-              <input class="ctl" id="password" type="password" autocomplete="new-password" placeholder="8 caractères minimum">
-              <button type="button" id="togglePw" aria-label="Afficher le mot de passe">Afficher</button>
-            </div>
-            <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-            <div class="meter-label" id="meterLabel" aria-live="polite"></div>
-            <div class="err"></div>
-          </div>
-
-          <div class="field" data-f="confirm">
-            <label for="confirm">Confirmer le mot de passe</label>
-            <input class="ctl" id="confirm" type="password" autocomplete="new-password" placeholder="Saisissez-le à nouveau">
-            <div class="err"></div>
-          </div>
-
-          <div class="field" data-f="ref">
-            <button type="button" class="ref-toggle" id="refToggle" aria-expanded="false" aria-controls="refBox">J’ai un code de parrainage</button>
-            <div class="ref-box" id="refBox">
-              <label for="ref">Code de parrainage <span class="opt">(facultatif)</span></label>
-              <input class="ctl" id="ref" type="text" autocapitalize="characters" autocomplete="off" maxlength="15" placeholder="Ex. KOFI2026">
-              <div class="ref-hint" id="refHint"></div>
-              <div class="err"></div>
-            </div>
-          </div>
-
-          <div class="field" data-f="terms">
-            <label class="check">
-              <input type="checkbox" id="terms">
-              <span>J’accepte les <a href="/conditions" target="_blank" rel="noopener">conditions d’utilisation</a> et la <a href="/confidentialite" target="_blank" rel="noopener">politique de confidentialité</a>.</span>
-            </label>
-            <div class="err"></div>
-          </div>
-
-          <div class="actions">
-            <button type="button" class="btn btn-ghost" id="back">Retour</button>
-            <button type="submit" class="btn btn-primary" id="submit"><span class="spin"></span><span id="submitText">Créer mon compte</span></button>
-          </div>
-        </section>
-
-        <p class="login">Vous avez déjà un compte ? <a href="/connexion">Se connecter</a></p>
-        <p class="secure"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Connexion sécurisée. Vos données restent confidentielles.</p>
-      </form>
-
-      <section class="done" id="done" hidden aria-live="polite">
-        <div class="ok"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
-        <h1 class="t" id="doneTitle">Bienvenue sur LuxChain</h1>
-        <p>Votre compte est créé. Un e-mail de confirmation vient de vous être envoyé.</p>
-        <div class="actions"><a class="btn btn-primary" href="/connexion">Accéder à mon compte</a></div>
+      <section class="slide" aria-label="Écran 3 sur 3">
+        <div class="art">
+          <svg viewBox="0 0 300 300" aria-hidden="true">
+            <circle cx="150" cy="150" r="128" fill="rgba(200,162,74,.07)"/>
+            <circle cx="150" cy="150" r="96" fill="none" stroke="rgba(200,162,74,.18)" stroke-width="1.5" stroke-dasharray="4 6"/>
+            <path d="M150 52 L226 80 V150 C226 202 193 236 150 252 C107 236 74 202 74 150 V80 Z" fill="#12285A" stroke="url(#lcGold)" stroke-width="4" stroke-linejoin="round"/>
+            <path class="tick" pathLength="100" d="M118 150 L142 174 L184 128" fill="none" stroke="#F3E1A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="pulse" cx="248" cy="58" r="6" fill="#C8A24A"/>
+            <circle class="pulse" cx="52" cy="232" r="4" fill="#C8A24A" style="animation-delay:-1s"/>
+          </svg>
+        </div>
+        <h2 class="title">La sécurité au premier rang</h2>
+        <p class="text">Chiffrement de bout en bout, vérification en deux étapes et vos données protégées à chaque connexion.</p>
       </section>
 
     </div>
-  </main>
+  </div>
+
+  <footer class="bottom">
+    <div class="dots" id="dots"></div>
+    <div class="cta">
+      <button type="button" class="btn btn-gold" id="next">Suivant</button>
+      <div id="final" hidden style="display:none;flex-direction:column;gap:12px">
+        <a class="btn btn-gold" href="inscription.html">Créer un compte</a>
+        <a class="btn btn-line" href="connexion.html">Se connecter</a>
+      </div>
+    </div>
+  </footer>
 </div>
 
 <script>
 (function(){
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
-  $("year").textContent = new Date().getFullYear();
+  var track = $("track");
+  var slides = [].slice.call(track.children);
+  var n = slides.length, idx = 0;
+  var dots = $("dots"), next = $("next"), skip = $("skip"), finalBox = $("final");
 
-  /* Pays : code | nom | indicatif */
-  var RAW = "DZ|Algérie|+213;AO|Angola|+244;BJ|Bénin|+229;BW|Botswana|+267;BF|Burkina Faso|+226;BI|Burundi|+257;CM|Cameroun|+237;CV|Cap-Vert|+238;CF|Centrafrique|+236;KM|Comores|+269;CG|Congo|+242;CD|RD Congo|+243;CI|Côte d’Ivoire|+225;DJ|Djibouti|+253;EG|Égypte|+20;ER|Érythrée|+291;SZ|Eswatini|+268;ET|Éthiopie|+251;GA|Gabon|+241;GM|Gambie|+220;GH|Ghana|+233;GN|Guinée|+224;GW|Guinée-Bissau|+245;GQ|Guinée équatoriale|+240;KE|Kenya|+254;LS|Lesotho|+266;LR|Liberia|+231;LY|Libye|+218;MG|Madagascar|+261;MW|Malawi|+265;ML|Mali|+223;MA|Maroc|+212;MU|Maurice|+230;MR|Mauritanie|+222;MZ|Mozambique|+258;NA|Namibie|+264;NE|Niger|+227;NG|Nigeria|+234;UG|Ouganda|+256;RW|Rwanda|+250;ST|Sao Tomé-et-Principe|+239;SN|Sénégal|+221;SC|Seychelles|+248;SL|Sierra Leone|+232;SO|Somalie|+252;ZA|Afrique du Sud|+27;SS|Soudan du Sud|+211;SD|Soudan|+249;TZ|Tanzanie|+255;TD|Tchad|+235;TG|Togo|+228;TN|Tunisie|+216;ZM|Zambie|+260;ZW|Zimbabwe|+263";
-  var COUNTRIES = RAW.split(";").map(function(s){ var p = s.split("|"); return {code:p[0], name:p[1], dial:p[2]}; })
-    .sort(function(a,b){ return a.name.localeCompare(b.name,"fr"); });
-  function flag(c){ return String.fromCodePoint.apply(null, c.split("").map(function(ch){ return 127397 + ch.charCodeAt(0); })); }
-
-  var sel = $("country");
-  var ph = document.createElement("option");
-  ph.value = ""; ph.textContent = "Choisissez votre pays"; ph.disabled = true; ph.selected = true;
-  sel.appendChild(ph);
-  COUNTRIES.forEach(function(c){
-    var o = document.createElement("option");
-    o.value = c.code; o.textContent = flag(c.code) + "  " + c.name;
-    sel.appendChild(o);
-  });
-  function current(){ return COUNTRIES.filter(function(c){ return c.code === sel.value; })[0] || null; }
-  sel.addEventListener("change", function(){
-    var c = current(); if (c) $("dial").textContent = c.dial;
-    validate("country");
+  slides.forEach(function(_, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "dot";
+    b.setAttribute("aria-label", "Aller à l’écran " + (i + 1));
+    b.addEventListener("click", function(){ go(i); });
+    dots.appendChild(b);
   });
 
-  /* Règles de validation */
-  var rules = {
-    name: function(v){
-      v = v.trim();
-      if (!v) return "Entrez votre nom complet.";
-      if (!/^[\p{L}][\p{L}'’ .\-]{2,59}$/u.test(v)) return "Utilisez uniquement des lettres (3 caractères minimum).";
-      return "";
-    },
-    email: function(v){
-      v = v.trim();
-      if (!v) return "Entrez votre adresse e-mail.";
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "Cette adresse e-mail semble incorrecte.";
-      return "";
-    },
-    country: function(){ return sel.value ? "" : "Sélectionnez votre pays."; },
-    phone: function(v){
-      var d = v.replace(/\D/g,"");
-      if (!d) return "Entrez votre numéro de téléphone.";
-      if (d.length < 6 || d.length > 12) return "Ce numéro doit contenir entre 6 et 12 chiffres.";
-      return "";
-    },
-    password: function(v){
-      if (!v) return "Créez un mot de passe.";
-      if (v.length < 8) return "Utilisez au moins 8 caractères.";
-      if (!/[A-Za-z]/.test(v) || !/\d/.test(v)) return "Ajoutez au moins une lettre et un chiffre.";
-      return "";
-    },
-    confirm: function(v){
-      if (!v) return "Confirmez votre mot de passe.";
-      return v === $("password").value ? "" : "Les deux mots de passe ne sont pas identiques.";
-    },
-    ref: function(v){
-      v = v.trim();
-      return !v || /^[A-Za-z0-9_-]{3,15}$/.test(v) ? "" : "Code invalide : lettres, chiffres, - ou _ (3 à 15 caractères).";
-    },
-    terms: function(){ return $("terms").checked ? "" : "Acceptez les conditions pour créer votre compte."; }
-  };
-  var ids = {name:"name", email:"email", country:"country", phone:"phone", password:"password", confirm:"confirm", ref:"ref", terms:"terms"};
-
-  function validate(key){
-    var el = $(ids[key]);
-    var wrap = document.querySelector('[data-f="' + key + '"]');
-    var msg = rules[key](key === "terms" ? "" : el.value);
-    wrap.classList.toggle("bad", !!msg);
-    wrap.classList.toggle("good", !msg && key !== "terms" && key !== "ref" && !!el.value);
-    wrap.querySelector(".err").textContent = msg;
-    el.setAttribute("aria-invalid", msg ? "true" : "false");
-    return !msg;
-  }
-  function validateAll(keys){
-    var first = null;
-    keys.forEach(function(k){ if (!validate(k) && !first) first = k; });
-    if (first) { var f = $(ids[first]); if (f && f.offsetParent !== null) f.focus(); }
-    return !first;
-  }
-  Object.keys(ids).forEach(function(k){
-    var el = $(ids[k]);
-    el.addEventListener("blur", function(){ if (el.value || k === "terms") validate(k); });
-    el.addEventListener("input", function(){
-      var w = document.querySelector('[data-f="' + k + '"]');
-      if (w.classList.contains("bad")) validate(k);
+  function go(i){
+    idx = Math.max(0, Math.min(n - 1, i));
+    track.style.transform = "translate3d(" + (-idx * 100) + "%,0,0)";
+    slides.forEach(function(s, k){
+      s.classList.toggle("on", k === idx);
+      s.setAttribute("aria-hidden", k === idx ? "false" : "true");
     });
-  });
-  $("terms").addEventListener("change", function(){ validate("terms"); });
-
-  /* Étapes */
-  var step = 1;
-  function go(n){
-    step = n;
-    $("step1").hidden = n !== 1;
-    $("step2").hidden = n !== 2;
-    $("stepLabel").textContent = "Étape " + n + " sur 2";
-    $("stepName").textContent = n === 1 ? "Vos informations" : "Sécurité";
-    document.querySelectorAll(".bars i")[1].classList.toggle("on", n === 2);
-    $("banner").classList.remove("show");
-    window.scrollTo({top:0});
-    (n === 1 ? $("name") : $("password")).focus({preventScroll:true});
-  }
-  $("next").addEventListener("click", function(){ if (validateAll(["name","email","country","phone"])) go(2); });
-  $("back").addEventListener("click", function(){ go(1); });
-
-  /* Mot de passe */
-  $("togglePw").addEventListener("click", function(){
-    var show = $("password").type === "password";
-    $("password").type = show ? "text" : "password";
-    $("confirm").type = show ? "text" : "password";
-    this.textContent = show ? "Masquer" : "Afficher";
-    this.setAttribute("aria-label", show ? "Masquer le mot de passe" : "Afficher le mot de passe");
-  });
-  var LEVELS = [["","#D5DAE3"],["Faible","#B42318"],["Moyen","#C77700"],["Bon","#3B8E3F"],["Excellent","#0E7C5A"]];
-  $("password").addEventListener("input", function(){
-    var v = this.value, s = 0;
-    if (v.length >= 8) s++;
-    if (/[a-z]/.test(v) && /[A-Z]/.test(v)) s++;
-    if (/\d/.test(v)) s++;
-    if (/[^A-Za-z0-9]/.test(v) || v.length >= 12) s++;
-    if (!v) s = 0; else if (s === 0) s = 1;
-    var bars = $("meter").children;
-    for (var i = 0; i < 4; i++) bars[i].style.background = i < s ? LEVELS[s][1] : LEVELS[0][1];
-    $("meterLabel").textContent = v ? "Sécurité : " + LEVELS[s][0] : "";
-    if ($("confirm").value) validate("confirm");
-  });
-
-  /* Parrainage, pré-rempli via ?ref=CODE */
-  function openRef(open){
-    $("refBox").classList.toggle("open", open);
-    $("refToggle").setAttribute("aria-expanded", open ? "true" : "false");
-    $("refToggle").style.display = open ? "none" : "";
-  }
-  $("refToggle").addEventListener("click", function(){ openRef(true); $("ref").focus(); });
-  $("ref").addEventListener("input", function(){ this.value = this.value.toUpperCase().replace(/\s/g,""); });
-  try {
-    var q = new URLSearchParams(location.search).get("ref");
-    if (q && /^[A-Za-z0-9_-]{3,15}$/.test(q)) {
-      $("ref").value = q.toUpperCase(); openRef(true);
-      $("refHint").textContent = "Code appliqué depuis votre lien d’invitation.";
-    }
-  } catch (e) {}
-
-  /* Envoi */
-  function submitRegistration(payload){
-    return new Promise(function(resolve){ setTimeout(resolve, 900); });
-  }
-  $("form").addEventListener("submit", function(e){
-    e.preventDefault();
-    if (step === 1) { $("next").click(); return; }
-    if (!validateAll(["password","confirm","ref","terms"])) return;
-    var c = current();
-    var digits = $("phone").value.replace(/\D/g,"").replace(/^0+/,"");
-    var payload = {
-      fullName: $("name").value.trim(),
-      email: $("email").value.trim().toLowerCase(),
-      country: c.code,
-      phone: c.dial + digits,
-      password: $("password").value,
-      referralCode: $("ref").value.trim() || null,
-      acceptedTerms: true
-    };
-    var btn = $("submit");
-    btn.disabled = true; btn.classList.add("loading"); $("submitText").textContent = "Création en cours…";
-    $("banner").classList.remove("show");
-    submitRegistration(payload).then(function(){
-      $("form").hidden = true;
-      $("done").hidden = false;
-      $("doneTitle").textContent = "Bienvenue, " + payload.fullName.split(" ")[0] + " !";
-      window.scrollTo({top:0});
-    }).catch(function(){
-      $("banner").textContent = "Impossible de créer votre compte pour le moment. Vérifiez votre connexion et réessayez.";
-      $("banner").classList.add("show");
-      btn.disabled = false; btn.classList.remove("loading"); $("submitText").textContent = "Créer mon compte";
+    [].forEach.call(dots.children, function(d, k){
+      d.classList.toggle("on", k === idx);
+      if (k === idx) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current");
     });
+    var last = idx === n - 1;
+    next.hidden = last;
+    finalBox.hidden = !last;
+    finalBox.style.display = last ? "flex" : "none";
+    skip.hidden = last;
+  }
+
+  next.addEventListener("click", function(){ go(idx + 1); });
+  skip.addEventListener("click", function(){ go(n - 1); });
+
+  document.addEventListener("keydown", function(e){
+    if (e.key === "ArrowRight") go(idx + 1);
+    if (e.key === "ArrowLeft") go(idx - 1);
   });
+
+  var x0 = null, y0 = null;
+  track.addEventListener("pointerdown", function(e){ x0 = e.clientX; y0 = e.clientY; });
+  track.addEventListener("pointerup", function(e){
+    if (x0 === null) return;
+    var dx = e.clientX - x0, dy = e.clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? idx + 1 : idx - 1);
+  });
+  track.addEventListener("pointercancel", function(){ x0 = null; });
+
+  go(0);
 })();
 </script>
 </body>
