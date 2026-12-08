@@ -2,102 +2,128 @@ import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import styles from "./reseau.module.css";
+import BottomNav from "../components/BottomNav";
+
+type Member = {
+  member_id: string;
+  full_name: string | null;
+  level: number;
+  joined_at: string;
+  is_active: boolean;
+  commission_earned: number | string | null;
+};
+
+const LEVELS = [
+  { lvl: 1, name: "Niveau 1", sub: "Parrainés directs", commission: 1.5 },
+  { lvl: 2, name: "Niveau 2", sub: "Filleuls de vos filleuls", commission: 1.0 },
+  { lvl: 3, name: "Niveau 3", sub: "Troisième génération", commission: 0.5 },
+];
+
+const money = (v: number) =>
+  v.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export default async function Reseau() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/connexion");
 
-  const { data: tree } = await supabase.rpc('get_network_tree', { user_id: user.id });
+  const { data } = await supabase.rpc("get_network_tree", { user_id: user.id });
+  const members: Member[] = (data ?? []) as Member[];
 
-  const levels = [1, 2, 3];
-  const levelNames: Record<number, string> = { 1: "Niveau 1 (Direct)", 2: "Niveau 2", 3: "Niveau 3" };
-  const levelCommissions: Record<number, number> = { 1: 1.50, 2: 1.00, 3: 0.50 };
-
-  const totalGains = tree?.reduce((acc: number, item: any) => acc + Number(item.commission_earned), 0) || 0;
+  const total = members.reduce((acc, m) => acc + Number(m.commission_earned ?? 0), 0);
+  const activeCount = members.filter((m) => m.is_active).length;
 
   return (
-    <div className={styles.reseau}>
+    <div className={styles.page}>
       <header className={styles.header}>
-        <Link href="/dashboard" className={styles.backBtn}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        <Link href="/dashboard" className={styles.backBtn} aria-label="Retour au tableau de bord">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
         </Link>
-        <h1 className={styles.title}>Mon Réseau</h1>
+        <h1 className={styles.title}>Mon réseau</h1>
+        <span />
       </header>
 
       <main className={styles.content}>
-        <div className={styles.totalCard}>
-          <p className={styles.totalLabel}>Total des gains réseau</p>
-          <h2 className={styles.totalAmount}><span>$</span>{totalGains.toFixed(2)}</h2>
-        </div>
+        <section className={styles.hero}>
+          <p className={styles.heroLabel}>Total des gains réseau</p>
+          <p className={styles.heroAmount}>
+            <span>$</span>{money(total)}
+          </p>
+          <div className={styles.statRow}>
+            <div className={styles.stat}>
+              <span className={styles.statLabel}>Membres</span>
+              <span className={styles.statValue}>{members.length}</span>
+            </div>
+            <div className={styles.stat}>
+              <span className={styles.statLabel}>Actifs</span>
+              <span className={`${styles.statValue} ${styles.ok}`}>{activeCount}</span>
+            </div>
+          </div>
+        </section>
 
-        {levels.map((lvl) => {
-          const levelMembers = tree?.filter((t: any) => t.level === lvl) || [];
-          const totalEarned = levelMembers.reduce((acc: number, item: any) => acc + Number(item.commission_earned), 0);
+        {LEVELS.map((level) => {
+          const list = members.filter((m) => Number(m.level) === level.lvl);
+          const earned = list.reduce((acc, m) => acc + Number(m.commission_earned ?? 0), 0);
 
           return (
-            <div key={lvl} className={styles.levelSection}>
-              <div className={styles.levelHeader}>
-                <div>
-                  <h3 className={styles.levelTitle}>{levelNames[lvl]}</h3>
-                  <p className={styles.levelSub}>Commission : ${levelCommissions[lvl].toFixed(2)} / membre actif</p>
+            <section key={level.lvl} className={styles.section}>
+              <div className={styles.secHead}>
+                <span className={styles.badge}>{level.lvl}</span>
+                <div className={styles.secInfo}>
+                  <h2 className={styles.secTitle}>{level.name}</h2>
+                  <p className={styles.secSub}>
+                    {level.sub} · ${level.commission.toFixed(2)} par membre actif
+                  </p>
                 </div>
-                <div className={styles.levelEarned}>
-                  <p className={styles.earnedVal}>+${totalEarned.toFixed(2)}</p>
-                  <p className={styles.earnedCount}>{levelMembers.length} membre(s)</p>
+                <div className={styles.secRight}>
+                  <p className={styles.secEarned}>+${money(earned)}</p>
+                  <p className={styles.secCount}>{list.length} membre{list.length > 1 ? "s" : ""}</p>
                 </div>
               </div>
 
-              {levelMembers.length === 0 ? (
-                <div className={styles.emptyLevel}>Aucun membre à ce niveau pour l'instant.</div>
+              {list.length === 0 ? (
+                <div className={styles.empty}>
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  </svg>
+                  <span>Aucun membre à ce niveau pour l’instant.</span>
+                </div>
               ) : (
-                <div className={styles.memberList}>
-                  {levelMembers.map((member: any) => (
-                    <div key={member.member_id} className={styles.memberItem}>
-                      <div className={styles.memberLeft}>
-                        <div className={`${styles.memberAvatar} ${member.is_active ? styles.activeAvatar : styles.inactiveAvatar}`}>
-                          {member.full_name?.charAt(0).toUpperCase() || "?"}
-                        </div>
-                        <div>
-                          <p className={styles.memberName}>{member.full_name}</p>
-                          <p className={styles.memberDate}>Inscrit le {new Date(member.joined_at).toLocaleDateString("fr-FR")}</p>
+                <ul className={styles.list}>
+                  {list.map((m) => (
+                    <li key={m.member_id} className={styles.row}>
+                      <div className={styles.rowLeft}>
+                        <span className={`${styles.avatar} ${m.is_active ? styles.avatarOn : styles.avatarOff}`}>
+                          {m.full_name?.charAt(0).toUpperCase() || "?"}
+                        </span>
+                        <div className={styles.rowInfo}>
+                          <p className={styles.name}>{m.full_name || "Membre"}</p>
+                          <p className={styles.date}>
+                            Inscrit le {new Date(m.joined_at).toLocaleDateString("fr-FR")}
+                          </p>
                         </div>
                       </div>
-                      <div className={styles.memberRight}>
-                        <p className={`${styles.memberGain} ${member.is_active ? styles.activeGain : styles.inactiveGain}`}>
-                          {member.is_active ? `+$${Number(member.commission_earned).toFixed(2)}` : "En attente"}
+                      <div className={styles.rowRight}>
+                        <p className={`${styles.gain} ${m.is_active ? styles.ok : styles.muted}`}>
+                          {m.is_active ? `+$${money(Number(m.commission_earned ?? 0))}` : "En attente"}
                         </p>
-                        <span className={`${styles.memberStatus} ${member.is_active ? styles.activeStatus : styles.inactiveStatus}`}>
-                          {member.is_active ? "Actif" : "Inactif"}
+                        <span className={`${styles.pill} ${m.is_active ? styles.pillOn : styles.pillOff}`}>
+                          {m.is_active ? "Actif" : "Inactif"}
                         </span>
                       </div>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
               )}
-            </div>
+            </section>
           );
         })}
       </main>
 
-      <nav className={styles.nav}>
-        <Link href="/dashboard" className={styles.navItem}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          Accueil
-        </Link>
-        <Link href="/reseau" className={`${styles.navItem} ${styles.navActive}`}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          Réseau
-        </Link>
-        <Link href="/upgrades" className={styles.navItem}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          Upgrades
-        </Link>
-        <Link href="/profil" className={styles.navItem}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-          Profil
-        </Link>
-      </nav>
+      <BottomNav />
     </div>
   );
 }
