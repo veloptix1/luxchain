@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import styles from "./dashboard.module.css";
 import ReferralActions from "./ReferralActions";
+import MenuDrawer from "./MenuDrawer";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://luxchain-prod.vercel.app";
 
@@ -54,15 +55,22 @@ export default async function Dashboard() {
         <div className={styles.spBar}><i /></div>
       </div>
 
-      {/* En-tête */}
+      {/* En-tête : burger à gauche, logo au centre, notifications à droite */}
       <header className={styles.header}>
-        <div className={styles.user}>
-          <div className={styles.avatar}>{fullName.charAt(0).toUpperCase()}</div>
-          <div>
-            <div className={styles.hello}>Bonjour, {firstName}</div>
-            <div className={styles.tier}>{currentTier}</div>
-          </div>
-        </div>
+        <MenuDrawer name={fullName} tier={currentTier} />
+
+        <Link href="/dashboard" className={styles.brand} aria-label="LuxChain, accueil">
+          <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 3.5 56.5 17.7v28.6L32 60.5 7.5 46.3V17.7z" fill="#0D1F4A" stroke="#C8A24A" strokeWidth="3" strokeLinejoin="round" />
+            <g transform="rotate(-30 32 32)" fill="none" strokeLinecap="round">
+              <rect x="12" y="23.5" width="25" height="17" rx="8.5" stroke="#C8A24A" strokeWidth="4.5" />
+              <rect x="27" y="23.5" width="25" height="17" rx="8.5" stroke="#0D1F4A" strokeWidth="9" />
+              <rect x="27" y="23.5" width="25" height="17" rx="8.5" stroke="#fff" strokeWidth="4.5" />
+            </g>
+          </svg>
+          <span>Lux<i>Chain</i></span>
+        </Link>
+
         <button type="button" className={styles.bell} aria-label="Notifications">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
@@ -72,6 +80,12 @@ export default async function Dashboard() {
       </header>
 
       <main className={styles.content}>
+        {/* Salutation */}
+        <section className={styles.greet}>
+          <div className={styles.hello}>Bonjour, {firstName}</div>
+          <h1 className={styles.title}>Votre tableau de bord</h1>
+        </section>
+
         {/* Carte solde */}
         <section className={styles.hero}>
           <div className={styles.heroTop}>
@@ -86,7 +100,7 @@ export default async function Dashboard() {
 
           <div className={styles.actions}>
             <Link href="/activer" className={styles.action}>
-              <span className={styles.actionIco}>
+              <span className={`${styles.actionIco} ${styles.actionPrimary}`}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" /></svg>
               </span>
               Activer
@@ -146,10 +160,6 @@ export default async function Dashboard() {
             <span>Vos opérations apparaîtront ici.</span>
           </div>
         </section>
-
-        <form action="/auth/signout" method="post">
-          <button type="submit" className={styles.logout}>Se déconnecter</button>
-        </form>
       </main>
 
       {/* Navigation basse */}
@@ -163,7 +173,7 @@ export default async function Dashboard() {
           Réseau
         </Link>
         <Link href="/upgrades" className={styles.navItem}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
           Upgrades
         </Link>
         <Link href="/profil" className={styles.navItem}>
