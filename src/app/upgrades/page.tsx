@@ -4,6 +4,7 @@ import Link from "next/link";
 import styles from "./upgrades.module.css";
 import BottomNav from "../components/BottomNav";
 import TierIcon from "./TierIcon";
+import SplashScreen from "../components/SplashScreen";
 
 const TIERS = [
   { name: "Gold", req: 5, reward: 2 },
@@ -35,6 +36,7 @@ export default async function Upgrades() {
 
   return (
     <div className={styles.page}>
+      <SplashScreen />
       <header className={styles.header}>
         <Link href="/dashboard" className={styles.backBtn} aria-label="Retour au tableau de bord">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
