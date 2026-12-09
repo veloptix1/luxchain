@@ -1,96 +1,138 @@
 "use server";
-// Actions de l'administrateur. Chaque action renvoie un message de succès ou d'erreur sur /admin.
+// Toutes les actions de la tour de contrôle.
+// Chaque action : vérifie l'admin, exécute, puis renvoie un message de succès ou d'erreur.
 
-import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { requireAdmin, lisible } from "./shared";
 
-// Traduit les erreurs techniques en messages lisibles par l'admin
-function lisible(message: string): string {
-  if (message.includes("Accès refusé")) return "Accès refusé : ce compte n’est pas administrateur.";
-  if (message.includes("déjà traitée")) return "Cette demande a déjà été traitée.";
-  if (message.includes("duplicate") || message.includes("unique")) return "Cette devise existe déjà (même code).";
-  if (message.includes("Non connecté")) return "Session expirée. Reconnectez-vous.";
-  return "Une erreur est survenue. Réessayez.";
+type Flash = { type: "ok" | "err"; msg: string };
+
+// Exécute une tâche et transforme le résultat en message lisible
+async function attempt(task: () => Promise<void>, okMsg: string): Promise<Flash> {
+  try {
+    await task();
+    return { type: "ok", msg: okMsg };
+  } catch (e) {
+    return { type: "err", msg: lisible((e as Error).message) };
+  }
 }
 
-function refresh() {
-  revalidatePath("/admin");
+// Rafraîchit les données et redirige avec le message dans l'URL
+function go(path: string, f: Flash): never {
+  revalidatePath("/admin", "layout");
   revalidatePath("/activer");
   revalidatePath("/dashboard");
+  redirect(`${path}?${f.type}=${encodeURIComponent(f.msg)}`);
 }
 
-// Redirige vers /admin avec un message de succès (ok) ou d'erreur (err)
-function retour(type: "ok" | "err", message: string): never {
-  redirect(`/admin?${type}=${encodeURIComponent(message)}`);
-}
-
-async function requireAdmin() {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) throw new Error("Non connecté");
-  const { data } = await supabase.from("profiles").select("is_admin").eq("id", user.id).single();
-  if (!data?.is_admin) throw new Error("Accès refusé");
-  return supabase;
-}
+/* ---------- Devises ---------- */
 
 export async function saveCurrency(formData: FormData) {
+  const { supabase, userId } = await requireAdmin();
   const id = String(formData.get("id") ?? "");
-  let succes = id ? "Devise mise à jour." : "Devise ajoutée.";
+  const t = (k: string) => String(formData.get(k) ?? "").trim();
 
-  try {
-    const supabase = await requireAdmin();
-    const texte = (k: string) => String(formData.get(k) ?? "").trim();
+  const row = {
+    code: t("code").toUpperCase(),
+    name: t("name"),
+    network: t("network"),
+    address: t("address") || null,
+    memo: t("memo") || null,
+    explanation: t("explanation") || null,
+    sort_order: Number(t("sort_order")) || 0,
+    is_active: formData.get("is_active") === "on",
+  };
 
-    const row = {
-      code: texte("code").toUpperCase(),
-      name: texte("name"),
-      network: texte("network"),
-      address: texte("address") || null,
-      memo: texte("memo") || null,
-      explanation: texte("explanation") || null,
-      sort_order: Number(texte("sort_order")) || 0,
-      is_active: formData.get("is_active") === "on",
-    };
-
+  const f = await attempt(async () => {
     const { error } = id
       ? await supabase.from("crypto_currencies").update(row).eq("id", id)
       : await supabase.from("crypto_currencies").insert(row);
-
     if (error) throw new Error(error.message);
-  } catch (e) {
-    retour("err", lisible((e as Error).message));
-  }
+    // Journalisation de la modification de devise
+    await supabase.from("admin_logs").insert({
+      admin_id: userId,
+      action: id ? "devise_modifiee" : "devise_ajoutee",
+      detail: row.code,
+    });
+  }, id ? "Devise mise à jour." : "Devise ajoutée.");
 
-  refresh();
-  retour("ok", succes);
+  go("/admin/devises", f);
 }
 
-export async function approvePayment(formData: FormData) {
-  try {
-    const supabase = await requireAdmin();
-    const { error } = await supabase.rpc("approve_payment", { p_id: String(formData.get("id")) });
-    if (error) throw new Error(error.message);
-  } catch (e) {
-    retour("err", lisible((e as Error).message));
-  }
+/* ---------- Paiements ---------- */
 
-  refresh();
-  retour("ok", "Paiement approuvé : le compte est activé.");
+export async function approvePayment(formData: FormData) {
+  const { supabase } = await requireAdmin();
+  const id = String(formData.get("id"));
+
+  const f = await attempt(async () => {
+    const { error } = await supabase.rpc("approve_payment", { p_id: id });
+    if (error) throw new Error(error.message);
+  }, "Paiement approuvé : le compte est activé.");
+
+  go("/admin", f);
 }
 
 export async function rejectPayment(formData: FormData) {
-  try {
-    const supabase = await requireAdmin();
-    const { error } = await supabase.rpc("reject_payment", {
-      p_id: String(formData.get("id")),
-      p_note: String(formData.get("note") ?? "").trim() || null,
+  const { supabase } = await requireAdmin();
+  const id = String(formData.get("id"));
+  const note = String(formData.get("note") ?? "").trim() || null;
+
+  const f = await attempt(async () => {
+    const { error } = await supabase.rpc("reject_payment", { p_id: id, p_note: note });
+    if (error) throw new Error(error.message);
+  }, "Paiement refusé.");
+
+  go("/admin", f);
+}
+
+/* ---------- Utilisateurs ---------- */
+
+export async function setUserActive(formData: FormData) {
+  const { supabase } = await requireAdmin();
+  const id = String(formData.get("id"));
+  const active = formData.get("active") === "1";
+
+  const f = await attempt(async () => {
+    const { error } = await supabase.rpc("admin_set_user_active", { p_user: id, p_active: active });
+    if (error) throw new Error(error.message);
+  }, active ? "Compte activé." : "Compte désactivé.");
+
+  go(`/admin/utilisateurs/${encodeURIComponent(id)}`, f);
+}
+
+export async function setUserAdmin(formData: FormData) {
+  const { supabase } = await requireAdmin();
+  const id = String(formData.get("id"));
+  const makeAdmin = formData.get("admin") === "1";
+
+  const f = await attempt(async () => {
+    const { error } = await supabase.rpc("admin_set_user_admin", { p_user: id, p_admin: makeAdmin });
+    if (error) throw new Error(error.message);
+  }, makeAdmin ? "Droits admin accordés." : "Droits admin retirés.");
+
+  go(`/admin/utilisateurs/${encodeURIComponent(id)}`, f);
+}
+
+export async function adjustBalance(formData: FormData) {
+  const { supabase } = await requireAdmin();
+  const id = String(formData.get("id"));
+  const raw = String(formData.get("amount") ?? "").replace(",", ".").trim();
+  const amount = Number(raw);
+  const reason = String(formData.get("reason") ?? "").trim() || null;
+
+  const f = await attempt(async () => {
+    if (!raw || !Number.isFinite(amount) || amount === 0) {
+      throw new Error("Montant invalide : entrez un nombre différent de zéro (négatif pour retirer).");
+    }
+    const { error } = await supabase.rpc("admin_adjust_balance", {
+      p_user: id,
+      p_amount: amount,
+      p_reason: reason,
     });
     if (error) throw new Error(error.message);
-  } catch (e) {
-    retour("err", lisible((e as Error).message));
-  }
+  }, "Solde mis à jour.");
 
-  refresh();
-  retour("ok", "Paiement refusé.");
+  go(`/admin/utilisateurs/${encodeURIComponent(id)}`, f);
 }
