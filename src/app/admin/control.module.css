@@ -207,3 +207,11 @@
   .navGrid { grid-template-columns: repeat(5, 1fr); }
   .navBtnSite { grid-column: auto; }
 }
+
+/* ===== Ordinateur (≥ 920 px) ===== */
+@media (min-width: 920px) {
+  .page { margin-left: 260px; padding-bottom: 40px; }
+  .top { padding-left: 36px; padding-right: 36px; }
+  .navGrid { max-width: 1080px; padding: 16px 36px 0; }
+  .content { max-width: 1080px; padding: 20px 36px 0; }
+}

@@ -2,7 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import styles from "./upgrades.module.css";
-import BottomNav from "../components/BottomNav";
+import AppNav from "../components/AppNav";
 import TierIcon from "./TierIcon";
 import SplashScreen from "../components/SplashScreen";
 
@@ -22,6 +22,7 @@ export default async function Upgrades() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/connexion");
+  const { data: me } = await supabase.from("profiles").select("is_admin").eq("id", user.id).single();
 
   const { data: profile } = await supabase
     .from("profiles")
@@ -128,7 +129,7 @@ export default async function Upgrades() {
         })}
       </main>
 
-      <BottomNav />
+      <AppNav showAdmin={!!me?.is_admin} />
     </div>
   );
 }

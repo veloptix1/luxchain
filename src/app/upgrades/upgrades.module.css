@@ -142,3 +142,14 @@
 @media (prefers-reduced-motion: reduce) {
   .page * { transition: none !important; animation: none !important; }
 }
+
+/* ===== Ordinateur (≥ 920 px) ===== */
+@media (min-width: 920px) {
+  .page { margin-left: 260px; padding-bottom: 40px; }
+  .header { padding-left: 36px; padding-right: 36px; }
+  .content {
+    max-width: 1080px; padding: 28px 36px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+  }
+  .hero { grid-column: 1 / -1; }
+}

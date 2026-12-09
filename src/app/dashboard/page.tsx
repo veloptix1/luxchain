@@ -1,3 +1,4 @@
+import AppNav from "../components/AppNav";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
@@ -166,25 +167,7 @@ export default async function Dashboard() {
         </section>
       </main>
 
-      {/* Navigation basse */}
-      <nav className={styles.nav} aria-label="Navigation principale">
-        <Link href="/dashboard" className={`${styles.navItem} ${styles.navActive}`}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg>
-          Accueil
-        </Link>
-        <Link href="/reseau" className={styles.navItem}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
-          Réseau
-        </Link>
-        <Link href="/upgrades" className={styles.navItem}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
-          Upgrades
-        </Link>
-        <Link href="/profil" className={styles.navItem}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
-          Profil
-        </Link>
-      </nav>
+      <AppNav showAdmin={!!profile?.is_admin} />
     </div>
   );
 }

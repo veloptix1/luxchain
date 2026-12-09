@@ -2,7 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import styles from "./reseau.module.css";
-import BottomNav from "../components/BottomNav";
+import AppNav from "../components/AppNav";
 import SplashScreen from "../components/SplashScreen";
 
 type Member = {
@@ -27,6 +27,7 @@ export default async function Reseau() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/connexion");
+  const { data: me } = await supabase.from("profiles").select("is_admin").eq("id", user.id).single();
 
   const { data } = await supabase.rpc("get_network_tree", { user_id: user.id });
   const members: Member[] = (data ?? []) as Member[];
@@ -125,7 +126,7 @@ export default async function Reseau() {
         })}
       </main>
 
-      <BottomNav />
+      <AppNav showAdmin={!!me?.is_admin} />
     </div>
   );
 }

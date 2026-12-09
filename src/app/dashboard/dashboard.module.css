@@ -308,3 +308,23 @@
   .dash *, .dash *::before, .dash *::after { animation: none !important; transition: none !important; }
   .splash { display: none; }
 }
+
+/* ===== Ordinateur (≥ 920 px) : menu latéral + mise en page large ===== */
+@media (min-width: 920px) {
+  .dash {
+    max-width: none; margin: 0 0 0 260px; box-shadow: none; padding-bottom: 40px;
+  }
+  .header { display: none; }
+  .content {
+    max-width: 1120px; margin: 0 auto; padding: 36px 36px 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;
+  }
+  .content > * { grid-column: 1 / -1; }
+  .content > :nth-child(4),
+  .content > :nth-child(5) { grid-column: auto; }
+  .title { font-size: 32px; }
+  .amount { font-size: 54px; }
+  .hero { padding: 30px 30px 26px; }
+  .stat { padding: 20px 22px; }
+  .statValue { font-size: 28px; }
+}

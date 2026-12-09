@@ -1,5 +1,6 @@
-// Structure commune de la tour de contrôle : en-tête, boutons de navigation, messages.
+// Structure commune de la tour de contrôle : en-tête, boutons de section, menu latéral, messages.
 import Link from "next/link";
+import AppNav from "../components/AppNav";
 import styles from "./control.module.css";
 
 const SECTIONS = [
@@ -21,13 +22,15 @@ type Props = {
 export default function AdminShell({ title, active, ok, err, children }: Props) {
   return (
     <div className={styles.page}>
+      {/* Sur ordinateur : menu latéral. Sur téléphone : pas de barre basse (les boutons ci-dessous suffisent). */}
+      <AppNav showAdmin bottom={false} />
+
       <header className={styles.top}>
         <Link href="/dashboard" className={styles.back} aria-label="Retour au tableau de bord">←</Link>
         <h1 className={styles.title}>{title}</h1>
         <span className={styles.tag}>ADMIN</span>
       </header>
 
-      {/* Boutons vers toutes les sections admin */}
       <nav className={styles.navGrid} aria-label="Navigation admin">
         {SECTIONS.map((s) => {
           const isSite = s.href === "/dashboard";
