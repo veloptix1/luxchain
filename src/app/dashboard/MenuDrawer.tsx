@@ -1,32 +1,64 @@
 "use client";
+// Menu latéral du tableau de bord : panneau arrondi, sections, une icône SVG par bouton.
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
-import styles from "./dashboard.module.css";
+import { usePathname } from "next/navigation";
+import Icon, { type IconName } from "../components/icons";
+import styles from "./MenuDrawer.module.css";
 
-const LINKS = [
-  { href: "/dashboard", label: "Accueil" },
-  { href: "/activer", label: "Activer mon compte" },
-  { href: "/reseau", label: "Mon réseau" },
-  { href: "/upgrades", label: "Upgrades" },
-  { href: "/formation", label: "Formation" },
-  { href: "/profil", label: "Profil" },
+type Item = { href: string; label: string; icon: IconName };
+type Group = { title: string; items: Item[] };
+
+const GROUPS: Group[] = [
+  {
+    title: "Mon espace",
+    items: [
+      { href: "/dashboard", label: "Accueil", icon: "home" },
+      { href: "/profil", label: "Mon profil", icon: "user" },
+      { href: "/reseau", label: "Mon réseau", icon: "network" },
+      { href: "/upgrades", label: "Upgrades", icon: "upgrade" },
+    ],
+  },
+  {
+    title: "Gains et activités",
+    items: [
+      { href: "/gagner-plus", label: "Gagner plus", icon: "coins" },
+      { href: "/taches", label: "Tâches", icon: "tasks" },
+      { href: "/formations", label: "Formations", icon: "book" },
+      { href: "/annuaire", label: "Annuaire", icon: "directory" },
+    ],
+  },
+  {
+    title: "Aide",
+    items: [
+      { href: "/support", label: "Support", icon: "support" },
+      { href: "/faq", label: "FAQ", icon: "faq" },
+    ],
+  },
+  {
+    title: "Légal",
+    items: [
+      { href: "/conditions", label: "Conditions d’utilisation", icon: "file" },
+      { href: "/confidentialite", label: "Politique de confidentialité", icon: "shield" },
+    ],
+  },
 ];
 
-export default function MenuDrawer({ name, tier }: { name: string; tier: string }) {
+export default function MenuDrawer({ name, tier, adminSlot }: { name: string; tier: string; adminSlot?: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname() ?? "";
 
+  // Fermeture avec Échap et blocage du défilement de la page derrière
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    const prevOverflow = document.body.style.overflow;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const prev = document.body.style.overflow;
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prev;
     };
   }, [open]);
 
@@ -37,7 +69,7 @@ export default function MenuDrawer({ name, tier }: { name: string; tier: string 
         className={styles.burger}
         aria-label="Ouvrir le menu"
         aria-expanded={open}
-        aria-controls="dash-drawer"
+        aria-controls="lc-drawer"
         onClick={() => setOpen(true)}
       >
         <span />
@@ -52,39 +84,55 @@ export default function MenuDrawer({ name, tier }: { name: string; tier: string 
       />
 
       <aside
-        id="dash-drawer"
+        id="lc-drawer"
         className={`${styles.drawer} ${open ? styles.drawerOpen : ""}`}
         aria-hidden={!open}
+        aria-label="Menu"
       >
-        <div className={styles.drawerHead}>
-          <div className={styles.avatarSm}>{name.charAt(0).toUpperCase()}</div>
-          <div className={styles.drawerUser}>
-            <div className={styles.drawerName}>{name}</div>
-            <div className={styles.tier}>{tier}</div>
+        <div className={styles.head}>
+          <span className={styles.avatar}>{name.charAt(0).toUpperCase()}</span>
+          <div className={styles.who}>
+            <div className={styles.name}>{name}</div>
+            <span className={styles.tier}>{tier}</span>
           </div>
-          <button
-            type="button"
-            className={styles.close}
-            aria-label="Fermer le menu"
-            onClick={() => setOpen(false)}
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-              <path d="M18 6 6 18M6 6l12 12" />
-            </svg>
+          <button type="button" className={styles.close} aria-label="Fermer le menu" onClick={() => setOpen(false)}>
+            <Icon name="close" size={18} />
           </button>
         </div>
 
-        <nav className={styles.drawerNav}>
-          {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className={styles.drawerLink} onClick={() => setOpen(false)}>
-              {l.label}
-            </Link>
+        <nav className={styles.body} aria-label="Navigation du menu">
+          {GROUPS.map((g) => (
+            <section key={g.title} className={styles.group}>
+              <p className={styles.groupTitle}>{g.title}</p>
+              {g.items.map((it) => {
+                const on = pathname === it.href;
+                return (
+                  <Link
+                    key={it.href}
+                    href={it.href}
+                    className={`${styles.link} ${on ? styles.linkOn : ""}`}
+                    aria-current={on ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                  >
+                    <span className={styles.ico}><Icon name={it.icon} size={19} /></span>
+                    <span className={styles.label}>{it.label}</span>
+                    <span className={styles.chev} aria-hidden="true">›</span>
+                  </Link>
+                );
+              })}
+            </section>
           ))}
         </nav>
 
-        <form action="/auth/signout" method="post" className={styles.drawerFoot}>
-          <button type="submit" className={styles.logout}>Se déconnecter</button>
-        </form>
+        <div className={styles.foot}>
+          {adminSlot}
+          <form action="/auth/signout" method="post">
+            <button type="submit" className={styles.logout}>
+              <Icon name="logout" size={18} />
+              Se déconnecter
+            </button>
+          </form>
+        </div>
       </aside>
     </>
   );
