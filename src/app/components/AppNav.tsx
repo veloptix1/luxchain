@@ -43,6 +43,7 @@ const ADMIN: Item[] = [
     href: "/admin/devises",
     label: "Devises",
     icon: (<><circle cx="12" cy="12" r="9" /><path d="M12 7v10M9.5 9.5c0-1 1.1-1.5 2.5-1.5s2.5.6 2.5 1.5-1.1 1.4-2.5 1.6-2.5.7-2.5 1.6 1.1 1.5 2.5 1.5 2.5-.5 2.5-1.5" /></>),
+  },
   {
     href: "/admin/journal",
     label: "Journal",
