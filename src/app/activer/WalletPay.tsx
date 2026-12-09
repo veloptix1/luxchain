@@ -1,7 +1,6 @@
 "use client";
-// Connexion au portefeuille et envoi du paiement. Le hash de transaction est renvoyé
-// au formulaire d'activation, qui le soumet à l'admin pour vérification.
-import { useState } from "react";
+// Connexion au portefeuille et envoi du paiement. Affiche les erreurs et explique quoi faire si aucun portefeuille n'est disponible.
+import { useEffect, useState } from "react";
 import {
   useAccount, useConnect, useDisconnect, useChainId, useSwitchChain,
   useSendTransaction, useWriteContract,
@@ -36,7 +35,7 @@ export default function WalletPay({
 }) {
   const chain = resolve(code, network);
   const { address: wallet, isConnected } = useAccount();
-  const { connectors, connect, isPending: connecting } = useConnect();
+  const { connectors, connect, isPending: connecting, error: connectError, reset: resetConnect } = useConnect();
   const { disconnect } = useDisconnect();
   const chainId = useChainId();
   const { switchChainAsync } = useSwitchChain();
@@ -46,6 +45,12 @@ export default function WalletPay({
   const [amount, setAmount] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [hasInjected, setHasInjected] = useState(false);
+
+  // Détecte un portefeuille injecté (Trust Wallet, TokenPocket, MetaMask dans leur navigateur)
+  useEffect(() => {
+    setHasInjected(typeof window !== "undefined" && !!(window as any).ethereum);
+  }, []);
 
   if (!chain) {
     return (
@@ -55,9 +60,12 @@ export default function WalletPay({
     );
   }
 
+  const injected = connectors.find((c) => c.type === "injected");
+  const wc = connectors.find((c) => c.type === "walletConnect");
+  const canConnect = (injected && hasInjected) || !!wc;
+
   async function pay() {
     setErr("");
-    if (!chain) return;
     const value = amount.replace(",", ".").trim();
     if (!/^\d+(\.\d+)?$/.test(value) || Number(value) <= 0) {
       setErr("Entrez le montant envoyé, par exemple 10 ou 10.5.");
@@ -68,20 +76,20 @@ export default function WalletPay({
       const to = await getAddress();
       if (!to || !isAddress(to)) throw new Error("Adresse de réception indisponible.");
 
-      if (chainId !== chain.id) await switchChainAsync({ chainId: chain.id });
+      if (chainId !== chain!.id) await switchChainAsync({ chainId: chain!.id });
 
-      const hash = chain.token
+      const hash = chain!.token
         ? await writeContractAsync({
-            address: chain.token,
+            address: chain!.token,
             abi: erc20Abi,
             functionName: "transfer",
-            args: [to, parseUnits(value, chain.decimals)],
-            chainId: chain.id,
+            args: [to, parseUnits(value, chain!.decimals)],
+            chainId: chain!.id,
           })
         : await sendTransactionAsync({
             to: to as `0x${string}`,
             value: parseEther(value),
-            chainId: chain.id,
+            chainId: chain!.id,
           });
 
       onHash(hash);
@@ -99,20 +107,43 @@ export default function WalletPay({
 
       {!isConnected ? (
         <>
-          <div className={s.wallets}>
-            {connectors.map((c) => (
-              <button
-                key={c.uid}
-                type="button"
-                className={s.walletBtn}
-                onClick={() => connect({ connector: c })}
-                disabled={connecting}
-              >
-                {c.name === "Injected" ? "Portefeuille du navigateur" : c.name}
-              </button>
-            ))}
-          </div>
-          <span className={s.hint}>Trust Wallet, TokenPocket ou MetaMask. Depuis un autre navigateur, choisissez WalletConnect.</span>
+          {canConnect ? (
+            <div className={s.wallets}>
+              {injected && hasInjected && (
+                <button
+                  type="button"
+                  className={s.walletBtn}
+                  onClick={() => { resetConnect(); connect({ connector: injected }); }}
+                  disabled={connecting}
+                >
+                  {connecting ? "Connexion…" : "Portefeuille du navigateur"}
+                </button>
+              )}
+              {wc && (
+                <button
+                  type="button"
+                  className={s.walletBtn}
+                  onClick={() => { resetConnect(); connect({ connector: wc }); }}
+                  disabled={connecting}
+                >
+                  {connecting ? "Connexion…" : "WalletConnect"}
+                </button>
+              )}
+            </div>
+          ) : (
+            <p className={s.note}>
+              Aucun portefeuille détecté dans ce navigateur. Ouvrez cette page dans le navigateur intégré de Trust Wallet ou TokenPocket, ou utilisez la copie de l’adresse.
+            </p>
+          )}
+
+          {!wc && (
+            <span className={s.hint}>WalletConnect n’est pas configuré (variable NEXT_PUBLIC_WC_PROJECT_ID absente).</span>
+          )}
+          {connectError && (
+            <span className={s.err} role="alert">
+              Connexion impossible : {connectError.message.split("\n")[0]}
+            </span>
+          )}
         </>
       ) : (
         <>
