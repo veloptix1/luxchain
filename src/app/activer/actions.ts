@@ -54,3 +54,21 @@ export async function submitPayment(currencyId: string, txHash: string): Promise
   revalidatePath("/activer");
   return { ok: true };
 }
+
+// Renvoie l'adresse d'une devise active, uniquement à un membre connecté.
+// Elle n'est jamais incluse dans le HTML de la page.
+export async function revealAddress(currencyId: string): Promise<string | null> {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return null;
+
+  const { data } = await supabase
+    .from("crypto_currencies")
+    .select("address")
+    .eq("id", currencyId)
+    .eq("is_active", true)
+    .single();
+
+  const a = (data?.address ?? "").trim();
+  return a || null;
+}

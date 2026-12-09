@@ -1,15 +1,17 @@
 "use client";
-
+// Page d'activation : choix de la monnaie, adresse masquée, paiement par portefeuille ou copie, validation du hash.
 import { useState } from "react";
 import { submitPayment } from "./actions";
 import styles from "./activer.module.css";
+import AddressBox from "./AddressBox";
+import WalletPay from "./WalletPay";
+import Web3Provider from "./Web3Provider";
 
 export type Currency = {
   id: string;
   code: string;
   name: string;
   network: string;
-  address: string;
   memo: string | null;
   explanation: string | null;
 };
@@ -30,27 +32,15 @@ const STATUS: Record<string, { label: string; cls: string }> = {
 
 type Props = { currencies: Currency[]; history: PaymentItem[] };
 
-export default function ActivationClient({ currencies, history }: Props) {
+function Body({ currencies, history }: Props) {
   const [selectedId, setSelectedId] = useState(currencies[0]?.id ?? "");
   const selected = currencies.find((c) => c.id === selectedId) ?? null;
 
-  const [copied, setCopied] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [hash, setHash] = useState("");
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
-
-  async function copy() {
-    if (!selected) return;
-    try {
-      await navigator.clipboard.writeText(selected.address);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      /* Copie impossible : l'adresse reste sélectionnable à la main */
-    }
-  }
 
   async function send() {
     if (!selected || sending) return;
@@ -91,7 +81,7 @@ export default function ActivationClient({ currencies, history }: Props) {
               key={c.id}
               type="button"
               className={`${styles.currency} ${c.id === selectedId ? styles.currencyOn : ""}`}
-              onClick={() => { setSelectedId(c.id); setCopied(false); }}
+              onClick={() => setSelectedId(c.id)}
               aria-pressed={c.id === selectedId}
             >
               <span className={styles.cAvatar}>{c.code.slice(0, 3)}</span>
@@ -113,12 +103,19 @@ export default function ActivationClient({ currencies, history }: Props) {
           {selected.memo && <p className={styles.memo}>{selected.memo}</p>}
 
           <div className={styles.addrLabel}>Adresse de réception</div>
-          <div className={styles.addrBox}>
-            <code className={styles.addr}>{selected.address}</code>
-          </div>
-          <button type="button" className={styles.btnGhostFull} onClick={copy}>
-            {copied ? "Adresse copiée ✓" : "Copier l’adresse"}
-          </button>
+          <AddressBox key={selected.id} currencyId={selected.id} />
+
+          <WalletPay
+            key={`w-${selected.id}`}
+            code={selected.code}
+            network={selected.network}
+            getAddress={() => revealAddressFor(selected.id)}
+            onHash={(h) => {
+              setHash(h);
+              setError("");
+              setSheetOpen(true);
+            }}
+          />
 
           <button
             type="button"
@@ -157,7 +154,7 @@ export default function ActivationClient({ currencies, history }: Props) {
             <div className={styles.grab} />
             <h2 id="sheetTitle" className={styles.sheetTitle}>Confirmer votre paiement</h2>
             <p className={styles.sheetText}>
-              Collez le hash de transaction ({selected.name}, {selected.network}) copié depuis votre portefeuille ou votre application d’échange.
+              Collez le hash de transaction ({selected.name}, {selected.network}) si vous n’avez pas utilisé le portefeuille.
             </p>
             <label htmlFor="hash" className={styles.label}>Hash de transaction</label>
             <input
@@ -188,5 +185,16 @@ export default function ActivationClient({ currencies, history }: Props) {
         </div>
       )}
     </>
+  );
+}
+
+// Import tardif pour garder revealAddress côté serveur
+import { revealAddress as revealAddressFor } from "./actions";
+
+export default function ActivationClient(props: Props) {
+  return (
+    <Web3Provider>
+      <Body {...props} />
+    </Web3Provider>
   );
 }

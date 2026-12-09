@@ -18,7 +18,7 @@ export default async function Activer() {
 
   const { data: currencies } = await supabase
     .from("crypto_currencies")
-    .select("id, code, name, network, address, memo, explanation")
+    .select("id, code, name, network, memo, explanation")
     .eq("is_active", true)
     .not("address", "is", null)
     .order("sort_order");
@@ -32,7 +32,7 @@ export default async function Activer() {
 
   const list: Currency[] = (currencies ?? []).map((c: any) => ({
     id: c.id, code: c.code, name: c.name, network: c.network,
-    address: c.address, memo: c.memo, explanation: c.explanation,
+    memo: c.memo, explanation: c.explanation,
   }));
 
   const requests: PaymentItem[] = (history ?? []).map((h: any) => {
