@@ -73,3 +73,13 @@
 }
 .input:focus { outline: none; border-color: var(--navy); }
 .check { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--navy); height: 42px; }
+
+/* Messages de succès et d'erreur */
+.okMsg {
+  background: #e7f7f0; color: #0e9f6e; border: 1px solid #bfe9d8;
+  padding: 12px 14px; border-radius: 14px; font-size: 14px; font-weight: 600;
+}
+.errMsg {
+  background: #fdecec; color: #dc2626; border: 1px solid #f5c2c2;
+  padding: 12px 14px; border-radius: 14px; font-size: 14px; font-weight: 600;
+}

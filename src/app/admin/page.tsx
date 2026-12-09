@@ -55,13 +55,19 @@ function CurrencyForm({ c }: { c?: any }) {
   );
 }
 
-export default async function Admin() {
+export default async function Admin({
+  searchParams,
+}: {
+  searchParams: Promise<{ ok?: string; err?: string }>;
+}) {
+  const sp = await searchParams;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/connexion");
 
   const { data: me } = await supabase.from("profiles").select("is_admin").eq("id", user.id).single();
-  if (!me?.is_admin) redirect("/dashboard");
+  // 403 : utilisateur connecté mais sans droits admin
+  if (!me?.is_admin) redirect("/acces-refuse");
 
   const { data: currencies } = await supabase.from("crypto_currencies").select("*").order("sort_order");
   const { data: pending } = await supabase
@@ -81,6 +87,9 @@ export default async function Admin() {
       </header>
 
       <main className={styles.content}>
+        {/* Messages de retour des actions (succès ou erreur) */}
+        {sp.ok && <div className={styles.okMsg} role="status">{sp.ok}</div>}
+        {sp.err && <div className={styles.errMsg} role="alert">{sp.err}</div>}
         <section className={styles.card}>
           <h2 className={styles.cardTitle}>Paiements en attente ({list.length})</h2>
           {list.length === 0 && <p className={styles.muted}>Aucune demande à traiter.</p>}
