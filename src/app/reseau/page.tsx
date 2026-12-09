@@ -14,11 +14,6 @@ type Member = {
   commission_earned: number | string | null;
 };
 
-const LEVELS = [
-  { lvl: 1, name: "Niveau 1", sub: "Parrainés directs", commission: 1.5 },
-  { lvl: 2, name: "Niveau 2", sub: "Filleuls de vos filleuls", commission: 1.0 },
-  { lvl: 3, name: "Niveau 3", sub: "Troisième génération", commission: 0.5 },
-];
 
 const money = (v: number) =>
   v.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -31,6 +26,14 @@ export default async function Reseau() {
 
   const { data } = await supabase.rpc("get_network_tree", { user_id: user.id });
   const members: Member[] = (data ?? []) as Member[];
+
+  const { data: lv } = await supabase.from("commission_levels").select("level, label, rate").order("level");
+  const LEVELS = (lv ?? []).map((r: any) => ({
+    lvl: Number(r.level),
+    name: String(r.label),
+    sub: "Gains par membre activé",
+    commission: Number(r.rate),
+  }));
 
   const total = members.reduce((acc, m) => acc + Number(m.commission_earned ?? 0), 0);
   const activeCount = members.filter((m) => m.is_active).length;

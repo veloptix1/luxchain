@@ -6,14 +6,6 @@ import AppNav from "../components/AppNav";
 import TierIcon from "./TierIcon";
 import SplashScreen from "../components/SplashScreen";
 
-const TIERS = [
-  { name: "Gold", req: 5, reward: 2 },
-  { name: "Platinum", req: 15, reward: 7.5 },
-  { name: "Diamond", req: 30, reward: 15 },
-  { name: "Elite", req: 200, reward: 100 },
-  { name: "Master", req: 500, reward: 250 },
-  { name: "Legend", req: 2000, reward: 1000 },
-];
 
 const money = (v: number) =>
   v.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -31,6 +23,16 @@ export default async function Upgrades() {
     .single();
 
   const refs = Number(profile?.direct_referrals_count ?? 0);
+  const { data: tierRows } = await supabase
+    .from("tier_bonuses")
+    .select("name, required, bonus")
+    .order("sort_order");
+  const TIERS = (tierRows ?? []).map((t: any) => ({
+    name: String(t.name),
+    req: Number(t.required),
+    reward: Number(t.bonus),
+  }));
+
   const unlockedCount = TIERS.filter((t) => refs >= t.req).length;
   const nextTier = TIERS.find((t) => refs < t.req);
   const toNext = nextTier ? nextTier.req - refs : 0;

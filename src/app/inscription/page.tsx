@@ -1,5 +1,6 @@
 "use client";
 
+import ReferralCapture from "../components/ReferralCapture";
 import { useState, useEffect, FormEvent, Suspense } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -211,6 +212,7 @@ function RegisterForm() {
         <main className="panel">
           <div className="wrap">
             <form onSubmit={handleRegister} noValidate>
+        <ReferralCapture />
               <h1 className="t">Créer votre compte</h1>
               <p className="sub">Commençons par vos informations personnelles.</p>
 

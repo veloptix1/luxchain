@@ -8,6 +8,7 @@ const SECTIONS = [
   { href: "/admin/utilisateurs", label: "Utilisateurs" },
   { href: "/admin/devises", label: "Devises" },
   { href: "/admin/journal", label: "Journal" },
+  { href: "/admin/offres", label: "Niveaux & paliers" },
   { href: "/admin/reglages", label: "Réglages" },
   { href: "/dashboard", label: "Mon tableau de bord" },
 ];
