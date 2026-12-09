@@ -22,6 +22,10 @@ export default async function Dashboard() {
     .eq("id", user.id)
     .single();
 
+  if (!profile?.is_active) redirect("/activer");
+
+  if (!profile?.is_active) redirect("/activer");
+
   const fullName: string = profile?.full_name || user.email?.split("@")[0] || "Utilisateur";
   const firstName = fullName.split(" ")[0];
   const balance = Number(profile?.balance ?? 0);
