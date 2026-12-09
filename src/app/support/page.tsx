@@ -1,14 +1,21 @@
 import InfoPage, { Card, Para, Note, ButtonLink } from "../components/InfoPage";
+import { getSettings } from "../lib-settings";
 
-// À remplacer par l'adresse réelle du support
-const SUPPORT_EMAIL = "support@luxchain.app";
+export default async function Support() {
+  const s = await getSettings();
+  const email = s.support_email;
+  const whatsapp = s.support_whatsapp?.replace(/\D/g, "");
+  const telegram = s.support_telegram?.replace(/^@/, "");
 
-export default function Support() {
   return (
     <InfoPage title="Support" icon="support" eyebrow="Aide">
       <Card title="Besoin d’aide ?">
-        <Para>Une question sur votre paiement, votre activation ou votre réseau ? Écrivez-nous, nous répondons dans les meilleurs délais.</Para>
-        <ButtonLink href={`mailto:${SUPPORT_EMAIL}`} icon="mail">Écrire au support</ButtonLink>
+        <Para>Une question sur votre paiement, votre activation ou votre réseau ? Contactez-nous.</Para>
+        {s.support_horaires && <Para>Disponibilité : {s.support_horaires}</Para>}
+        {email && <ButtonLink href={`mailto:${email}`} icon="mail">Écrire par e-mail</ButtonLink>}
+        {whatsapp && <ButtonLink href={`https://wa.me/${whatsapp}`} icon="support">Écrire sur WhatsApp</ButtonLink>}
+        {telegram && <ButtonLink href={`https://t.me/${telegram}`} icon="support">Écrire sur Telegram</ButtonLink>}
+        {!email && !whatsapp && !telegram && <Para>Les moyens de contact sont en cours de configuration.</Para>}
       </Card>
       <Card title="Avant de nous écrire">
         <Para>Indiquez votre adresse e-mail de compte, la monnaie utilisée et le hash de transaction s’il s’agit d’un paiement.</Para>
