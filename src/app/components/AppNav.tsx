@@ -1,5 +1,5 @@
-import Logo from "./Logo";
 "use client";
+import Logo from "./Logo";
 // Navigation de l'application : barre basse sur téléphone, menu latéral fixe sur ordinateur.
 // showAdmin : affiche la section Administration (à passer seulement si le compte est admin).
 // bottom={false} : n'affiche pas la barre basse (utile sur les pages admin qui ont déjà leurs boutons).
