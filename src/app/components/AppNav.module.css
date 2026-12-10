@@ -47,3 +47,5 @@
     text-transform: uppercase; color: #8a6a22;
   }
 }
+
+.brand img { border-radius: 10px; }

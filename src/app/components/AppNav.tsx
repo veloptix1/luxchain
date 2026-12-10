@@ -1,3 +1,4 @@
+import Logo from "./Logo";
 "use client";
 // Navigation de l'application : barre basse sur téléphone, menu latéral fixe sur ordinateur.
 // showAdmin : affiche la section Administration (à passer seulement si le compte est admin).
@@ -102,15 +103,7 @@ export default function AppNav({ showAdmin = false, bottom = true }: { showAdmin
       {/* Ordinateur : menu latéral fixe */}
       <aside className={styles.side} aria-label="Menu latéral">
         <Link href="/dashboard" className={styles.brand} aria-label="LuxChain, accueil">
-          <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
-            <path d="M32 3.5 56.5 17.7v28.6L32 60.5 7.5 46.3V17.7z" fill="#0D1F4A" stroke="#C8A24A" strokeWidth="3" strokeLinejoin="round" />
-            <g transform="rotate(-30 32 32)" fill="none" strokeLinecap="round">
-              <rect x="12" y="23.5" width="25" height="17" rx="8.5" stroke="#C8A24A" strokeWidth="4.5" />
-              <rect x="27" y="23.5" width="25" height="17" rx="8.5" stroke="#0D1F4A" strokeWidth="9" />
-              <rect x="27" y="23.5" width="25" height="17" rx="8.5" stroke="#fff" strokeWidth="4.5" />
-            </g>
-          </svg>
-          <span>Lux<i>Chain</i></span>
+          <Logo height={40} />
         </Link>
 
         <nav className={styles.sideNav} aria-label="Pages">
