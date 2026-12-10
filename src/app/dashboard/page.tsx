@@ -110,12 +110,12 @@ export default async function Dashboard() {
               </span>
               Activer
             </Link>
-            <button type="button" className={styles.action}>
+            <Link href="/retrait" className={styles.action}>
               <span className={styles.actionIco}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5" /><path d="m5 12 7-7 7 7" /></svg>
               </span>
               Retrait
-            </button>
+            </Link>
             <button type="button" className={styles.action}>
               <span className={styles.actionIco}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="7" r="4" /><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><path d="M19 8v6M22 11h-6" /></svg>
