@@ -32,7 +32,9 @@ export async function requireAdmin() {
 export function lisible(message: string): string {
   if (message.includes("Accès refusé")) return "Accès refusé : ce compte n’est pas administrateur.";
   if (message.includes("déjà traitée")) return "Cette demande a déjà été traitée.";
-  if (message.includes("duplicate") || message.includes("unique")) return "Cette devise existe déjà (même code).";
+  if (message.includes("crypto_currencies")) return "Cette devise existe déjà (même code).";
+  if (message.includes("commissions_")) return "Ce gain a déjà été versé pour ce compte.";
+  if (message.includes("payment_requests")) return "Cette demande de paiement existe déjà.";
   if (message.includes("Non connecté")) return "Session expirée. Reconnectez-vous.";
   return message || "Erreur inconnue.";
 }
