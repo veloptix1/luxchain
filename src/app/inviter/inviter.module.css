@@ -1,0 +1,23 @@
+.ok { font-size: 14px; font-weight: 700; color: #0e9f6e; background: #e7f7f0; border: 1px solid #bfe9d8; padding: 12px 14px; border-radius: 14px; }
+.err { font-size: 14px; font-weight: 700; color: #dc2626; background: #fdecec; border: 1px solid #f5c2c2; padding: 12px 14px; border-radius: 14px; }
+.goal { display: flex; flex-direction: column; gap: 8px; }
+.goalHead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.goalLabel { font-size: 14px; font-weight: 700; color: #0b1b3a; }
+.goalCount { font-size: 14px; font-weight: 800; color: #0b1b3a; font-variant-numeric: tabular-nums; }
+.bar { height: 10px; border-radius: 99px; background: #eef2f7; overflow: hidden; }
+.fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #0b1b3a, #3b6fc4); transition: width .5s ease; }
+.fillDone { background: linear-gradient(90deg, #c8a24a, #f3e1a6); }
+.done { font-size: 12px; font-weight: 700; color: #0e9f6e; }
+.bonusBox { background: #fbf4e2; border: 1px solid rgba(200,162,74,.4); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.bonusAmt { font-size: 28px; font-weight: 800; color: #0b1b3a; font-variant-numeric: tabular-nums; }
+.btn { height: 52px; border-radius: 16px; border: 0; cursor: pointer; background: #0b1b3a; color: #fff; font-size: 15px; font-weight: 800; }
+.btn:disabled { opacity: .5; }
+.tiers { list-style: none; display: flex; flex-direction: column; }
+.tier { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid #e4e8f0; }
+.tier:last-child { border-bottom: 0; }
+.tierName { font-size: 14px; font-weight: 800; color: #0b1b3a; }
+.tierReq { font-size: 12px; color: #64748b; }
+.tierBonus { font-size: 14px; font-weight: 800; color: #0b1b3a; white-space: nowrap; }
+.tierOk { color: #0e9f6e; }
+.tierNext { background: #fbf4e2; border-radius: 14px; padding: 10px 12px; border-bottom: 0; }
+.big { font-size: 26px; font-weight: 800; color: #0b1b3a; font-variant-numeric: tabular-nums; }
