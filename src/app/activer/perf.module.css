@@ -1,0 +1,28 @@
+.wrap { display: flex; flex-direction: column; gap: 14px; }
+.statusCard {
+  border-radius: 24px; padding: 20px; color: #fff;
+  background: linear-gradient(135deg, #0b1b3a, #12285a);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.statusOn { background: linear-gradient(135deg, #0e9f6e, #0b7a55); }
+.statusLabel { font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; opacity: .85; }
+.statusTitle { font-size: 22px; font-weight: 800; }
+.statusText { font-size: 14px; opacity: .9; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kpi {
+  background: #fff; border: 1px solid #e4e8f0; border-radius: 18px; padding: 14px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.kpiLabel { font-size: 12px; color: #64748b; font-weight: 600; }
+.kpiValue { font-size: 20px; font-weight: 800; color: #0b1b3a; font-variant-numeric: tabular-nums; }
+.card {
+  background: #fff; border: 1px solid #e4e8f0; border-radius: 24px; padding: 20px;
+  box-shadow: 0 4px 14px rgba(11,27,58,.04); display: flex; flex-direction: column; gap: 12px;
+}
+.cardTitle { font-size: 16px; font-weight: 800; color: #0b1b3a; }
+.step { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #0f172a; }
+.num {
+  width: 26px; height: 26px; border-radius: 9px; flex: none; display: grid; place-items: center;
+  background: #0b1b3a; color: #fff; font-size: 13px; font-weight: 800;
+}
+.muted { font-size: 13px; color: #64748b; }
