@@ -1,0 +1,7 @@
+.card { background: #fff; border: 1px solid #e4e8f0; border-radius: 24px; overflow: hidden; box-shadow: 0 4px 14px rgba(11,27,58,.04); }
+.img { width: 100%; height: 180px; object-fit: cover; display: block; background: #eef2f7; }
+.body { padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.cat { font-size: 12px; font-weight: 700; color: #8a6a22; }
+.title { font-size: 17px; font-weight: 800; color: #0b1b3a; }
+.desc { font-size: 14px; color: #475569; line-height: 1.6; white-space: pre-line; }
+.btn { margin-top: 6px; height: 48px; border-radius: 14px; background: #0b1b3a; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; text-decoration: none; }
