@@ -13,6 +13,7 @@ const SECTIONS = [
   { href: "/dashboard", label: "Mon tableau de bord" },
   { href: "/admin/retraits", label: "Retraits" },
   { href: "/admin/formations", label: "Formations" },
+  { href: "/admin/annuaire", label: "Annuaire" },
 ];
 
 type Props = {
