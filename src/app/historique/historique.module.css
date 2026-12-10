@@ -1,0 +1,24 @@
+.section { display: flex; flex-direction: column; gap: 12px; }
+.sub {
+  font-size: 13px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+  color: #8a6a22; margin-top: 8px;
+}
+.list { list-style: none; display: flex; flex-direction: column; }
+.row {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid #e4e8f0;
+}
+.row:last-child { border-bottom: 0; }
+.info { display: flex; flex-direction: column; min-width: 0; }
+.label { font-size: 14px; font-weight: 700; color: #0b1b3a; overflow-wrap: anywhere; }
+.date { font-size: 12px; color: #64748b; }
+.amount { font-size: 14px; font-weight: 800; color: #0e9f6e; white-space: nowrap; }
+.amountNeg { color: #dc2626; }
+.pill {
+  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+}
+.pillPending { background: #fbf4e2; color: #8a6a22; }
+.pillOk { background: #e7f7f0; color: #0e9f6e; }
+.pillBad { background: #fdecec; color: #dc2626; }
+.pillOff { background: #eef2f7; color: #64748b; }
+.count { font-size: 13px; color: #64748b; }
