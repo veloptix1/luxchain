@@ -34,11 +34,11 @@ export default async function Activer() {
 
   // Compte actif : statut et performances
   if (profile?.is_active) {
-    const [{ data: gains }, { data: mining }, { count: minage }] = await Promise.all([
+    const [{ data: gains }, { data: minageRaw }] = await Promise.all([
       supabase.from("commissions").select("kind, amount").eq("user_id", user.id),
-      supabase.from("mining_sessions").select("reward").eq("user_id", user.id),
-      supabase.from("mining_sessions").select("id", { count: "exact", head: true }).eq("user_id", user.id),
+      supabase.rpc("my_mining_days"),
     ]);
+    const minage = Number(minageRaw ?? 0);
 
     const totalGains = (gains ?? [])
       .filter((g: any) => g.kind !== "retrait" && g.kind !== "remboursement")
@@ -46,7 +46,6 @@ export default async function Activer() {
     const parrainage = (gains ?? [])
       .filter((g: any) => g.kind === "niveau" || g.kind === "palier")
       .reduce((a: number, g: any) => a + Number(g.amount), 0);
-    const totalMinage = (mining ?? []).reduce((a: number, m: any) => a + Number(m.reward), 0);
 
     return (
       <div className={styles.page}>
@@ -78,11 +77,11 @@ export default async function Activer() {
               </div>
               <div className={perf.kpi}>
                 <span className={perf.kpiLabel}>Jours de minage</span>
-                <span className={perf.kpiValue}>{minage ?? 0}</span>
+                <span className={perf.kpiValue}>{minage}</span>
               </div>
               <div className={perf.kpi}>
                 <span className={perf.kpiLabel}>Total gagné</span>
-                <span className={perf.kpiValue}>${money(totalGains + totalMinage)}</span>
+                <span className={perf.kpiValue}>${money(totalGains)}</span>
               </div>
             </div>
           </section>
