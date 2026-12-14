@@ -2,6 +2,7 @@
 // Menu latéral du tableau de bord : panneau arrondi, sections, une icône SVG par bouton.
 
 import { useEffect, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Icon, { type IconName } from "../components/icons";
@@ -48,6 +49,8 @@ const GROUPS: Group[] = [
 export default function MenuDrawer({ name, tier, adminSlot }: { name: string; tier: string; adminSlot?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname() ?? "";
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
 
   // Fermeture avec Échap et blocage du défilement de la page derrière
   useEffect(() => {
@@ -77,6 +80,7 @@ export default function MenuDrawer({ name, tier, adminSlot }: { name: string; ti
         <span />
       </button>
 
+      {mounted && createPortal(<>
       <div
         className={`${styles.overlay} ${open ? styles.overlayOpen : ""}`}
         onClick={() => setOpen(false)}
@@ -134,6 +138,7 @@ export default function MenuDrawer({ name, tier, adminSlot }: { name: string; ti
           </form>
         </div>
       </aside>
+    </>, document.body)}
     </>
   );
 }
