@@ -38,27 +38,6 @@ export default async function Dashboard() {
 
   return (
     <div className={styles.dash}>
-      {/* Écran de chargement */}
-      <div className={styles.splash} aria-hidden="true">
-        <div className={styles.spLogo}>
-          <span className={styles.spRing} />
-          <span className={`${styles.spRing} ${styles.spRingB}`} />
-          <svg className={styles.spArc} viewBox="0 0 140 140">
-            <circle cx="70" cy="70" r="66" fill="none" stroke="#C8A24A" strokeWidth="3" strokeLinecap="round" strokeDasharray="95 330" />
-          </svg>
-          <svg className={styles.spMark} viewBox="0 0 64 64">
-            <path d="M32 3.5 56.5 17.7v28.6L32 60.5 7.5 46.3V17.7z" fill="#0D1F4A" stroke="#C8A24A" strokeWidth="3" strokeLinejoin="round" />
-            <g transform="rotate(-30 32 32)" fill="none" strokeLinecap="round">
-              <rect x="12" y="23.5" width="25" height="17" rx="8.5" stroke="#C8A24A" strokeWidth="4.5" />
-              <rect x="27" y="23.5" width="25" height="17" rx="8.5" stroke="#0D1F4A" strokeWidth="9" />
-              <rect x="27" y="23.5" width="25" height="17" rx="8.5" stroke="#fff" strokeWidth="4.5" />
-            </g>
-          </svg>
-        </div>
-        <div className={styles.spWord}>Lux<i>Chain</i></div>
-        <div className={styles.spTag}>Tableau de bord sécurisé</div>
-        <div className={styles.spBar}><i /></div>
-      </div>
 
       {/* En-tête : burger à gauche, logo au centre, notifications à droite */}
       <header className={styles.header}>
