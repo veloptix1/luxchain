@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import InfoPage, { Card, Para, Note } from "../components/InfoPage";
 import RankIcon from "./RankIcon";
+import Journey from "./Journey";
 import s from "./rangs.module.css";
 
 type Rank = {
@@ -51,19 +52,9 @@ export default async function Upgrades() {
         )}
       </Card>
 
-      <div className={s.grid}>
-        {ranks.map((r) => {
-          const unlocked = Number(r.level) <= currentLevel;
-          return (
-            <article key={r.level} className={`${s.tile} ${r.level === currentLevel ? s.tileOn : ""} ${unlocked ? "" : s.locked}`}>
-              <RankIcon level={r.level} unlocked={unlocked} size={56} />
-              <span className={s.name}>{r.name}</span>
-              <span className={s.meta}>{r.referrals_required} filleuls</span>
-              <span className={s.meta}>Upgrade {money(r.upgrade_cost)}</span>
-            </article>
-          );
-        })}
-      </div>
+      <Card title="Votre parcours">
+        <Journey ranks={ranks} currentLevel={currentLevel} refs={refs} />
+      </Card>
     </InfoPage>
   );
 }
