@@ -1,4 +1,6 @@
 import AppNav from "../components/AppNav";
+import { getLocale } from "@/i18n/server";
+import { translate } from "@/i18n/dict";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
@@ -25,7 +27,8 @@ export default async function Dashboard() {
 
   if (!profile?.is_active) redirect("/activer");
 
-  if (!profile?.is_active) redirect("/activer");
+  const locale = await getLocale();
+  const t = (k: string) => translate(locale, k);
 
   const fullName: string = profile?.full_name || user.email?.split("@")[0] || "Utilisateur";
   const firstName = fullName.split(" ")[0];
@@ -66,16 +69,16 @@ export default async function Dashboard() {
       <main className={styles.content}>
         {/* Salutation */}
         <section className={styles.greet}>
-          <div className={styles.hello}>Bonjour, {firstName}</div>
-          <h1 className={styles.title}>Votre tableau de bord</h1>
+          <div className={styles.hello}>{t("dash.hello")}, {firstName}</div>
+          <h1 className={styles.title}>{t("dash.dashboard")}</h1>
         </section>
 
         {/* Carte solde */}
         <section className={styles.hero}>
           <div className={styles.heroTop}>
-            <span className={styles.heroLabel}>Solde disponible</span>
-            <span className={isActive ? styles.chipOk : styles.chipOff}>
-              <i />{isActive ? "Compte actif" : "Compte inactif"}
+            <span className={styles.heroLabel}>{t("dash.balance")}</span>
+            <span className={isActive ? styles.chipOk : styles.chipOff} dir="auto">
+              <i />{isActive ? currentTier : t("dash.inactive")}
             </span>
           </div>
           <div className={styles.amount}>
@@ -87,25 +90,25 @@ export default async function Dashboard() {
               <span className={`${styles.actionIco} ${styles.actionPrimary}`}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" /></svg>
               </span>
-              Activer
+              {t("nav.activate")}
             </Link>
             <Link href="/retrait" className={styles.action}>
               <span className={styles.actionIco}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5" /><path d="m5 12 7-7 7 7" /></svg>
               </span>
-              Retrait
+              {t("nav.withdraw")}
             </Link>
             <Link href="/inviter" className={styles.action}>
               <span className={styles.actionIco}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="7" r="4" /><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><path d="M19 8v6M22 11h-6" /></svg>
               </span>
-              Inviter
+              {t("nav.invite")}
             </Link>
             <Link href="/historique" className={styles.action}>
               <span className={styles.actionIco}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" /><path d="M12 7v5l3 2" /></svg>
               </span>
-              Historique
+              {t("nav.history")}
             </Link>
           </div>
         </section>
@@ -113,24 +116,24 @@ export default async function Dashboard() {
         {/* Statistiques */}
         <section className={styles.grid}>
           <div className={styles.stat}>
-            <div className={styles.statLabel}>Réseau direct</div>
+            <div className={styles.statLabel}>{t("dash.direct")}</div>
             <div className={styles.statValue}>
               {directRefs}
               <span>filleul{directRefs > 1 ? "s" : ""}</span>
             </div>
           </div>
           <div className={styles.stat}>
-            <div className={styles.statLabel}>Statut</div>
+            <div className={styles.statLabel}>{t("dash.status")}</div>
             <div className={`${styles.statValue} ${isActive ? styles.ok : styles.bad}`}>
-              {isActive ? "Actif" : "Inactif"}
+              {isActive ? t("dash.active") : t("dash.inactive")}
             </div>
           </div>
         </section>
 
         {/* Parrainage */}
         <section className={styles.card}>
-          <div className={styles.cardTitle}>Mon lien de parrainage</div>
-          <p className={styles.cardText}>Partagez ce lien pour inviter votre réseau et faire grandir vos gains.</p>
+          <div className={styles.cardTitle}>{t("dash.referral")}</div>
+          <p className={styles.cardText}>{t("dash.referral_text")}</p>
           <div className={styles.refCode}>{referralCode}</div>
           <input className={styles.refInput} type="text" readOnly value={referralLink} aria-label="Lien de parrainage" />
           <ReferralActions link={referralLink} />
@@ -138,10 +141,10 @@ export default async function Dashboard() {
 
         {/* Activité */}
         <section className={styles.card}>
-          <div className={styles.cardTitle}>Activité récente</div>
+          <div className={styles.cardTitle}>{t("dash.activity")}</div>
           <div className={styles.empty}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="3" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>
-            <span>Vos opérations apparaîtront ici.</span>
+            <span>{t("dash.activity_empty")}</span>
           </div>
         </section>
       </main>
