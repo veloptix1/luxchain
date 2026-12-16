@@ -4,11 +4,10 @@ import ReferralCapture from "../components/ReferralCapture";
 import { useState, useEffect, FormEvent, Suspense } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter, useSearchParams } from "next/navigation";
+import { countriesFor } from "@/i18n/countries";
+import { COOKIE, LOCALES, type Locale } from "@/i18n/locales";
 
 // Liste des 54 pays d'Afrique
-const RAW = "DZ|Algérie|+213;AO|Angola|+244;BJ|Bénin|+229;BW|Botswana|+267;BF|Burkina Faso|+226;BI|Burundi|+257;CM|Cameroun|+237;CV|Cap-Vert|+238;CF|Centrafrique|+236;KM|Comores|+269;CG|Congo|+242;CD|RD Congo|+243;CI|Côte d’Ivoire|+225;DJ|Djibouti|+253;EG|Égypte|+20;ER|Érythrée|+291;SZ|Eswatini|+268;ET|Éthiopie|+251;GA|Gabon|+241;GM|Gambie|+220;GH|Ghana|+233;GN|Guinée|+224;GW|Guinée-Bissau|+245;GQ|Guinée équatoriale|+240;KE|Kenya|+254;LS|Lesotho|+266;LR|Liberia|+231;LY|Libye|+218;MG|Madagascar|+261;MW|Malawi|+265;ML|Mali|+223;MA|Maroc|+212;MU|Maurice|+230;MR|Mauritanie|+222;MZ|Mozambique|+258;NA|Namibie|+264;NE|Niger|+227;NG|Nigeria|+234;UG|Ouganda|+256;RW|Rwanda|+250;ST|Sao Tomé-et-Principe|+239;SN|Sénégal|+221;SC|Seychelles|+248;SL|Sierra Leone|+232;SO|Somalie|+252;ZA|Afrique du Sud|+27;SS|Soudan du Sud|+211;SD|Soudan|+249;TZ|Tanzanie|+255;TD|Tchad|+235;TG|Togo|+228;TN|Tunisie|+216;ZM|Zambie|+260;ZW|Zimbabwe|+263";
-const COUNTRIES = RAW.split(";").map(function(s){ var p = s.split("|"); return {code:p[0], name:p[1], dial:p[2]}; }).sort(function(a,b){ return a.name.localeCompare(b.name,"fr"); });
-function flag(c: string){ return String.fromCodePoint(...c.split("").map(function(ch){ return 127397 + ch.charCodeAt(0); })); }
 
 function RegisterForm() {
   const router = useRouter();
@@ -20,6 +19,12 @@ function RegisterForm() {
   const [referralCode, setReferralCode] = useState("");
   const [selectedCountry, setSelectedCountry] = useState<{code: string, name: string, dial: string} | null>(null);
   const [showCountryList, setShowCountryList] = useState(false);
+  const [locale, setLocale] = useState<Locale>("fr");
+  useEffect(() => {
+    const v = document.cookie.split("; ").find((c) => c.startsWith(COOKIE + "="))?.split("=")[1];
+    if (v && (LOCALES as readonly string[]).includes(v)) setLocale(v as Locale);
+  }, []);
+  const COUNTRIES = countriesFor(locale);
   const [showPw, setShowPw] = useState(false);
 
   useEffect(() => {
@@ -233,7 +238,7 @@ function RegisterForm() {
                 <label>Pays</label>
                 <button type="button" className="country-btn" onClick={() => setShowCountryList(!showCountryList)}>
                   <span className={selectedCountry ? "text-black" : "text-gray-400"}>
-                    {selectedCountry ? `${flag(selectedCountry.code)} ${selectedCountry.name}` : "Sélectionnez votre pays"}
+                    {selectedCountry ? `${selectedCountry.flag} ${selectedCountry.name}` : "Sélectionnez votre pays"}
                   </span>
                   <span className="text-gray-400">▼</span>
                 </button>
@@ -241,7 +246,7 @@ function RegisterForm() {
                   <div className="dropdown">
                     {COUNTRIES.map((c) => (
                       <div key={c.code} className="drop-item" onClick={() => { setSelectedCountry(c); setShowCountryList(false); }}>
-                        <span className="text-black">{flag(c.code)} {c.name}</span>
+                        <span className="text-black">{c.flag} {c.name}</span>
                         <span className="text-gray-500 font-bold">{c.dial}</span>
                       </div>
                     ))}
