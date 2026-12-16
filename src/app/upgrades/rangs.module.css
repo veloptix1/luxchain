@@ -1,0 +1,13 @@
+
+.hero { display: flex; align-items: center; gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tile {
+  background: #fff; border: 1px solid #e4e8f0; border-radius: 22px; padding: 16px 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
+  box-shadow: 0 4px 14px rgba(11,27,58,.04);
+}
+.tileOn { border: 1.5px solid #c8a24a; background: #fbf4e2; box-shadow: 0 8px 22px rgba(200,162,74,.18); }
+.locked { opacity: .6; }
+.name { font-size: 14px; font-weight: 800; color: #0b1b3a; margin-top: 6px; }
+.meta { font-size: 11px; color: #64748b; font-weight: 600; }
+@media (min-width: 920px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
