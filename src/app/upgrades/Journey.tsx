@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import RankCard from "./RankCard";
 import s from "./journey.module.css";
 
-type Rank = { level: number; name: string; referrals_required: number; upgrade_cost: number | string | null };
+type Rank = { level: number; name: string; referrals_required: number; upgrade_cost: number | string | null; reward_self: number | string | null; reward_parent: number | string | null; bonus?: number | string | null };
 
 export default function Journey({ ranks, currentLevel, refs }: { ranks: Rank[]; currentLevel: number; refs: number }) {
   const [ready, setReady] = useState(false);
