@@ -4,7 +4,7 @@ import ReferralCapture from "../components/ReferralCapture";
 import { useState, useEffect, FormEvent, Suspense } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter, useSearchParams } from "next/navigation";
-import { countriesFor } from "@/i18n/countries";
+import { countriesFor, countryGroups, searchGroups } from "@/i18n/countries";
 import { COOKIE, LOCALES, type Locale } from "@/i18n/locales";
 
 // Liste des 54 pays d'Afrique
@@ -24,6 +24,8 @@ function RegisterForm() {
     if (v && (LOCALES as readonly string[]).includes(v)) setLocale(v as Locale);
   }, []);
   const COUNTRIES = countriesFor(locale);
+  const [q, setQ] = useState("");
+  const GROUPS = searchGroups(countryGroups(locale), q);
   const [showPw, setShowPw] = useState(false);
 
   useEffect(() => {
@@ -234,6 +236,14 @@ function RegisterForm() {
 
               <div className="field">
                 <label htmlFor="country">Pays</label>
+                <input
+                  type="search"
+                  className="ctl"
+                  placeholder="Rechercher un pays ou un indicatif"
+                  value={q}
+                  onChange={(e) => setQ(e.target.value)}
+                  style={{ marginBottom: 8 }}
+                />
                 <select
                   id="country"
                   className="ctl"
@@ -245,8 +255,12 @@ function RegisterForm() {
                   }}
                 >
                   <option value="" disabled>Sélectionnez votre pays</option>
-                  {COUNTRIES.map((c) => (
-                    <option key={c.code} value={c.code}>{c.flag} {c.name} ({c.dial})</option>
+                  {GROUPS.map((g) => (
+                    <optgroup key={g.key} label={g.label}>
+                      {g.items.map((c) => (
+                        <option key={c.code} value={c.code}>{c.flag} {c.name} ({c.dial})</option>
+                      ))}
+                    </optgroup>
                   ))}
                 </select>
               </div>
