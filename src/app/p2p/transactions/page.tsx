@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import InfoPage, { Card, Note } from "../../components/InfoPage";
+import InfoPage, { Note } from "../../components/InfoPage";
 import { markPaid, release, cancelTrade, openDispute } from "./actions";
 import s from "../p2p.module.css";
 
@@ -97,7 +97,7 @@ export default async function MesTransactions({ searchParams }: Props) {
                   </form>
                 )}
 
-                {(t.status === "paid" || t.status === "disputed") && t.status === "paid" && (
+                {t.status === "paid" && (
                   <form action={openDispute} className={s.stack}>
                     <input type="hidden" name="id" value={t.id} />
                     <input className={s.input} name="reason" placeholder="Décrivez le problème" required />
