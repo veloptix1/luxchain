@@ -3,7 +3,8 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import styles from "./reseau.module.css";
 import AppNav from "../components/AppNav";
-import SplashScreen from "../components/SplashScreen";
+import { getLocale } from "@/i18n/server";
+import { translate } from "@/i18n/dict";
 
 type Member = {
   member_id: string;
@@ -22,6 +23,9 @@ export default async function Reseau() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/connexion");
+  const locale = await getLocale();
+  const t = (k: string) => translate(locale, k);
+  const dateLocale = ({ fr: "fr-FR", en: "en-US", ar: "ar", es: "es-ES" } as Record<string, string>)[locale] ?? "fr-FR";
   const { data: me } = await supabase.from("profiles").select("is_admin").eq("id", user.id).single();
 
   const { data } = await supabase.rpc("get_network_tree", { user_id: user.id });
@@ -31,7 +35,7 @@ export default async function Reseau() {
   const LEVELS = (lv ?? []).map((r: any) => ({
     lvl: Number(r.level),
     name: String(r.label),
-    sub: "Gains par membre activé",
+    sub: t("net.level_sub"),
     commission: Number(r.rate),
   }));
 
@@ -40,30 +44,29 @@ export default async function Reseau() {
 
   return (
     <div className={styles.page}>
-      <SplashScreen />
       <header className={styles.header}>
         <Link href="/dashboard" className={styles.backBtn} aria-label="Retour au tableau de bord">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
             <path d="m15 18-6-6 6-6" />
           </svg>
         </Link>
-        <h1 className={styles.title}>Mon réseau</h1>
+        <h1 className={styles.title}>{t("net.title")}</h1>
         <span />
       </header>
 
       <main className={styles.content}>
         <section className={styles.hero}>
-          <p className={styles.heroLabel}>Total des gains réseau</p>
+          <p className={styles.heroLabel}>{t("net.total")}</p>
           <p className={styles.heroAmount}>
             <span>$</span>{money(total)}
           </p>
           <div className={styles.statRow}>
             <div className={styles.stat}>
-              <span className={styles.statLabel}>Membres</span>
+              <span className={styles.statLabel}>{t("net.members_stat")}</span>
               <span className={styles.statValue}>{members.length}</span>
             </div>
             <div className={styles.stat}>
-              <span className={styles.statLabel}>Actifs</span>
+              <span className={styles.statLabel}>{t("net.active_stat")}</span>
               <span className={`${styles.statValue} ${styles.ok}`}>{activeCount}</span>
             </div>
           </div>
@@ -80,12 +83,12 @@ export default async function Reseau() {
                 <div className={styles.secInfo}>
                   <h2 className={styles.secTitle}>{level.name}</h2>
                   <p className={styles.secSub}>
-                    {level.sub} · ${level.commission.toFixed(2)} par membre actif
+                    {level.sub} · ${level.commission.toFixed(2)} {t("net.per_active")}
                   </p>
                 </div>
                 <div className={styles.secRight}>
                   <p className={styles.secEarned}>+${money(earned)}</p>
-                  <p className={styles.secCount}>{list.length} membre{list.length > 1 ? "s" : ""}</p>
+                  <p className={styles.secCount}>{list.length} {list.length > 1 ? t("net.member_many") : t("net.member_one")}</p>
                 </div>
               </div>
 
@@ -95,7 +98,7 @@ export default async function Reseau() {
                     <circle cx="9" cy="7" r="4" />
                     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
                   </svg>
-                  <span>Aucun membre à ce niveau pour l’instant.</span>
+                  <span>{t("net.empty")}</span>
                 </div>
               ) : (
                 <ul className={styles.list}>
@@ -106,18 +109,18 @@ export default async function Reseau() {
                           {m.full_name?.charAt(0).toUpperCase() || "?"}
                         </span>
                         <div className={styles.rowInfo}>
-                          <p className={styles.name}>{m.full_name || "Membre"}</p>
+                          <p className={styles.name}>{m.full_name || t("net.member_one")}</p>
                           <p className={styles.date}>
-                            Inscrit le {new Date(m.joined_at).toLocaleDateString("fr-FR")}
+                            {t("net.joined")} {new Date(m.joined_at).toLocaleDateString(dateLocale)}
                           </p>
                         </div>
                       </div>
                       <div className={styles.rowRight}>
                         <p className={`${styles.gain} ${m.is_active ? styles.ok : styles.muted}`}>
-                          {m.is_active ? `+$${money(Number(m.commission_earned ?? 0))}` : "En attente"}
+                          {m.is_active ? `+$${money(Number(m.commission_earned ?? 0))}` : t("net.pending")}
                         </p>
                         <span className={`${styles.pill} ${m.is_active ? styles.pillOn : styles.pillOff}`}>
-                          {m.is_active ? "Actif" : "Inactif"}
+                          {m.is_active ? t("net.active") : t("net.inactive")}
                         </span>
                       </div>
                     </li>

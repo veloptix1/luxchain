@@ -4,6 +4,19 @@ import type { Locale } from "./locales";
 type Dict = Record<string, string>;
 
 const FR: Dict = {
+  "net.title": "Mon réseau",
+  "net.total": "Total des gains réseau",
+  "net.members_stat": "Membres",
+  "net.active_stat": "Actifs",
+  "net.member_one": "Membre",
+  "net.member_many": "membres",
+  "net.per_active": "par membre actif",
+  "net.level_sub": "Gains par membre activé",
+  "net.empty": "Aucun membre à ce niveau pour l’instant.",
+  "net.joined": "Inscrit le",
+  "net.pending": "En attente",
+  "net.active": "Actif",
+  "net.inactive": "Inactif",
   "dash.activity": "Activité récente",
   "dash.activity_empty": "Vos opérations apparaîtront ici.",
   "dash.referral_text": "Partagez ce lien pour inviter votre réseau et faire grandir vos gains.",
@@ -31,6 +44,19 @@ const FR: Dict = {
 };
 
 const EN: Dict = {
+  "net.title": "My network",
+  "net.total": "Total network earnings",
+  "net.members_stat": "Members",
+  "net.active_stat": "Active",
+  "net.member_one": "Member",
+  "net.member_many": "members",
+  "net.per_active": "per active member",
+  "net.level_sub": "Earnings per activated member",
+  "net.empty": "No member at this level yet.",
+  "net.joined": "Joined on",
+  "net.pending": "Pending",
+  "net.active": "Active",
+  "net.inactive": "Inactive",
   "dash.activity": "Recent activity",
   "dash.activity_empty": "Your transactions will appear here.",
   "dash.referral_text": "Share this link to invite your network and grow your earnings.",
@@ -58,6 +84,19 @@ const EN: Dict = {
 };
 
 const AR: Dict = {
+  "net.title": "شبكتي",
+  "net.total": "إجمالي أرباح الشبكة",
+  "net.members_stat": "الأعضاء",
+  "net.active_stat": "النشطون",
+  "net.member_one": "عضو",
+  "net.member_many": "أعضاء",
+  "net.per_active": "لكل عضو نشط",
+  "net.level_sub": "الأرباح لكل عضو مفعّل",
+  "net.empty": "لا يوجد أعضاء في هذا المستوى حتى الآن.",
+  "net.joined": "انضم في",
+  "net.pending": "قيد الانتظار",
+  "net.active": "نشط",
+  "net.inactive": "غير نشط",
   "dash.activity": "النشاط الأخير",
   "dash.activity_empty": "ستظهر عملياتك هنا.",
   "dash.referral_text": "شارك هذا الرابط لدعوة شبكتك وزيادة أرباحك.",
@@ -85,6 +124,19 @@ const AR: Dict = {
 };
 
 const ES: Dict = {
+  "net.title": "Mi red",
+  "net.total": "Ganancias totales de la red",
+  "net.members_stat": "Miembros",
+  "net.active_stat": "Activos",
+  "net.member_one": "Miembro",
+  "net.member_many": "miembros",
+  "net.per_active": "por miembro activo",
+  "net.level_sub": "Ganancias por miembro activado",
+  "net.empty": "Todavía no hay miembros en este nivel.",
+  "net.joined": "Se unió el",
+  "net.pending": "Pendiente",
+  "net.active": "Activo",
+  "net.inactive": "Inactivo",
   "dash.activity": "Actividad reciente",
   "dash.activity_empty": "Tus operaciones aparecerán aquí.",
   "dash.referral_text": "Comparte este enlace para invitar a tu red y aumentar tus ganancias.",
