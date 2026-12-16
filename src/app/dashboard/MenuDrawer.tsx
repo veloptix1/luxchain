@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Icon, { type IconName } from "../components/icons";
+import LangSelect from "../components/LangSelect";
 import styles from "./MenuDrawer.module.css";
 
 type Item = { href: string; label: string; icon: IconName };
@@ -25,7 +26,6 @@ const GROUPS: Group[] = [
     title: "Gains et activités",
     items: [
       { href: "/gagner-plus", label: "Gagner plus", icon: "coins" },
-      { href: "/taches", label: "Tâches", icon: "tasks" },
       { href: "/formations", label: "Formations", icon: "book" },
       { href: "/annuaire", label: "Annuaire", icon: "directory" },
     ],
@@ -128,6 +128,7 @@ export default function MenuDrawer({ name, tier, adminSlot }: { name: string; ti
           ))}
         </nav>
 
+        <div className={styles.lang}><LangSelect /></div>
         <div className={styles.foot}>
           {adminSlot}
           <form action="/auth/signout" method="post">
