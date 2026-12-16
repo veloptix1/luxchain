@@ -4,6 +4,9 @@ import type { Locale } from "./locales";
 type Dict = Record<string, string>;
 
 const FR: Dict = {
+  "dash.activity": "Activité récente",
+  "dash.activity_empty": "Vos opérations apparaîtront ici.",
+  "dash.referral_text": "Partagez ce lien pour inviter votre réseau et faire grandir vos gains.",
   "nav.home": "Accueil",
   "nav.network": "Réseau",
   "nav.upgrades": "Mises à niveau",
@@ -28,6 +31,9 @@ const FR: Dict = {
 };
 
 const EN: Dict = {
+  "dash.activity": "Recent activity",
+  "dash.activity_empty": "Your transactions will appear here.",
+  "dash.referral_text": "Share this link to invite your network and grow your earnings.",
   "nav.home": "Home",
   "nav.network": "Network",
   "nav.upgrades": "Upgrades",
@@ -52,6 +58,9 @@ const EN: Dict = {
 };
 
 const AR: Dict = {
+  "dash.activity": "النشاط الأخير",
+  "dash.activity_empty": "ستظهر عملياتك هنا.",
+  "dash.referral_text": "شارك هذا الرابط لدعوة شبكتك وزيادة أرباحك.",
   "nav.home": "الرئيسية",
   "nav.network": "الشبكة",
   "nav.upgrades": "الترقيات",
@@ -76,6 +85,9 @@ const AR: Dict = {
 };
 
 const ES: Dict = {
+  "dash.activity": "Actividad reciente",
+  "dash.activity_empty": "Tus operaciones aparecerán aquí.",
+  "dash.referral_text": "Comparte este enlace para invitar a tu red y aumentar tus ganancias.",
   "nav.home": "Inicio",
   "nav.network": "Red",
   "nav.upgrades": "Mejoras",
