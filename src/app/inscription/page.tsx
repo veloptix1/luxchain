@@ -17,8 +17,7 @@ function RegisterForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [referralCode, setReferralCode] = useState("");
-  const [selectedCountry, setSelectedCountry] = useState<{code: string, name: string, dial: string} | null>(null);
-  const [showCountryList, setShowCountryList] = useState(false);
+  const [selectedCountry, setSelectedCountry] = useState<{code: string, name: string, dial: string, flag: string} | null>(null);
   const [locale, setLocale] = useState<Locale>("fr");
   useEffect(() => {
     const v = document.cookie.split("; ").find((c) => c.startsWith(COOKIE + "="))?.split("=")[1];
@@ -233,25 +232,23 @@ function RegisterForm() {
                 <input className="ctl" id="email" name="email" type="email" placeholder="vous@exemple.com" required />
               </div>
 
-              {/* SÉLECTEUR DE PAYS CUSTOMISÉ */}
-              <div className="field country-box">
-                <label>Pays</label>
-                <button type="button" className="country-btn" onClick={() => setShowCountryList(!showCountryList)}>
-                  <span className={selectedCountry ? "text-black" : "text-gray-400"}>
-                    {selectedCountry ? `${selectedCountry.flag} ${selectedCountry.name}` : "Sélectionnez votre pays"}
-                  </span>
-                  <span className="text-gray-400">▼</span>
-                </button>
-                {showCountryList && (
-                  <div className="dropdown">
-                    {COUNTRIES.map((c) => (
-                      <div key={c.code} className="drop-item" onClick={() => { setSelectedCountry(c); setShowCountryList(false); }}>
-                        <span className="text-black">{c.flag} {c.name}</span>
-                        <span className="text-gray-500 font-bold">{c.dial}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
+              <div className="field">
+                <label htmlFor="country">Pays</label>
+                <select
+                  id="country"
+                  className="ctl"
+                  required
+                  value={selectedCountry?.code ?? ""}
+                  onChange={(e) => {
+                    const c = COUNTRIES.find((x) => x.code === e.target.value);
+                    if (c) setSelectedCountry(c);
+                  }}
+                >
+                  <option value="" disabled>Sélectionnez votre pays</option>
+                  {COUNTRIES.map((c) => (
+                    <option key={c.code} value={c.code}>{c.flag} {c.name} ({c.dial})</option>
+                  ))}
+                </select>
               </div>
 
               <div className="field">
