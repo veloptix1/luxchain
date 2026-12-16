@@ -7,6 +7,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Icon, { type IconName } from "../components/icons";
 import LangSelect from "../components/LangSelect";
+import { useT } from "@/i18n/useT";
 import styles from "./MenuDrawer.module.css";
 
 type Item = { href: string; label: string; icon: IconName };
@@ -48,6 +49,7 @@ const GROUPS: Group[] = [
 
 export default function MenuDrawer({ name, tier, adminSlot }: { name: string; tier: string; adminSlot?: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const t = useT();
   const pathname = usePathname() ?? "";
   const [mounted, setMounted] = useState(false);
   useEffect(() => { setMounted(true); }, []);
@@ -134,7 +136,7 @@ export default function MenuDrawer({ name, tier, adminSlot }: { name: string; ti
           <form action="/auth/signout" method="post">
             <button type="submit" className={styles.logout}>
               <Icon name="logout" size={18} />
-              Se déconnecter
+              {t("nav.logout")}
             </button>
           </form>
         </div>
