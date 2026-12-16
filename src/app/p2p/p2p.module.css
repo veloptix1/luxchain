@@ -1,0 +1,20 @@
+.ok { font-size: 14px; font-weight: 700; color: #0e9f6e; background: #e7f7f0; border: 1px solid #bfe9d8; padding: 12px 14px; border-radius: 14px; }
+.err { font-size: 14px; font-weight: 700; color: #dc2626; background: #fdecec; border: 1px solid #f5c2c2; padding: 12px 14px; border-radius: 14px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tab { height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; text-decoration: none; background: #fff; border: 1px solid #e4e8f0; color: #0b1b3a; }
+.tabOn { background: #0b1b3a; color: #fff; border-color: #0b1b3a; }
+.filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.input { height: 46px; border-radius: 14px; border: 1.5px solid #e4e8f0; padding: 0 12px; font: inherit; font-size: 15px; background: #fff; min-width: 0; }
+.searchBtn { grid-column: 1 / -1; height: 46px; border-radius: 14px; border: 0; background: #0b1b3a; color: #fff; font-weight: 700; cursor: pointer; }
+.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.offer { background: #fff; border: 1px solid #e4e8f0; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 14px rgba(11,27,58,.04); }
+.offerHead { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.seller { font-size: 14px; font-weight: 800; color: #0b1b3a; }
+.rate { font-size: 13px; font-weight: 800; color: #8a6a22; background: #fbf4e2; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.meta { font-size: 12px; color: #64748b; font-weight: 600; }
+.bar { height: 8px; border-radius: 99px; background: #eef2f7; overflow: hidden; }
+.fill { height: 100%; background: linear-gradient(90deg, #0b1b3a, #c8a24a); border-radius: 99px; }
+.buyRow { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.buyBtn { height: 44px; padding: 0 16px; border-radius: 12px; border: 0; background: #c8a24a; color: #0b1b3a; font-weight: 800; cursor: pointer; }
+.empty { font-size: 14px; color: #64748b; text-align: center; padding: 20px; }
+.disclaimer { font-size: 12px; color: #8a6a22; background: #fbf4e2; border: 1px solid rgba(200,162,74,.4); padding: 10px 12px; border-radius: 12px; line-height: 1.5; }
