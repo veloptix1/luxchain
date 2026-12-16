@@ -1,0 +1,21 @@
+.wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 8px 0; }
+.orb {
+  width: 180px; height: 180px; border-radius: 50%;
+  display: grid; place-items: center; position: relative;
+  background: radial-gradient(circle at 50% 40%, #fbf4e2, #f4f6fa 70%);
+  box-shadow: 0 0 0 10px rgba(200,162,74,.12), 0 18px 40px rgba(11,27,58,.12);
+}
+.orbOn { animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 18px rgba(200,162,74,.08), 0 18px 40px rgba(11,27,58,.12); } }
+.icon { width: 72px; height: 72px; color: #c8a24a; }
+.title { font-size: 20px; font-weight: 800; color: #0b1b3a; text-align: center; }
+.text { font-size: 14px; color: #64748b; text-align: center; max-width: 320px; }
+.countdown { font-size: 28px; font-weight: 800; color: #0b1b3a; font-variant-numeric: tabular-nums; }
+.btn {
+  width: 100%; max-width: 320px; height: 54px; border-radius: 16px; border: 0; cursor: pointer;
+  background: #0b1b3a; color: #fff; font-size: 16px; font-weight: 800;
+}
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.ok { font-size: 14px; font-weight: 700; color: #0e9f6e; background: #e7f7f0; border: 1px solid #bfe9d8; padding: 12px 14px; border-radius: 14px; width: 100%; }
+.err { font-size: 14px; font-weight: 700; color: #dc2626; background: #fdecec; border: 1px solid #f5c2c2; padding: 12px 14px; border-radius: 14px; width: 100%; }
+.note { font-size: 13px; color: #8a6a22; background: #fbf4e2; border: 1px solid rgba(200,162,74,.4); padding: 10px 12px; border-radius: 12px; text-align: center; }
