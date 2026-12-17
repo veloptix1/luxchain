@@ -1,7 +1,6 @@
 // Page Notifications : toutes les annonces visibles par le membre.
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { revalidatePath } from "next/cache";
 import InfoPage, { Note } from "../components/InfoPage";
 import s from "../components/notify.module.css";
 
@@ -18,8 +17,8 @@ export default async function Notifications() {
     .order("created_at", { ascending: false })
     .limit(100);
   const list = data ?? [];
-  await supabase.rpc("mark_notifications_read");
-  revalidatePath("/dashboard");
+  // Marquage comme lu : ne bloque pas l’affichage si la fonction manque
+  try { await supabase.rpc("mark_notifications_read"); } catch {}
 
   return (
     <InfoPage title="Notifications" icon="bell" eyebrow="Messages de LuxChain">
