@@ -27,6 +27,7 @@ const GROUPS: Group[] = [
     title: "Gains et activités",
     items: [
       { href: "/gagner-plus", label: "Gagner plus", icon: "coins" },
+      { href: "/notifications", label: "Notifications", icon: "bell" },
       { href: "/minage", label: "Minage", icon: "tasks" },
       { href: "/p2p", label: "Marché P2P", icon: "coins" },
       { href: "/formations", label: "Formations", icon: "book" },
