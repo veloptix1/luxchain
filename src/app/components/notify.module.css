@@ -1,0 +1,13 @@
+.banner { position: sticky; top: 0; z-index: 50; padding: 10px 14px; font-size: 13px; font-weight: 700; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.annonce { background: #0b1b3a; color: #f3e1a6; }
+.info { background: #dbeafe; color: #1e3a8a; }
+.succes { background: #dcfce7; color: #166534; }
+.alerte { background: #fee2e2; color: #991b1b; }
+.card { border-radius: 16px; padding: 14px; border: 1px solid; display: flex; flex-direction: column; gap: 4px; }
+.card.annonce { background: #fbf4e2; border-color: #c8a24a; color: #0b1b3a; }
+.card.info { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
+.card.succes { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+.card.alerte { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+.cardTitle { font-size: 14px; font-weight: 800; }
+.cardBody { font-size: 13px; line-height: 1.5; }
+.date { font-size: 11px; opacity: .75; }
