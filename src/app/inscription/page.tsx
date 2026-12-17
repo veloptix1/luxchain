@@ -225,8 +225,8 @@ function RegisterForm() {
               {error && <div className="banner show">{error}</div>}
 
               <div className="field">
-                <label htmlFor="fullName">Nom complet</label>
-                <input className="ctl" id="fullName" name="fullName" type="text" placeholder="Ex. Kofi Mensah" required />
+                <label htmlFor="fullName">Nom d’utilisateur</label>
+                <input className="ctl" id="fullName" name="fullName" type="text" placeholder="Ex. kofi_mensah" required />
               </div>
 
               <div className="field">
