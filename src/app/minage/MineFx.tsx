@@ -27,9 +27,9 @@ export default function MineFx({ doneToday }: { doneToday: boolean }) {
   return (
     <div className={s.stage}>
       <div className={`${s.core} ${doneToday ? s.idle : s.active}`}>
-        <span className={s.ring r1} />
-        <span className={s.ring r2} />
-        <span className={s.ring r3} />
+        <span className={s.ring} />
+        <span className={`${s.ring} ${s.r2}`} />
+        <span className={`${s.ring} ${s.r3}`} />
         <svg className={s.hex} viewBox="0 0 64 64" aria-hidden="true">
           <path d="M32 3.5 56.5 17.7v28.6L32 60.5 7.5 46.3V17.7z" fill="#0D1F4A" stroke="#C8A24A" strokeWidth="2.5" strokeLinejoin="round" />
           <path d="M32 14 L44 36 H34 L40 50 L24 30 H33 Z" fill="#F3E1A6" />
