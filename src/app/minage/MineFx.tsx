@@ -1,5 +1,5 @@
 "use client";
-// Visuel animé du minage : anneaux, particules, cœur qui tourne, barre vers le prochain minage.
+// Visuel du minage : cœur animé, étapes de minage, jetons USDT qui montent. Aucun montant affiché.
 import { useEffect, useState } from "react";
 import s from "./minefx.module.css";
 
@@ -12,8 +12,12 @@ function untilMidnightUtc(now: Date) {
   return { text: [h, m, sec].map((n) => String(n).padStart(2, "0")).join(":"), ratio: 1 - ms / 86400000 };
 }
 
-export default function MineFx({ doneToday }: { doneToday: boolean }) {
+const STEPS = ["Connexion au réseau", "Calcul du bloc", "Validation", "USDT ajoutés"];
+
+export default function MineFx({ doneToday, mining = false }: { doneToday: boolean; mining?: boolean }) {
   const [t, setT] = useState({ text: "", ratio: 0 });
+  const [step, setStep] = useState(0);
+
   useEffect(() => {
     if (!doneToday) return;
     const tick = () => setT(untilMidnightUtc(new Date()));
@@ -22,22 +26,52 @@ export default function MineFx({ doneToday }: { doneToday: boolean }) {
     return () => clearInterval(id);
   }, [doneToday]);
 
-  const particles = Array.from({ length: 14 }, (_, i) => i);
+  // Étapes de minage affichées une à une pendant l'envoi
+  useEffect(() => {
+    if (!mining) { setStep(0); return; }
+    setStep(1);
+    const timers = [
+      setTimeout(() => setStep(2), 900),
+      setTimeout(() => setStep(3), 1800),
+      setTimeout(() => setStep(4), 2600),
+    ];
+    return () => timers.forEach(clearTimeout);
+  }, [mining]);
+
+  const tokens = Array.from({ length: 6 }, (_, i) => i);
 
   return (
     <div className={s.stage}>
-      <div className={`${s.core} ${doneToday ? s.idle : s.active}`}>
-        <span className={s.ring} />
+      <div className={`${s.core} ${doneToday ? s.idle : s.active} ${mining ? s.hammer : ""}`}>
+        <span className={`${s.ring} ${s.r1}`} />
         <span className={`${s.ring} ${s.r2}`} />
         <span className={`${s.ring} ${s.r3}`} />
         <svg className={s.hex} viewBox="0 0 64 64" aria-hidden="true">
           <path d="M32 3.5 56.5 17.7v28.6L32 60.5 7.5 46.3V17.7z" fill="#0D1F4A" stroke="#C8A24A" strokeWidth="2.5" strokeLinejoin="round" />
           <path d="M32 14 L44 36 H34 L40 50 L24 30 H33 Z" fill="#F3E1A6" />
         </svg>
-        {!doneToday && particles.map((i) => (
-          <span key={i} className={s.particle} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i * 0.23) % 2.4}s`, animationDuration: `${2.2 + (i % 5) * 0.3}s` }} />
+        {mining && tokens.map((i) => (
+          <span key={i} className={s.token} style={{ animationDelay: `${i * 0.28}s` }}>
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="11" fill="#26A17B" />
+              <path d="M7 8h10v2.2h-3.9V17h-2.2v-6.8H7z" fill="#fff" />
+            </svg>
+          </span>
+        ))}
+        {!doneToday && !mining && Array.from({ length: 10 }, (_, i) => (
+          <span key={i} className={s.particle} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i * 0.23) % 2.4}s` }} />
         ))}
       </div>
+
+      {mining && (
+        <ul className={s.steps} aria-live="polite">
+          {STEPS.map((label, i) => (
+            <li key={label} className={i < step ? s.stepDone : i === step ? s.stepNow : s.stepTodo}>
+              <span className={s.dot} />{label}
+            </li>
+          ))}
+        </ul>
+      )}
 
       {doneToday ? (
         <>
@@ -47,7 +81,7 @@ export default function MineFx({ doneToday }: { doneToday: boolean }) {
           <p className={s.text}>Le prochain minage sera disponible à minuit (UTC).</p>
         </>
       ) : (
-        <p className={s.title}>Prêt à miner</p>
+        <p className={s.title}>{mining ? "Minage en cours…" : "Prêt à miner"}</p>
       )}
     </div>
   );

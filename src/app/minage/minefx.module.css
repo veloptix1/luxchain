@@ -35,3 +35,28 @@
   .stage *, .stage *::before, .stage *::after { animation: none !important; transition: none !important; }
   .particle { display: none; }
 }
+
+/* Effet de minage : pioche, jetons USDT, étapes */
+.hammer { animation: hit .5s ease-in-out 3; }
+@keyframes hit { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(6px) scale(.97); } }
+.token {
+  position: absolute; top: 50%; left: 50%; margin: -11px 0 0 -11px; z-index: 3;
+  animation: floatUp 2.4s ease-out infinite; opacity: 0;
+}
+@keyframes floatUp {
+  0% { transform: translate(0,0) scale(.6); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(var(--dx, 40px), -170px) scale(1); opacity: 0; }
+}
+.token:nth-child(2n) { --dx: -50px; }
+.token:nth-child(3n) { --dx: 22px; }
+.steps { list-style: none; display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 300px; }
+.steps li { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.stepDone { color: #0e9f6e; }
+.stepDone .dot { background: #0e9f6e; }
+.stepNow { color: #0b1b3a; }
+.stepNow .dot { background: #c8a24a; box-shadow: 0 0 10px #c8a24a; animation: blink 1s ease-in-out infinite; }
+.stepTodo { color: #94a3b8; }
+.stepTodo .dot { background: #e2e8f0; }
+@keyframes blink { 50% { opacity: .3; } }
