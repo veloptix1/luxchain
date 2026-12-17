@@ -1,0 +1,37 @@
+.stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 12px 0; width: 100%; overflow: hidden; }
+.core { position: relative; width: 190px; height: 190px; display: grid; place-items: center; }
+.hex { width: 96px; height: 96px; position: relative; z-index: 2; filter: drop-shadow(0 0 14px rgba(200,162,74,.55)); }
+.active .hex { animation: spin 6s linear infinite; }
+.idle .hex { filter: drop-shadow(0 0 6px rgba(200,162,74,.3)); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(200,162,74,.5); opacity: 0; }
+.active .ring { animation: ripple 2.6s ease-out infinite; }
+.r2 { animation-delay: .87s !important; }
+.r3 { animation-delay: 1.73s !important; }
+.idle .ring { border-color: rgba(200,162,74,.25); opacity: .6; }
+@keyframes ripple { 0% { transform: scale(.45); opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
+
+.particle {
+  position: absolute; bottom: 10px; width: 6px; height: 6px; border-radius: 50%;
+  background: radial-gradient(circle, #f3e1a6, #c8a24a);
+  box-shadow: 0 0 8px rgba(243,225,166,.9);
+  animation-name: rise; animation-timing-function: ease-in; animation-iteration-count: infinite; opacity: 0;
+}
+@keyframes rise {
+  0% { transform: translateY(0) scale(.6); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-190px) scale(1); opacity: 0; }
+}
+
+.title { font-size: 20px; font-weight: 800; color: #0b1b3a; text-align: center; }
+.countdown { font-size: 30px; font-weight: 800; color: #0b1b3a; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+.track { width: 100%; max-width: 300px; height: 8px; border-radius: 99px; background: #eef2f7; overflow: hidden; }
+.fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #0b1b3a, #c8a24a, #f3e1a6); background-size: 200% 100%; transition: width 1s linear; animation: shine 3s linear infinite; }
+@keyframes shine { to { background-position: -200% 0; } }
+.text { font-size: 13px; color: #64748b; text-align: center; max-width: 300px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::before, .stage *::after { animation: none !important; transition: none !important; }
+  .particle { display: none; }
+}

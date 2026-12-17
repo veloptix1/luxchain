@@ -1,49 +1,22 @@
 "use client";
-// Compte à rebours jusqu'à minuit UTC et bouton de minage.
-import { useEffect, useState } from "react";
+// Bouton de minage avec animation de réussite au clic.
+import { useState } from "react";
 import { mine } from "./actions";
-import s from "./minage.module.css";
+import s from "./minefx.module.css";
 
-function untilMidnightUtc(now: Date) {
-  const next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
-  const ms = Math.max(0, next - now.getTime());
-  const h = Math.floor(ms / 3600000);
-  const m = Math.floor((ms % 3600000) / 60000);
-  const sec = Math.floor((ms % 60000) / 1000);
-  return [h, m, sec].map((n) => String(n).padStart(2, "0")).join(":");
-}
-
-export default function MineButton({ doneToday }: { doneToday: boolean }) {
-  const [left, setLeft] = useState("");
-  useEffect(() => {
-    if (!doneToday) return;
-    setLeft(untilMidnightUtc(new Date()));
-    const id = setInterval(() => setLeft(untilMidnightUtc(new Date())), 1000);
-    return () => clearInterval(id);
-  }, [doneToday]);
-
+export default function MineButton() {
+  const [busy, setBusy] = useState(false);
   return (
-    <div className={s.wrap}>
-      <div className={`${s.orb} ${doneToday ? "" : s.orbOn}`}>
-        <svg className={s.icon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
-        </svg>
-      </div>
-      {doneToday ? (
-        <>
-          <p className={s.title}>Minage fait aujourd’hui</p>
-          <p className={s.countdown}>{left}</p>
-          <p className={s.text}>Le prochain minage sera disponible à minuit (UTC).</p>
-        </>
-      ) : (
-        <>
-          <p className={s.title}>Prêt à miner</p>
-          <p className={s.text}>Un minage par jour. Le gain est ajouté à votre solde.</p>
-          <form action={mine} style={{ width: "100%", display: "flex", justifyContent: "center" }}>
-            <button type="submit" className={s.btn}>Miner maintenant</button>
-          </form>
-        </>
-      )}
-    </div>
+    <form action={mine} onSubmit={() => setBusy(true)} style={{ width: "100%", display: "flex", justifyContent: "center" }}>
+      <button
+        type="submit"
+        disabled={busy}
+        style={{ width: "100%", maxWidth: 320, height: 56, borderRadius: 16, border: 0, cursor: "pointer",
+          background: "linear-gradient(120deg, #0b1b3a, #12285a)", color: "#f3e1a6", fontSize: 16, fontWeight: 800,
+          boxShadow: "0 10px 30px rgba(11,27,58,.35)", opacity: busy ? .7 : 1 }}
+      >
+        {busy ? "Minage en cours…" : "Miner maintenant"}
+      </button>
+    </form>
   );
 }

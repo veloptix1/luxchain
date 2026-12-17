@@ -1,7 +1,8 @@
-// Page Minage : statut du jour, bouton de minage et compte à rebours. Aucun montant affiché.
+// Page Minage : visuel animé, bouton de minage et compte à rebours. Aucun montant affiché.
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import InfoPage, { Card, Para, Note } from "../components/InfoPage";
+import MineFx from "./MineFx";
 import MineButton from "./MineButton";
 import s from "./minage.module.css";
 
@@ -27,7 +28,10 @@ export default async function Minage({ searchParams }: Props) {
         ) : !st.enabled ? (
           <Note>Le minage est momentanément indisponible.</Note>
         ) : (
-          <MineButton doneToday={!!st.done_today} />
+          <>
+            <MineFx doneToday={!!st.done_today} />
+            {!st.done_today && <MineButton />}
+          </>
         )}
       </Card>
 
