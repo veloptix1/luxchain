@@ -1,6 +1,7 @@
 import AppNav from "../components/AppNav";
 import { getLocale } from "@/i18n/server";
 import { translate } from "@/i18n/dict";
+import { rankFor } from "@/lib/rank";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
@@ -34,7 +35,8 @@ export default async function Dashboard() {
   const firstName = fullName.split(" ")[0];
   const balance = Number(profile?.balance ?? 0);
   const directRefs = Number(profile?.direct_referrals_count ?? 0);
-  const currentTier: string = profile?.current_tier || "Membre";
+  const { data: ranksRaw } = await supabase.from("ranks").select("name, referrals_required").order("level");
+  const currentTier: string = rankFor(ranksRaw, directRefs) ?? profile?.current_tier ?? "Bronze";
   const isActive = Boolean(profile?.is_active);
   const referralCode: string = profile?.referral_code || "LUXCHAIN";
   const referralLink = `${SITE_URL}/inscription?ref=${referralCode}`;

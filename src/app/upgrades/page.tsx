@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import InfoPage, { Card, Para, Note } from "../components/InfoPage";
 import RankIcon from "./RankIcon";
+import { rankFor } from "@/lib/rank";
 import Journey from "./Journey";
 import s from "./rangs.module.css";
 
@@ -31,7 +32,7 @@ export default async function Upgrades() {
   const ranks = (data ?? []) as Rank[];
 
   const refs = Number(me.direct_referrals_count ?? 0);
-  const current = me.current_tier || ranks[0]?.name || "Bronze";
+  const current = rankFor(ranks, refs) ?? me.current_tier ?? ranks[0]?.name ?? "Bronze";
   const currentLevel = ranks.find((r) => r.name === current)?.level ?? 1;
   const next = ranks.find((r) => Number(r.referrals_required) > refs);
 
