@@ -1,19 +1,17 @@
-// Mises à niveau : rang actuel et les 12 rangs, avec une illustration vectorielle par rang.
+// Mises à niveau : rang actuel, progression, et un bloc autonome par rang.
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import InfoPage, { Card, Para, Note } from "../components/InfoPage";
-import RankIcon from "./RankIcon";
+import InfoPage, { Card, Note } from "../components/InfoPage";
+import RankItem from "./RankItem";
 import { rankFor } from "@/lib/rank";
-import Journey from "./Journey";
-import s from "./rangs.module.css";
+import RankIcon from "./RankIcon";
+import "./upgrades-page.css";
 
 type Rank = {
   level: number; name: string; referrals_required: number;
-  upgrade_cost: number | string | null; reward_self: number | string | null; reward_parent: number | string | null;
+  upgrade_cost: number | string | null; reward_self: number | string | null;
+  reward_parent: number | string | null; bonus?: number | string | null;
 };
-
-const money = (v: number | string | null) =>
-  v == null ? "-" : Number(v).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " $";
 
 export default async function Upgrades() {
   const supabase = await createClient();
@@ -27,7 +25,7 @@ export default async function Upgrades() {
 
   const { data } = await supabase
     .from("ranks")
-    .select("level, name, referrals_required, upgrade_cost, reward_self, reward_parent")
+    .select("level, name, referrals_required, upgrade_cost, reward_self, reward_parent, bonus")
     .order("level");
   const ranks = (data ?? []) as Rank[];
 
@@ -35,17 +33,21 @@ export default async function Upgrades() {
   const current = rankFor(ranks, refs) ?? me.current_tier ?? ranks[0]?.name ?? "Bronze";
   const currentLevel = ranks.find((r) => r.name === current)?.level ?? 1;
   const next = ranks.find((r) => Number(r.referrals_required) > refs);
+  const max = ranks[ranks.length - 1]?.referrals_required || 1;
+  const pct = Math.min(100, Math.round((refs / Number(max)) * 100));
 
   return (
-    <InfoPage title="Mises à niveau" icon="upgrade" eyebrow="Rangs">
-      <Card title="Votre rang">
-        <div className={s.hero}>
+    <InfoPage title="Mises à niveau" icon="upgrade" eyebrow="Les 12 rangs">
+      <Card>
+        <div className="up-hero">
           <RankIcon level={currentLevel} unlocked size={72} />
-          <div>
-            <span className={s.current}>{current}</span>
-            <Para>{refs} filleul{refs > 1 ? "s" : ""} direct{refs > 1 ? "s" : ""}.</Para>
+          <div className="up-hero-text">
+            <span className="up-kicker">Votre rang</span>
+            <span className="up-current">{current}</span>
+            <span className="up-refs">{refs} filleul{refs > 1 ? "s" : ""} direct{refs > 1 ? "s" : ""}</span>
           </div>
         </div>
+        <div className="up-track"><div className="up-fill" style={{ width: `${pct}%` }} /></div>
         {next ? (
           <Note>Encore {Number(next.referrals_required) - refs} filleul{Number(next.referrals_required) - refs > 1 ? "s" : ""} direct{Number(next.referrals_required) - refs > 1 ? "s" : ""} pour atteindre {next.name}.</Note>
         ) : (
@@ -53,9 +55,14 @@ export default async function Upgrades() {
         )}
       </Card>
 
-      <Card title="Votre parcours">
-        <Journey ranks={ranks} currentLevel={currentLevel} refs={refs} />
-      </Card>
+      {ranks.map((r) => {
+        const state: "done" | "current" | "next" | "locked" =
+          r.level < currentLevel ? "done"
+          : r.level === currentLevel ? "current"
+          : next && r.level === next.level ? "next"
+          : "locked";
+        return <RankItem key={r.level} r={r} state={state} />;
+      })}
     </InfoPage>
   );
 }
