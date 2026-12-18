@@ -1,6 +1,8 @@
-// Inviter : lien de parrainage, rang actuel, les 12 rangs avec leurs seuils et bonus, gains réseau.
+// Inviter : lien de parrainage, rang actuel, les 12 rangs avec seuils et bonus, gains réseau. Textes traduits.
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { getLocale } from "@/i18n/server";
+import { translate } from "@/i18n/dict";
 import InfoPage, { Card, Para } from "../components/InfoPage";
 import ReferralActions from "../dashboard/ReferralActions";
 import { rankFor } from "@/lib/rank";
@@ -17,11 +19,24 @@ type Rank = {
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://luxchain-prod.vercel.app";
 
-const money = (v: number | string) =>
-  Number(v).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const DATE_LOCALE: Record<string, string> = { fr: "fr-FR", en: "en-US", ar: "ar", es: "es-ES" };
+
+const PLURAL: Record<string, { s: string; p: string }> = {
+  fr: { s: "filleul", p: "filleuls" },
+  en: { s: "referral", p: "referrals" },
+  ar: { s: "إحالة", p: "إحالات" },
+  es: { s: "referido", p: "referidos" },
+};
 
 export default async function Inviter({ searchParams }: Props) {
   await searchParams;
+  const locale = await getLocale();
+  const t = (k: string) => translate(locale, k);
+  const numLocale = DATE_LOCALE[locale] ?? "fr-FR";
+  const money = (v: number | string) =>
+    Number(v).toLocaleString(numLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const unit = (n: number) => (n > 1 ? PLURAL[locale]?.p ?? PLURAL.fr.p : PLURAL[locale]?.s ?? PLURAL.fr.s);
+
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/connexion");
@@ -54,22 +69,22 @@ export default async function Inviter({ searchParams }: Props) {
   const link = `${SITE_URL}/inscription?ref=${me.referral_code ?? ""}`;
 
   return (
-    <InfoPage title="Inviter" icon="network" eyebrow="Parrainage">
-      <Card title="Mon lien de parrainage">
-        <Para>Partagez ce lien pour inviter vos proches. Seuls les filleuls activés comptent.</Para>
+    <InfoPage title={t("inv.title")} icon="network" eyebrow={t("inv.eyebrow")}>
+      <Card title={t("inv.my_link")}>
+        <Para>{t("inv.link_text")}</Para>
         <ReferralActions link={link} />
       </Card>
 
-      <Card title="Mon rang">
+      <Card title={t("inv.my_rank")}>
         <Para>
-          Vous êtes au rang {current} avec {direct} filleul{direct > 1 ? "s" : ""} direct{direct > 1 ? "s" : ""}.
+          {t("inv.you_are")} {current} {t("inv.with")} {direct} {unit(direct)} {t("up.direct")}.
         </Para>
         {next && (
           <div className={`${s.tier} ${s.tierNext}`}>
             <div>
-              <div className={s.tierName}>Prochain : {next.name}</div>
+              <div className={s.tierName}>{t("inv.next")} : {next.name}</div>
               <div className={s.tierReq}>
-                Encore {restant} filleul{restant > 1 ? "s" : ""} direct{restant > 1 ? "s" : ""}
+                {t("up.remaining")} {restant} {unit(restant)} {t("up.direct")}
               </div>
             </div>
             {Number(next.bonus ?? 0) > 0 && (
@@ -79,7 +94,7 @@ export default async function Inviter({ searchParams }: Props) {
         )}
       </Card>
 
-      <Card title="Les 12 rangs">
+      <Card title={t("inv.all_ranks")}>
         <ul className={s.tiers}>
           {ranks.map((r) => {
             const ok = direct >= Number(r.referrals_required);
@@ -88,10 +103,10 @@ export default async function Inviter({ searchParams }: Props) {
               <li key={r.level} className={s.tier}>
                 <div>
                   <div className={s.tierName}>{r.name}</div>
-                  <div className={s.tierReq}>{r.referrals_required} filleuls directs</div>
+                  <div className={s.tierReq}>{r.referrals_required} {PLURAL[locale]?.p ?? PLURAL.fr.p}</div>
                 </div>
                 <span className={`${s.tierBonus} ${ok ? s.tierOk : ""}`}>
-                  {ok ? "Atteint ✓" : bonus > 0 ? `+$${money(bonus)}` : "—"}
+                  {ok ? `${t("inv.reached")} ✓` : bonus > 0 ? `+$${money(bonus)}` : "—"}
                 </span>
               </li>
             );
@@ -99,9 +114,9 @@ export default async function Inviter({ searchParams }: Props) {
         </ul>
       </Card>
 
-      <Card title="Gains de mon réseau">
+      <Card title={t("inv.network_earnings")}>
         <span className={s.big}>${money(gainsReseau)}</span>
-        <Para>Commissions versées à chaque activation d’un membre de vos trois niveaux.</Para>
+        <Para>{t("inv.earnings_text")}</Para>
       </Card>
     </InfoPage>
   );

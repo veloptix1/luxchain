@@ -4,6 +4,18 @@ import type { Locale } from "./locales";
 type Dict = Record<string, string>;
 
 const FR: Dict = {
+  "inv.title": "Inviter",
+  "inv.eyebrow": "Parrainage",
+  "inv.my_link": "Mon lien de parrainage",
+  "inv.link_text": "Partagez ce lien pour inviter vos proches. Seuls les filleuls activés comptent.",
+  "inv.my_rank": "Mon rang",
+  "inv.you_are": "Vous êtes au rang",
+  "inv.with": "avec",
+  "inv.next": "Prochain",
+  "inv.all_ranks": "Les 12 rangs",
+  "inv.reached": "Atteint",
+  "inv.network_earnings": "Gains de mon réseau",
+  "inv.earnings_text": "Commissions versées à chaque activation d’un membre de vos trois niveaux.",
   "up.title": "Mises à niveau",
   "up.eyebrow": "Les 12 rangs",
   "up.your_rank": "Votre rang",
@@ -84,6 +96,18 @@ const FR: Dict = {
 };
 
 const EN: Dict = {
+  "inv.title": "Invite",
+  "inv.eyebrow": "Referrals",
+  "inv.my_link": "My referral link",
+  "inv.link_text": "Share this link to invite your friends. Only activated referrals count.",
+  "inv.my_rank": "My rank",
+  "inv.you_are": "You are at rank",
+  "inv.with": "with",
+  "inv.next": "Next",
+  "inv.all_ranks": "The 12 ranks",
+  "inv.reached": "Reached",
+  "inv.network_earnings": "My network earnings",
+  "inv.earnings_text": "Commissions paid at each activation of a member in your three levels.",
   "up.title": "Upgrades",
   "up.eyebrow": "The 12 ranks",
   "up.your_rank": "Your rank",
@@ -164,6 +188,18 @@ const EN: Dict = {
 };
 
 const AR: Dict = {
+  "inv.title": "دعوة",
+  "inv.eyebrow": "الإحالات",
+  "inv.my_link": "رابط الإحالة الخاص بي",
+  "inv.link_text": "شارك هذا الرابط لدعوة أصدقائك. تُحتسب الإحالات المفعّلة فقط.",
+  "inv.my_rank": "رتبتي",
+  "inv.you_are": "أنت في الرتبة",
+  "inv.with": "مع",
+  "inv.next": "التالية",
+  "inv.all_ranks": "الرتب الـ 12",
+  "inv.reached": "تم الوصول",
+  "inv.network_earnings": "أرباح شبكتي",
+  "inv.earnings_text": "عمولات تُدفع عند تفعيل كل عضو في مستوياتك الثلاثة.",
   "up.title": "الترقيات",
   "up.eyebrow": "الرتب الـ 12",
   "up.your_rank": "رتبتك",
@@ -244,6 +280,18 @@ const AR: Dict = {
 };
 
 const ES: Dict = {
+  "inv.title": "Invitar",
+  "inv.eyebrow": "Referidos",
+  "inv.my_link": "Mi enlace de referido",
+  "inv.link_text": "Comparte este enlace para invitar a tus allegados. Solo cuentan los referidos activados.",
+  "inv.my_rank": "Mi rango",
+  "inv.you_are": "Estás en el rango",
+  "inv.with": "con",
+  "inv.next": "Siguiente",
+  "inv.all_ranks": "Los 12 rangos",
+  "inv.reached": "Alcanzado",
+  "inv.network_earnings": "Ganancias de mi red",
+  "inv.earnings_text": "Comisiones pagadas en cada activación de un miembro de tus tres niveles.",
   "up.title": "Mejoras",
   "up.eyebrow": "Los 12 rangos",
   "up.your_rank": "Tu rango",
