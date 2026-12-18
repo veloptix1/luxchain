@@ -4,6 +4,13 @@ import type { Locale } from "./locales";
 type Dict = Record<string, string>;
 
 const FR: Dict = {
+  "up.title": "Mises à niveau",
+  "up.eyebrow": "Les 12 rangs",
+  "up.your_rank": "Votre rang",
+  "up.direct": "direct(s)",
+  "up.remaining": "Encore",
+  "up.to_reach": "pour atteindre",
+  "up.max": "Vous avez atteint le rang maximum.",
   "prof.title": "Mon profil",
   "prof.info": "Informations",
   "prof.email": "E-mail",
@@ -77,6 +84,13 @@ const FR: Dict = {
 };
 
 const EN: Dict = {
+  "up.title": "Upgrades",
+  "up.eyebrow": "The 12 ranks",
+  "up.your_rank": "Your rank",
+  "up.direct": "direct",
+  "up.remaining": "Only",
+  "up.to_reach": "more to reach",
+  "up.max": "You have reached the maximum rank.",
   "prof.title": "My profile",
   "prof.info": "Information",
   "prof.email": "Email",
@@ -150,6 +164,13 @@ const EN: Dict = {
 };
 
 const AR: Dict = {
+  "up.title": "الترقيات",
+  "up.eyebrow": "الرتب الـ 12",
+  "up.your_rank": "رتبتك",
+  "up.direct": "مباشرة",
+  "up.remaining": "تبقى",
+  "up.to_reach": "للوصول إلى",
+  "up.max": "لقد وصلت إلى أعلى رتبة.",
   "prof.title": "ملفي الشخصي",
   "prof.info": "المعلومات",
   "prof.email": "البريد الإلكتروني",
@@ -223,6 +244,13 @@ const AR: Dict = {
 };
 
 const ES: Dict = {
+  "up.title": "Mejoras",
+  "up.eyebrow": "Los 12 rangos",
+  "up.your_rank": "Tu rango",
+  "up.direct": "directo(s)",
+  "up.remaining": "Faltan",
+  "up.to_reach": "para llegar a",
+  "up.max": "Has alcanzado el rango máximo.",
   "prof.title": "Mi perfil",
   "prof.info": "Información",
   "prof.email": "Correo",
