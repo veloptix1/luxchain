@@ -18,7 +18,7 @@ export async function GET(req: Request) {
 
   const { data: rows, error } = await db
     .from("payment_requests")
-    .select("id, tx_hash, crypto_currencies!inner(address, auto_verify)")
+    .select("id, tx_hash, sender_address, crypto_currencies!inner(address, auto_verify)")
     .eq("status", "pending")
     .eq("crypto_currencies.auto_verify", true)
     .limit(50);
@@ -38,11 +38,13 @@ export async function GET(req: Request) {
     if (!tx) continue; // transaction introuvable : reste en attente
 
     const amount = Number(tx.value) / 10 ** tx.decimals;
+    if (!r.sender_address || r.sender_address.toLowerCase() !== tx.from) continue; // expéditeur différent : reste en attente
     const { data: ok } = await db.rpc("auto_approve_payment", {
       p_id: r.id,
       p_amount: amount,
       p_confirmations: tx.confirmations,
       p_min: price,
+      p_from: tx.from,
     });
     if (ok) approved++;
   }
