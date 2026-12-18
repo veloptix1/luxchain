@@ -1,7 +1,7 @@
 // Lecture seule de la blockchain BNB Smart Chain via BscScan. Aucune clé privée.
 const USDT_BSC = "0x55d398326f99059ff775485246999027b3197955";
 
-export type FoundTx = { value: string; decimals: number; confirmations: number };
+export type FoundTx = { value: string; decimals: number; confirmations: number; from: string };
 
 export async function findUsdtTx(receiver: string, hash: string): Promise<FoundTx | null> {
   const key = process.env.BSCSCAN_API_KEY;
@@ -24,5 +24,6 @@ export async function findUsdtTx(receiver: string, hash: string): Promise<FoundT
     value: String(tx.value),
     decimals: Number(tx.tokenDecimal ?? 18),
     confirmations: Number(tx.confirmations ?? 0),
+    from: String(tx.from).toLowerCase(),
   };
 }
