@@ -38,6 +38,7 @@ function Body({ currencies, history }: Props) {
 
   const [sheetOpen, setSheetOpen] = useState(false);
   const [hash, setHash] = useState("");
+  const [sender, setSender] = useState("");
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -46,7 +47,7 @@ function Body({ currencies, history }: Props) {
     if (!selected || sending) return;
     setError("");
     setSending(true);
-    const res = await submitPayment(selected.id, hash);
+    const res = await submitPayment(selected.id, hash, sender);
     setSending(false);
     if (res.ok) {
       setSent(true);
@@ -170,11 +171,14 @@ function Body({ currencies, history }: Props) {
               autoComplete="off"
             />
             {error && <div className={styles.error} role="alert">{error}</div>}
+            <label htmlFor="sender" className={styles.label}>Adresse de votre portefeuille (qui a envoyé)</label>
+            <input id="sender" className={styles.input} type="text" value={sender}
+              onChange={(e) => setSender(e.target.value)} placeholder="0x..." autoComplete="off" spellCheck={false} />
             <button
               type="button"
               className={styles.btnPrimary}
               onClick={send}
-              disabled={sending || hash.trim().length < 16}
+              disabled={sending || hash.trim().length < 16 || sender.trim().length < 42}
             >
               {sending ? "Envoi en cours…" : "Valider mon paiement"}
             </button>

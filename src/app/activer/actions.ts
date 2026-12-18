@@ -9,7 +9,11 @@ export type SubmitResult = { ok: true } | { ok: false; error: string };
 // Format accepté pour un hash : préfixe 0x optionnel, puis 16 à 100 caractères alphanumériques
 const HASH_RE = /^(0x)?[A-Za-z0-9]{16,100}$/;
 
-export async function submitPayment(currencyId: string, txHash: string): Promise<SubmitResult> {
+export async function submitPayment(currencyId: string, txHash: string, senderAddress: string): Promise<SubmitResult> {
+  const sender = senderAddress.trim();
+  if (!/^0x[a-fA-F0-9]{40}$/.test(sender)) {
+    return { ok: false, error: "Adresse de paiement invalide. Indiquez l’adresse du portefeuille qui a envoyé les USDT." };
+  }
   const hash = txHash.trim();
 
   // Erreur : aucune monnaie choisie
@@ -34,6 +38,7 @@ export async function submitPayment(currencyId: string, txHash: string): Promise
     user_id: user.id,
     currency_id: currencyId,
     tx_hash: hash,
+    sender_address: sender.toLowerCase(),
   });
 
   if (error) {
