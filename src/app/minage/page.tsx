@@ -1,6 +1,8 @@
-// Page Minage : visuel animé, bouton de minage et compte à rebours. Aucun montant affiché.
+// Page Minage : visuel animé, bouton et compte à rebours. Aucun montant affiché. Traduit.
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { getLocale } from "@/i18n/server";
+import { translate } from "@/i18n/dict";
 import InfoPage, { Card, Para, Note } from "../components/InfoPage";
 import MineFx from "./MineFx";
 import MineButton from "./MineButton";
@@ -10,6 +12,13 @@ type Props = { searchParams: Promise<{ ok?: string; err?: string }> };
 
 export default async function Minage({ searchParams }: Props) {
   const sp = await searchParams;
+  const locale = await getLocale();
+  const t = (k: string) => translate(locale, k);
+  const labels = {
+    s1: t("min.s1"), s2: t("min.s2"), s3: t("min.s3"), s4: t("min.s4"),
+    done: t("min.done"), nextAt: t("min.next_at"), inProgress: t("min.in_progress"), ready: t("min.ready"),
+  };
+
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/connexion");
@@ -18,27 +27,25 @@ export default async function Minage({ searchParams }: Props) {
   const st = (data ?? {}) as { enabled?: boolean; active?: boolean; done_today?: boolean; open_today?: boolean };
 
   return (
-    <InfoPage title="Minage" icon="tasks" eyebrow="Quotidien">
+    <InfoPage title={t("min.title")} icon="tasks" eyebrow={t("min.eyebrow")}>
       {sp.ok && <p className={s.ok} role="status">{sp.ok}</p>}
       {sp.err && <p className={s.err} role="alert">{sp.err}</p>}
-
       <Card>
         {!st.active ? (
-          <Note>Activez votre compte pour accéder au minage.</Note>
+          <Note>{t("min.need_active")}</Note>
         ) : !st.open_today ? (
-          <Note>Le minage est fermé le samedi et le dimanche. Revenez lundi.</Note>
+          <Note>{t("min.weekend")}</Note>
         ) : !st.enabled ? (
-          <Note>Le minage est momentanément indisponible.</Note>
+          <Note>{t("min.unavailable")}</Note>
         ) : (
           <>
-            <MineFx doneToday={!!st.done_today} />
-            {!st.done_today && <MineButton />}
+            <MineFx doneToday={!!st.done_today} labels={labels} />
+            {!st.done_today && <MineButton labels={{ ...labels, button: t("min.button"), busy: t("min.busy") }} />}
           </>
         )}
       </Card>
-
-      <Card title="Comment ça marche">
-        <Para>Venez miner une fois par jour. Chaque minage ajoute un petit gain à votre solde.</Para>
+      <Card title={t("min.how")}>
+        <Para>{t("min.how_text")}</Para>
       </Card>
     </InfoPage>
   );

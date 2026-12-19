@@ -1,5 +1,5 @@
 "use client";
-// Visuel du minage : cœur animé, étapes de minage, jetons USDT qui montent. Aucun montant affiché.
+// Visuel du minage : cœur animé, étapes, jetons USDT. Aucun montant affiché.
 import { useEffect, useState } from "react";
 import s from "./minefx.module.css";
 
@@ -12,11 +12,12 @@ function untilMidnightUtc(now: Date) {
   return { text: [h, m, sec].map((n) => String(n).padStart(2, "0")).join(":"), ratio: 1 - ms / 86400000 };
 }
 
-const STEPS = ["Connexion au réseau", "Calcul du bloc", "Validation", "USDT ajoutés"];
+type Labels = { s1: string; s2: string; s3: string; s4: string; done: string; nextAt: string; inProgress: string; ready: string };
 
-export default function MineFx({ doneToday, mining = false }: { doneToday: boolean; mining?: boolean }) {
+export default function MineFx({ doneToday, mining = false, labels }: { doneToday: boolean; mining?: boolean; labels: Labels }) {
   const [t, setT] = useState({ text: "", ratio: 0 });
   const [step, setStep] = useState(0);
+  const STEPS = [labels.s1, labels.s2, labels.s3, labels.s4];
 
   useEffect(() => {
     if (!doneToday) return;
@@ -26,7 +27,6 @@ export default function MineFx({ doneToday, mining = false }: { doneToday: boole
     return () => clearInterval(id);
   }, [doneToday]);
 
-  // Étapes de minage affichées une à une pendant l'envoi
   useEffect(() => {
     if (!mining) { setStep(0); return; }
     setStep(1);
@@ -75,13 +75,13 @@ export default function MineFx({ doneToday, mining = false }: { doneToday: boole
 
       {doneToday ? (
         <>
-          <p className={s.title}>Minage terminé</p>
+          <p className={s.title}>{labels.done}</p>
           <p className={s.countdown}>{t.text}</p>
           <div className={s.track}><div className={s.fill} style={{ width: `${Math.round(t.ratio * 100)}%` }} /></div>
-          <p className={s.text}>Le prochain minage sera disponible à minuit (UTC).</p>
+          <p className={s.text}>{labels.nextAt}</p>
         </>
       ) : (
-        <p className={s.title}>{mining ? "Minage en cours…" : "Prêt à miner"}</p>
+        <p className={s.title}>{mining ? labels.inProgress : labels.ready}</p>
       )}
     </div>
   );

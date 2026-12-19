@@ -1,6 +1,8 @@
-// Formations publiées, visibles par les membres.
+// Formations publiées, visibles par les membres. Traduit.
 import InfoPage, { Note } from "../components/InfoPage";
 import { createClient } from "@/lib/supabase/server";
+import { getLocale } from "@/i18n/server";
+import { translate } from "@/i18n/dict";
 import s from "./formations.module.css";
 
 type F = {
@@ -9,6 +11,8 @@ type F = {
 };
 
 export default async function Formations() {
+  const locale = await getLocale();
+  const t = (k: string) => translate(locale, k);
   const supabase = await createClient();
   const { data } = await supabase
     .from("formations")
@@ -18,8 +22,8 @@ export default async function Formations() {
   const list = (data ?? []) as F[];
 
   return (
-    <InfoPage title="Formations" icon="book" eyebrow="Apprendre">
-      {list.length === 0 && <Note>Les formations seront publiées ici très bientôt.</Note>}
+    <InfoPage title={t("fo.title")} icon="book" eyebrow={t("fo.eyebrow")}>
+      {list.length === 0 && <Note>{t("fo.empty")}</Note>}
       {list.map((f) => (
         <article key={f.id} className={s.card}>
           {f.image_url && <img src={f.image_url} alt="" className={s.img} loading="lazy" />}
@@ -28,7 +32,7 @@ export default async function Formations() {
             <h2 className={s.title}>{f.title}</h2>
             {f.description && <p className={s.desc}>{f.description}</p>}
             {f.resource_url && (
-              <a href={f.resource_url} target="_blank" rel="noopener noreferrer" className={s.btn}>Accéder à la ressource</a>
+              <a href={f.resource_url} target="_blank" rel="noopener noreferrer" className={s.btn}>{t("fo.open")}</a>
             )}
           </div>
         </article>

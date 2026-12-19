@@ -3,11 +3,12 @@
 import { useRef, useState, useEffect } from "react";
 import { mine } from "./actions";
 import MineFx from "./MineFx";
-import s from "./minefx.module.css";
 
 const ANIM_MS = 4000;
 
-export default function MineButton() {
+type Labels = { s1: string; s2: string; s3: string; s4: string; done: string; nextAt: string; inProgress: string; ready: string };
+
+export default function MineButton({ labels }: { labels: Labels & { button: string; busy: string } }) {
   const [busy, setBusy] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -18,13 +19,12 @@ export default function MineButton() {
     e.preventDefault();
     if (busy) return;
     setBusy(true);
-    // L'animation joue d'abord, puis le minage part vers le serveur
     timer.current = setTimeout(() => formRef.current?.requestSubmit(), ANIM_MS);
   }
 
   return (
     <>
-      <MineFx doneToday={false} mining={busy} />
+      <MineFx doneToday={false} mining={busy} labels={labels} />
       <form ref={formRef} action={mine} style={{ width: "100%", display: "flex", justifyContent: "center" }}>
         <button
           type="button"
@@ -34,7 +34,7 @@ export default function MineButton() {
             background: "linear-gradient(120deg, #0b1b3a, #12285a)", color: "#f3e1a6", fontSize: 16, fontWeight: 800,
             boxShadow: "0 10px 30px rgba(11,27,58,.35)", opacity: busy ? .7 : 1 }}
         >
-          {busy ? "Minage en cours…" : "Miner maintenant"}
+          {busy ? labels.busy : labels.button}
         </button>
       </form>
     </>
