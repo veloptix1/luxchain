@@ -9,6 +9,10 @@ export default async function Support() {
 
   return (
     <InfoPage title="Support" icon="support" eyebrow="Aide">
+      <Card title="Mes tickets">
+        <Para>Ouvrez un ticket : le support vous répond directement dans l’application.</Para>
+        <ButtonLink href="/support/tickets" icon="support">Ouvrir un ticket</ButtonLink>
+      </Card>
       <Card title="Besoin d’aide ?">
         <Para>Une question sur votre paiement, votre activation ou votre réseau ? Contactez-nous.</Para>
         {s.support_horaires && <Para>Disponibilité : {s.support_horaires}</Para>}
