@@ -1,13 +1,11 @@
 "use client";
-// Paiement par wallet : si on est dans le navigateur d'un wallet, connexion directe.
-// Sinon, liste des wallets à ouvrir sur le téléphone (WalletConnect), puis paiement.
+// Paiement par wallet : connexion (navigateur wallet ou WalletConnect), montant saisi par le membre, envoi.
 import { useEffect, useState } from "react";
 import {
   useAccount, useConnect, useDisconnect, useChainId, useSwitchChain,
   useSendTransaction, useWriteContract,
 } from "wagmi";
 import { parseEther, parseUnits, isAddress, erc20Abi } from "viem";
-import { createQuote } from "./quotes";
 import s from "./wallet.module.css";
 
 type Chain = { id: number; label: string; token?: `0x${string}`; decimals: number };
@@ -26,17 +24,12 @@ function resolve(code: string, network: string): Chain | null {
   return null;
 }
 
-const WALLETS = [
-  { key: "trust", name: "Trust Wallet" },
-  { key: "tokenpocket", name: "TokenPocket" },
-  { key: "metamask", name: "MetaMask" },
-  { key: "other", name: "Autre wallet (QR code)" },
-];
+const WALLETS = ["Trust Wallet", "TokenPocket", "MetaMask", "Autre wallet (QR code)"];
 
 export default function WalletPay({
-  currencyId, code, network, getAddress, onHash,
+  code, network, getAddress, onHash,
 }: {
-  currencyId: string;
+  currencyId?: string;
   code: string;
   network: string;
   getAddress: () => Promise<string | null>;
@@ -51,6 +44,7 @@ export default function WalletPay({
   const { sendTransactionAsync } = useSendTransaction();
   const { writeContractAsync } = useWriteContract();
 
+  const [amount, setAmount] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [inWalletBrowser, setInWalletBrowser] = useState(false);
@@ -78,10 +72,13 @@ export default function WalletPay({
 
   async function pay() {
     setErr("");
+    const value = amount.replace(",", ".").trim();
+    if (!/^\d+(\.\d+)?$/.test(value) || Number(value) <= 0) {
+      setErr("Entrez le montant envoyé, par exemple 5 ou 5.5.");
+      return;
+    }
     setBusy(true);
     try {
-      const q = await createQuote(currencyId);
-      if (!q.ok) throw new Error(q.error);
       const to = await getAddress();
       if (!to || !isAddress(to)) throw new Error("Adresse de réception indisponible.");
       if (chainId !== chain!.id) await switchChainAsync({ chainId: chain!.id });
@@ -89,10 +86,10 @@ export default function WalletPay({
       const hash = chain!.token
         ? await writeContractAsync({
             address: chain!.token, abi: erc20Abi, functionName: "transfer",
-            args: [to, parseUnits(q.amount, chain!.decimals)], chainId: chain!.id,
+            args: [to, parseUnits(value, chain!.decimals)], chainId: chain!.id,
           })
         : await sendTransactionAsync({
-            to: to as `0x${string}`, value: parseEther(q.amount), chainId: chain!.id,
+            to: to as `0x${string}`, value: parseEther(value), chainId: chain!.id,
           });
       onHash(hash);
     } catch (e) {
@@ -117,9 +114,9 @@ export default function WalletPay({
             <>
               <span className={s.hint}>Choisissez votre wallet. Il s’ouvrira sur votre téléphone pour valider la connexion.</span>
               <div className={s.wallets}>
-                {WALLETS.map((w) => (
-                  <button key={w.key} type="button" className={s.walletBtn} onClick={() => connectWith("wc")} disabled={connecting}>
-                    {connecting ? "Connexion…" : w.name}
+                {WALLETS.map((name) => (
+                  <button key={name} type="button" className={s.walletBtn} onClick={() => connectWith("wc")} disabled={connecting}>
+                    {connecting ? "Connexion…" : name}
                   </button>
                 ))}
               </div>
@@ -137,10 +134,20 @@ export default function WalletPay({
         <>
           <span className={s.connected}>Connecté : {wallet?.slice(0, 6)}…{wallet?.slice(-4)}</span>
           <button type="button" className={s.link} onClick={() => disconnect()}>Changer de wallet</button>
+          <label htmlFor="amt" className={s.hint}>Montant envoyé ({chain.label})</label>
+          <input
+            id="amt"
+            className={s.input}
+            inputMode="decimal"
+            placeholder="ex. 5"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+            autoComplete="off"
+          />
           <button type="button" className={s.payBtn} onClick={pay} disabled={busy}>
-            {busy ? "Confirmez dans votre wallet…" : `Payer en ${chain.label}`}
+            {busy ? "Confirmez dans votre wallet…" : `Envoyer en ${chain.label}`}
           </button>
-          <span className={s.hint}>Le montant exact est proposé dans votre wallet. Le hash se remplit ensuite.</span>
+          <span className={s.hint}>Le hash se remplit ensuite. Il reste à valider le paiement.</span>
         </>
       )}
 
