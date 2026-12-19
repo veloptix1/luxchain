@@ -1,21 +1,28 @@
-// Page de retrait : solde, règles (minimum, frais), formulaire et demandes en cours.
+// Retrait : solde, règles (minimum, frais), demande et historique. Traduit, compatible mode sombre.
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { getLocale } from "@/i18n/server";
+import { translate } from "@/i18n/dict";
 import InfoPage, { Card } from "../components/InfoPage";
 import { requestWithdrawal } from "./actions";
 import s from "./retrait.module.css";
 
 type Props = { searchParams: Promise<{ ok?: string; err?: string }> };
 
-const money = (v: number | string) =>
-  Number(v).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-const STATUS: Record<string, string> = {
-  pending: "En attente", approved: "Validé", paid: "Payé", rejected: "Refusé",
-};
+const LOCALE: Record<string, string> = { fr: "fr-FR", en: "en-US", ar: "ar", es: "es-ES" };
 
 export default async function Retrait({ searchParams }: Props) {
   const sp = await searchParams;
+  const locale = await getLocale();
+  const t = (k: string) => translate(locale, k);
+  const nf = LOCALE[locale] ?? "fr-FR";
+  const money = (v: number | string) =>
+    Number(v).toLocaleString(nf, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const STATUS: Record<string, string> = {
+    pending: t("wd.pending"), approved: t("wd.approved"), paid: t("wd.paid"), rejected: t("wd.rejected"),
+  };
+
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/connexion");
@@ -35,41 +42,40 @@ export default async function Retrait({ searchParams }: Props) {
     .eq("is_active", true).order("sort_order");
 
   const { data: demandes } = await supabase
-    .from("withdrawals").select("id, amount, fee, net, status, created_at")
+    .from("withdrawals").select("id, amount, net, status, created_at")
     .eq("user_id", user.id).order("created_at", { ascending: false }).limit(10);
 
   const balance = Number(me.balance ?? 0);
 
   return (
-    <InfoPage title="Retrait" icon="coins" eyebrow="Retirer mes gains">
+    <InfoPage title={t("wd.title")} icon="coins" eyebrow={t("wd.eyebrow")}>
       {sp.ok && <p className={s.ok} role="status">{sp.ok}</p>}
       {sp.err && <p className={s.err} role="alert">{sp.err}</p>}
 
       <section className={s.card}>
-        <span className={s.ruleLabel}>Solde disponible</span>
+        <span className={s.ruleLabel}>{t("wd.balance")}</span>
         <div className={s.solde}><span>$</span>{money(balance)}</div>
         <div className={s.rules}>
           <div className={s.rule}>
-            <span className={s.ruleLabel}>Minimum</span>
+            <span className={s.ruleLabel}>{t("wd.minimum")}</span>
             <span className={s.ruleValue}>{money(min)} $</span>
           </div>
           <div className={s.rule}>
-            <span className={s.ruleLabel}>Frais</span>
+            <span className={s.ruleLabel}>{t("wd.fees")}</span>
             <span className={s.ruleValue}>{fee} %</span>
           </div>
         </div>
-        <p className={s.hint}>Les frais sont déduits du montant demandé. Vous recevez le montant moins les frais.</p>
+        <p className={s.hint}>{t("wd.fees_text")}</p>
       </section>
 
       <section className={s.card}>
-        <h2 style={{ fontSize: 16, fontWeight: 800, color: "#0b1b3a" }}>Demande de retrait</h2>
-
+        <h2 className={s.title}>{t("wd.request")}</h2>
         {balance < min ? (
-          <p className={s.warn}>Votre solde est inférieur au minimum de {money(min)} $. Continuez à gagner pour pouvoir retirer.</p>
+          <p className={s.warn}>{t("wd.below_min")} {money(min)} $.</p>
         ) : (
-          <form action={requestWithdrawal} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <form action={requestWithdrawal} className={s.form}>
             <label className={s.field}>
-              Devise à recevoir
+              {t("wd.currency")}
               <select className={s.select} name="currency" required defaultValue={currencies?.[0]?.id}>
                 {(currencies ?? []).map((c: any) => (
                   <option key={c.id} value={c.id}>{c.name} · {c.network}</option>
@@ -77,28 +83,28 @@ export default async function Retrait({ searchParams }: Props) {
               </select>
             </label>
             <label className={s.field}>
-              Votre adresse de réception
-              <input className={s.input} name="address" required autoComplete="off" spellCheck={false} placeholder="Adresse de votre portefeuille" />
-              <span className={s.hint}>Vérifiez-la attentivement : un envoi vers une mauvaise adresse ou un mauvais réseau ne peut pas être annulé.</span>
+              {t("wd.address")}
+              <input className={s.input} name="address" required autoComplete="off" spellCheck={false} placeholder={t("wd.address_ph")} />
+              <span className={s.hint}>{t("wd.address_warn")}</span>
             </label>
             <label className={s.field}>
-              Montant demandé ($)
-              <input className={s.input} name="amount" inputMode="decimal" required placeholder={`Minimum ${money(min)}`} />
-              <span className={s.hint}>Vous recevrez ce montant moins {fee} % de frais.</span>
+              {t("wd.amount")}
+              <input className={s.input} name="amount" inputMode="decimal" required placeholder={`${t("wd.minimum")} ${money(min)}`} />
+              <span className={s.hint}>{t("wd.amount_hint")} {fee} %.</span>
             </label>
-            <button type="submit" className={s.btn}>Demander le retrait</button>
+            <button type="submit" className={s.btn}>{t("wd.submit")}</button>
           </form>
         )}
       </section>
 
       {(demandes ?? []).length > 0 && (
-        <Card title="Mes demandes récentes">
+        <Card title={t("wd.recent")}>
           {(demandes ?? []).map((d: any) => (
-            <div key={d.id} style={{ display: "flex", justifyContent: "space-between", gap: 10, padding: "10px 0", borderBottom: "1px solid #e4e8f0" }}>
-              <span style={{ fontSize: 14, fontWeight: 700, color: "#0b1b3a" }}>
-                {money(d.amount)} $ <span style={{ fontWeight: 500, color: "#64748b" }}>(reçu {money(d.net)} $)</span>
+            <div key={d.id} className={s.row}>
+              <span className={s.rowText}>
+                {money(d.amount)} $ <span className={s.muted}>({t("wd.received")} {money(d.net)} $)</span>
               </span>
-              <span style={{ fontSize: 12, fontWeight: 700, color: "#64748b" }}>{STATUS[d.status] ?? d.status}</span>
+              <span className={s.status}>{STATUS[d.status] ?? d.status}</span>
             </div>
           ))}
         </Card>
