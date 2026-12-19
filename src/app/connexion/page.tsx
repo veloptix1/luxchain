@@ -2,12 +2,14 @@
 
 import { useState, FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { useT } from "@/i18n/useT";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 export default function Connexion() {
   const router = useRouter();
   const supabase = createClient();
+  const t = useT();
   
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -26,7 +28,7 @@ export default function Connexion() {
     });
 
     if (error) {
-      setError("Identifiants incorrects. Vérifiez votre e-mail et mot de passe.");
+      setError(t("cx.bad"));
       setLoading(false);
     } else {
       window.location.href = "/dashboard";
@@ -154,7 +156,7 @@ export default function Connexion() {
           </svg>
         </div>
         <div className="sp-word">Lux<i>Chain</i></div>
-        <div className="sp-tag">Heureux de vous revoir</div>
+        <div className="sp-tag">{t("cx.splash")}</div>
         <div className="sp-bar"><i></i></div>
       </div>
 
@@ -172,56 +174,56 @@ export default function Connexion() {
             <span className="word">Lux<i>Chain</i></span>
           </a>
           <div className="pitch">
-            <p className="headline">Connectez-vous à votre espace sécurisé.</p>
-            <p className="lead">Gérez vos fonds, suivez vos transactions et accédez à tous vos services en un clic.</p>
+            <p className="headline">{t("cx.headline")}</p>
+            <p className="lead">{t("cx.lead")}</p>
             <ul className="points">
-              <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Accès instantané à votre tableau de bord</li>
-              <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Sécurité de niveau bancaire (AES-256)</li>
-              <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Support disponible 24/7</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>{t("cx.p1")}</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>{t("cx.p2")}</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>{t("cx.p3")}</li>
             </ul>
           </div>
-          <p className="brand-foot">© 2026 LuxChain. Tous droits réservés.</p>
+          <p className="brand-foot">© 2026 LuxChain. {t("cx.rights")}</p>
         </aside>
 
         <main className="panel">
           <div className="wrap">
             <form onSubmit={handleLogin} noValidate>
-              <h1 className="t">Connexion</h1>
-              <p className="sub">Ravi de vous revoir. Entrez vos identifiants.</p>
+              <h1 className="t">{t("cx.title")}</h1>
+              <p className="sub">{t("cx.sub")}</p>
 
               {error && <div className="banner show">{error}</div>}
 
               <div className="field">
-                <label htmlFor="email">Adresse e-mail</label>
+                <label htmlFor="email">{t("cx.email")}</label>
                 <input className="ctl" id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="vous@exemple.com" required />
               </div>
 
               <div className="field">
-                <label htmlFor="password">Mot de passe</label>
+                <label htmlFor="password">{t("cx.password")}</label>
                 <div className="pw">
-                  <input className="ctl" id="password" type={showPw ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Votre mot de passe" required />
-                  <button type="button" onClick={() => setShowPw(!showPw)}>{showPw ? "Masquer" : "Afficher"}</button>
+                  <input className="ctl" id="password" type={showPw ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t("cx.password_ph")} required />
+                  <button type="button" onClick={() => setShowPw(!showPw)}>{showPw ? t("cx.hide") : t("cx.show")}</button>
                 </div>
               </div>
 
               <div className="flex-between">
                 <label className="check">
                   <input type="checkbox" />
-                  <span>Se souvenir de moi</span>
+                  <span>{t("cx.remember")}</span>
                 </label>
-                <a href="#" className="forgot">Mot de passe oublié ?</a>
+                <a href="#" className="forgot">{t("cx.forgot")}</a>
               </div>
 
               <div className="actions">
                 <button type="submit" disabled={loading} className="btn btn-primary">
-                  {loading ? "Connexion..." : "Se connecter"}
+                  {loading ? t("cx.loading") : t("cx.submit")}
                 </button>
               </div>
 
-              <p className="register-link">Nouveau sur LuxChain ? <Link href="/inscription">Créer un compte</Link></p>
+              <p className="register-link">{t("cx.new")} <Link href="/inscription">{t("cx.create")}</Link></p>
               <p className="secure">
                 <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-                Connexion 100% sécurisée et chiffrée.
+                {t("cx.secure")}
               </p>
             </form>
           </div>

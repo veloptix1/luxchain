@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useRouter, useSearchParams } from "next/navigation";
 import { countriesFor, countryGroups, searchGroups } from "@/i18n/countries";
 import { COOKIE, LOCALES, type Locale } from "@/i18n/locales";
+import { translate } from "@/i18n/dict";
 
 // Liste des 54 pays d'Afrique
 
@@ -23,6 +24,7 @@ function RegisterForm() {
     const v = document.cookie.split("; ").find((c) => c.startsWith(COOKIE + "="))?.split("=")[1];
     if (v && (LOCALES as readonly string[]).includes(v)) setLocale(v as Locale);
   }, []);
+  const t = (k: string) => translate(locale, k);
   const COUNTRIES = countriesFor(locale);
   const [q, setQ] = useState("");
   const GROUPS = searchGroups(countryGroups(locale), q);
@@ -36,7 +38,7 @@ function RegisterForm() {
   const handleRegister = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!selectedCountry) {
-      setError("Veuillez sélectionner votre pays.");
+      setError(t("rg.pick_country"));
       return;
     }
     
@@ -186,7 +188,7 @@ function RegisterForm() {
           </svg>
         </div>
         <div className="sp-word">Lux<i>Chain</i></div>
-        <div className="sp-tag">Votre compte, en toute sécurité</div>
+        <div className="sp-tag">{t("rg.splash")}</div>
         <div className="sp-bar"><i></i></div>
       </div>
 
@@ -204,42 +206,42 @@ function RegisterForm() {
             <span className="word">Lux<i>Chain</i></span>
           </a>
           <div className="pitch">
-            <p className="headline">Votre compte LuxChain est prêt en moins de deux minutes.</p>
-            <p className="lead">Inscrivez-vous gratuitement et accédez à tout depuis votre téléphone, où que vous soyez en Afrique.</p>
+            <p className="headline">{t("rg.headline")}</p>
+            <p className="lead">{t("rg.lead")}</p>
             <ul className="points">
-              <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Inscription gratuite, sans engagement</li>
-              <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Mot de passe jamais partagé, données protégées</li>
-              <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Disponible dans les 54 pays d’Afrique</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>{t("rg.p1")}</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>{t("rg.p2")}</li>
+              <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>{t("rg.p3")}</li>
             </ul>
           </div>
-          <p className="brand-foot">© 2026 LuxChain. Tous droits réservés.</p>
+          <p className="brand-foot">© 2026 LuxChain. {t("cx.rights")}</p>
         </aside>
 
         <main className="panel">
           <div className="wrap">
             <form onSubmit={handleRegister} noValidate>
         <ReferralCapture />
-              <h1 className="t">Créer votre compte</h1>
-              <p className="sub">Commençons par vos informations personnelles.</p>
+              <h1 className="t">{t("rg.title")}</h1>
+              <p className="sub">{t("rg.sub")}</p>
 
               {error && <div className="banner show">{error}</div>}
 
               <div className="field">
-                <label htmlFor="fullName">Nom d’utilisateur</label>
+                <label htmlFor="fullName">{t("rg.username")}</label>
                 <input className="ctl" id="fullName" name="fullName" type="text" placeholder="Ex. kofi_mensah" required />
               </div>
 
               <div className="field">
-                <label htmlFor="email">Adresse e-mail</label>
+                <label htmlFor="email">{t("rg.email")}</label>
                 <input className="ctl" id="email" name="email" type="email" placeholder="vous@exemple.com" required />
               </div>
 
               <div className="field">
-                <label htmlFor="country">Pays</label>
+                <label htmlFor="country">{t("rg.country")}</label>
                 <input
                   type="search"
                   className="ctl"
-                  placeholder="Rechercher un pays ou un indicatif"
+                  placeholder={t("rg.search")}
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   style={{ marginBottom: 8 }}
@@ -254,7 +256,7 @@ function RegisterForm() {
                     if (c) setSelectedCountry(c);
                   }}
                 >
-                  <option value="" disabled>Sélectionnez votre pays</option>
+                  <option value="" disabled>{t("rg.select")}</option>
                   {GROUPS.map((g) => (
                     <optgroup key={g.key} label={g.label}>
                       {g.items.map((c) => (
@@ -266,7 +268,7 @@ function RegisterForm() {
               </div>
 
               <div className="field">
-                <label htmlFor="phone">Numéro de téléphone</label>
+                <label htmlFor="phone">{t("rg.phone")}</label>
                 <div className="flex rounded-lg overflow-hidden border border-[#D5DAE3]">
                   <span className="bg-[#EEF0F5] px-3 py-3 text-sm font-bold text-black border-r border-[#D5DAE3]">{selectedCountry ? selectedCountry.dial : "+--"}</span>
                   <input className="flex-1 p-3 outline-none text-black" id="phone" name="phone" type="tel" placeholder="90 00 00 00" required />
@@ -274,28 +276,28 @@ function RegisterForm() {
               </div>
 
               <div className="field">
-                <label htmlFor="password">Mot de passe</label>
+                <label htmlFor="password">{t("rg.password")}</label>
                 <div className="pw">
-                  <input className="ctl" id="password" name="password" type={showPw ? "text" : "password"} placeholder="8 caractères minimum" required />
-                  <button type="button" onClick={() => setShowPw(!showPw)}>{showPw ? "Masquer" : "Afficher"}</button>
+                  <input className="ctl" id="password" name="password" type={showPw ? "text" : "password"} placeholder={t("rg.pw_ph")} required />
+                  <button type="button" onClick={() => setShowPw(!showPw)}>{showPw ? t("cx.hide") : t("cx.show")}</button>
                 </div>
               </div>
 
               <div className="field">
-                <label htmlFor="ref">Code de parrainage (facultatif)</label>
+                <label htmlFor="ref">{t("rg.ref")}</label>
                 <input className="ctl" id="ref" name="referralCode" type="text" value={referralCode} onChange={(e) => setReferralCode(e.target.value)} placeholder="Ex. KOFI2026" />
               </div>
 
               <div className="actions">
                 <button type="submit" disabled={loading} className="btn btn-primary">
-                  {loading ? "Création..." : "Créer mon compte"}
+                  {loading ? t("rg.loading") : t("rg.submit")}
                 </button>
               </div>
 
-              <p className="login">Vous avez déjà un compte ? <a href="/connexion">Se connecter</a></p>
+              <p className="login">{t("rg.have")} <a href="/connexion">{t("rg.login")}</a></p>
               <p className="secure">
                 <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-                Connexion sécurisée. Vos données restent confidentielles.
+                {t("rg.secure")}
               </p>
             </form>
           </div>
