@@ -4,6 +4,14 @@ import type { Locale } from "./locales";
 type Dict = Record<string, string>;
 
 const FR: Dict = {
+  "notif.title": "Notifications",
+  "notif.eyebrow": "Messages de LuxChain",
+  "notif.annonce": "Annonce",
+  "notif.info": "Information",
+  "notif.succes": "Succès",
+  "notif.alerte": "Alerte",
+  "notif.failed": "Les notifications ne peuvent pas être chargées pour le moment. Réessayez dans un instant.",
+  "notif.empty": "Aucune notification pour le moment.",
   "gp.title": "Gagner plus",
   "gp.eyebrow": "Vos revenus",
   "gp.referral": "Parrainage (à l’activation)",
@@ -134,6 +142,14 @@ const FR: Dict = {
 };
 
 const EN: Dict = {
+  "notif.title": "Notifications",
+  "notif.eyebrow": "Messages from LuxChain",
+  "notif.annonce": "Announcement",
+  "notif.info": "Information",
+  "notif.succes": "Success",
+  "notif.alerte": "Alert",
+  "notif.failed": "Notifications cannot be loaded right now. Please try again shortly.",
+  "notif.empty": "No notifications yet.",
   "gp.title": "Earn more",
   "gp.eyebrow": "Your income",
   "gp.referral": "Referral (at activation)",
@@ -264,6 +280,14 @@ const EN: Dict = {
 };
 
 const AR: Dict = {
+  "notif.title": "الإشعارات",
+  "notif.eyebrow": "رسائل من LuxChain",
+  "notif.annonce": "إعلان",
+  "notif.info": "معلومة",
+  "notif.succes": "نجاح",
+  "notif.alerte": "تنبيه",
+  "notif.failed": "تعذّر تحميل الإشعارات حالياً. حاول مرة أخرى بعد قليل.",
+  "notif.empty": "لا توجد إشعارات حالياً.",
   "gp.title": "اربح أكثر",
   "gp.eyebrow": "أرباحك",
   "gp.referral": "الإحالة (عند التفعيل)",
@@ -394,6 +418,14 @@ const AR: Dict = {
 };
 
 const ES: Dict = {
+  "notif.title": "Notificaciones",
+  "notif.eyebrow": "Mensajes de LuxChain",
+  "notif.annonce": "Anuncio",
+  "notif.info": "Información",
+  "notif.succes": "Éxito",
+  "notif.alerte": "Alerta",
+  "notif.failed": "Las notificaciones no se pueden cargar ahora. Inténtalo de nuevo en un momento.",
+  "notif.empty": "Aún no hay notificaciones.",
   "gp.title": "Gana más",
   "gp.eyebrow": "Tus ingresos",
   "gp.referral": "Referidos (al activarse)",
