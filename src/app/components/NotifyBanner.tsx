@@ -10,6 +10,7 @@ export default async function NotifyBanner() {
     .from("notifications")
     .select("id, title, body, kind")
     .eq("show_banner", true)
+    .is("user_id", null)
     .order("created_at", { ascending: false })
     .limit(1);
   const n = data?.[0];
