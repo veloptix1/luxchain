@@ -4,6 +4,9 @@ import type { Locale } from "./locales";
 type Dict = Record<string, string>;
 
 const FR: Dict = {
+  "nav.theme": "Thème",
+  "theme.light": "Clair",
+  "theme.dark": "Sombre",
   "inv.title": "Inviter",
   "inv.eyebrow": "Parrainage",
   "inv.my_link": "Mon lien de parrainage",
@@ -96,6 +99,9 @@ const FR: Dict = {
 };
 
 const EN: Dict = {
+  "nav.theme": "Theme",
+  "theme.light": "Light",
+  "theme.dark": "Dark",
   "inv.title": "Invite",
   "inv.eyebrow": "Referrals",
   "inv.my_link": "My referral link",
@@ -188,6 +194,9 @@ const EN: Dict = {
 };
 
 const AR: Dict = {
+  "nav.theme": "المظهر",
+  "theme.light": "فاتح",
+  "theme.dark": "داكن",
   "inv.title": "دعوة",
   "inv.eyebrow": "الإحالات",
   "inv.my_link": "رابط الإحالة الخاص بي",
@@ -280,6 +289,9 @@ const AR: Dict = {
 };
 
 const ES: Dict = {
+  "nav.theme": "Tema",
+  "theme.light": "Claro",
+  "theme.dark": "Oscuro",
   "inv.title": "Invitar",
   "inv.eyebrow": "Referidos",
   "inv.my_link": "Mi enlace de referido",

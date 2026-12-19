@@ -7,6 +7,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Icon, { type IconName } from "../components/icons";
 import LangSelect from "../components/LangSelect";
+import ThemeToggle from "../components/ThemeToggle";
 import { useT } from "@/i18n/useT";
 import styles from "./MenuDrawer.module.css";
 
@@ -133,6 +134,7 @@ export default function MenuDrawer({ name, tier, adminSlot }: { name: string; ti
           ))}
         </nav>
 
+        <div className={styles.lang}><ThemeToggle /></div>
         <div className={styles.lang}><LangSelect /></div>
         <div className={styles.foot}>
           {adminSlot}
