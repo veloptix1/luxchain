@@ -15,7 +15,7 @@ export default async function Minage({ searchParams }: Props) {
   if (!user) redirect("/connexion");
 
   const { data } = await supabase.rpc("mining_status");
-  const st = (data ?? {}) as { enabled?: boolean; active?: boolean; done_today?: boolean };
+  const st = (data ?? {}) as { enabled?: boolean; active?: boolean; done_today?: boolean; open_today?: boolean };
 
   return (
     <InfoPage title="Minage" icon="tasks" eyebrow="Quotidien">
@@ -25,6 +25,8 @@ export default async function Minage({ searchParams }: Props) {
       <Card>
         {!st.active ? (
           <Note>Activez votre compte pour accéder au minage.</Note>
+        ) : !st.open_today ? (
+          <Note>Le minage est fermé le samedi et le dimanche. Revenez lundi.</Note>
         ) : !st.enabled ? (
           <Note>Le minage est momentanément indisponible.</Note>
         ) : (
