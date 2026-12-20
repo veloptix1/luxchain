@@ -6,7 +6,7 @@ export type FoundTx = { value: string; decimals: number; confirmations: number; 
 export async function findUsdtTx(receiver: string, hash: string): Promise<FoundTx | null> {
   const key = process.env.BSCSCAN_API_KEY;
   if (!key) throw new Error("BSCSCAN_API_KEY manquante");
-  const url = "https://api.bscscan.com/api?module=account&action=tokentx" +
+  const url = "https://api.etherscan.io/v2/api?chainid=56&module=account&action=tokentx" +
     `&contractaddress=${USDT_BSC}&address=${receiver}&page=1&offset=100&sort=desc&apikey=${key}`;
 
   const res = await fetch(url, { cache: "no-store" });
