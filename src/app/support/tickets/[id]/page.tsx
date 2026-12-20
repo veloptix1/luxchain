@@ -34,7 +34,7 @@ export default async function Ticket({ params, searchParams }: Props) {
       {sp.err && <Note>{sp.err}</Note>}
       <Card title={t("tk.exchanges")}>
         {((msgs ?? []) as M[]).map((m) => (
-          <div key={m.id} style={{ padding: 12, borderRadius: 14, marginBottom: 8, background: m.is_admin ? "#fbf4e2" : "var(--lc-bg, #f4f6fa)" }}>
+          <div key={m.id} style={{ padding: 12, borderRadius: 14, marginBottom: 8, background: m.is_admin ? "#fbf4e2" : "#f4f6fa" }}>
             <div style={{ fontSize: 11, fontWeight: 800, color: "#8a6a22" }}>
               {m.is_admin ? t("tk.support") : t("tk.you")} · {new Date(m.created_at).toLocaleString(nf)}
             </div>
@@ -46,7 +46,7 @@ export default async function Ticket({ params, searchParams }: Props) {
         <Card title={t("tk.reply")}>
           <form action={replyTicket} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             <input type="hidden" name="id" value={tk.id} />
-            <textarea name="body" required maxLength={2000} rows={3} style={{ borderRadius: 12, border: "1.5px solid #e4e8f0", padding: 12, font: "inherit", background: "var(--lc-card, #fff)", color: "var(--lc-text, #0f172a)" }} />
+            <textarea name="body" required maxLength={2000} rows={3} style={{ borderRadius: 12, border: "1.5px solid #e4e8f0", padding: 12, font: "inherit", background: "#fff", color: "#0f172a" }} />
             <button type="submit" style={{ height: 48, borderRadius: 14, border: 0, background: "#0b1b3a", color: "#fff", fontWeight: 800 }}>{t("tk.send")}</button>
           </form>
         </Card>

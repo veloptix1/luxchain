@@ -21,7 +21,7 @@ export default async function GagnerPlus() {
     .from("mining_settings").select("enabled").eq("id", 1).maybeSingle();
 
   const rankRows = (ranks ?? []).filter((r: any) => Number(r.bonus ?? 0) > 0);
-  const row = { display: "flex", justifyContent: "space-between", gap: 10, padding: "8px 0", borderBottom: "1px solid var(--lc-line, #eef2f7)" } as const;
+  const row = { display: "flex", justifyContent: "space-between", gap: 10, padding: "8px 0", borderBottom: "1px solid #eef2f7" } as const;
 
   return (
     <InfoPage title={t("gp.title")} icon="coins" eyebrow={t("gp.eyebrow")}>
