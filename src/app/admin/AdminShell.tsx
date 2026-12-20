@@ -16,6 +16,7 @@ const SECTIONS = [
   { href: "/admin/annuaire", label: "Annuaire" },
   { href: "/admin/notifications", label: "Notifications" },
   { href: "/admin/tickets", label: "Support" },
+  { href: "/admin/transferts", label: "Transferts USDT" },
 ];
 
 type Props = {
