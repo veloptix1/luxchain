@@ -75,7 +75,7 @@ export default async function Profil() {
       <AppNav showAdmin={!!p.is_admin} />
 
       <header className={styles.top}>
-        <MenuDrawer name={name} tier={tier} />
+        <MenuDrawer name={name} tier={tier} avatar={p.avatar_url ?? null} />
         <h1 className={styles.title}>{t("prof.title")}</h1>
         <span />
       </header>

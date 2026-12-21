@@ -12,7 +12,7 @@ import styles from "./MenuDrawer.module.css";
 type Item = { href: string; label: string; icon: IconName };
 type Group = { title: string; items: Item[] };
 
-export default function MenuDrawer({ name, tier, adminSlot }: { name: string; tier: string; adminSlot?: ReactNode }) {
+export default function MenuDrawer({ name, tier, avatar, adminSlot }: { name: string; tier: string; avatar?: string | null; adminSlot?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname() ?? "";
@@ -96,7 +96,11 @@ export default function MenuDrawer({ name, tier, adminSlot }: { name: string; ti
             aria-label={t("menu.label")}
           >
             <div className={styles.head}>
-              <span className={styles.avatar}>{name.charAt(0).toUpperCase()}</span>
+              <span className={styles.avatar}>
+                {avatar
+                  ? <img src={avatar} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }} />
+                  : name.charAt(0).toUpperCase()}
+              </span>
               <div className={styles.who}>
                 <div className={styles.name}>{name}</div>
                 <span className={styles.tier}>{tier}</span>
