@@ -1,4 +1,4 @@
-// Profil : informations du compte, parrainage, aide et déconnexion. Textes traduits.
+// Profil : identité avec photo modifiable, progression de rang, informations, parrainage et aide. Traduit.
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -9,6 +9,7 @@ import Icon, { type IconName } from "../components/icons";
 import MenuDrawer from "../dashboard/MenuDrawer";
 import ReferralActions from "../dashboard/ReferralActions";
 import { rankFor } from "@/lib/rank";
+import AvatarUploader from "./AvatarUploader";
 import styles from "./profil.module.css";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://luxchain-prod.vercel.app";
@@ -29,9 +30,19 @@ export default async function Profil() {
   const { data: p } = await supabase.from("profiles").select("*").eq("id", user.id).single();
   if (!p?.is_active) redirect("/activer");
 
-  const { data: ranksRaw } = await supabase.from("ranks").select("name, referrals_required").order("level");
+  const { data: ranksRaw } = await supabase
+    .from("ranks").select("name, referrals_required").order("level");
+  const ranks = (ranksRaw ?? []) as { name: string; referrals_required: number }[];
   const direct = Number(p.direct_referrals_count ?? 0);
-  const tier: string = rankFor(ranksRaw, direct) ?? p.current_tier ?? "Bronze";
+  const tier: string = rankFor(ranks, direct) ?? p.current_tier ?? "Bronze";
+
+  // Progression vers le rang suivant
+  const currentReq = Number(ranks.find((r) => r.name === tier)?.referrals_required ?? 0);
+  const next = ranks.find((r) => Number(r.referrals_required) > direct);
+  const nextReq = next ? Number(next.referrals_required) : currentReq;
+  const span = Math.max(1, nextReq - currentReq);
+  const pct = next ? Math.min(100, Math.round(((direct - currentReq) / span) * 100)) : 100;
+  const restant = next ? nextReq - direct : 0;
 
   const name: string = p.full_name || user.email?.split("@")[0] || t("nav.user");
   const code: string = p.referral_code || "LUXCHAIN";
@@ -56,6 +67,9 @@ export default async function Profil() {
     { href: "/confidentialite", label: t("prof.privacy"), icon: "shield" },
   ];
 
+  const R = 58;
+  const C = 2 * Math.PI * R;
+
   return (
     <div className={styles.page}>
       <AppNav showAdmin={!!p.is_admin} />
@@ -68,14 +82,44 @@ export default async function Profil() {
 
       <main className={styles.content}>
         <section className={styles.hero}>
-          <span className={styles.avatar}>{name.charAt(0).toUpperCase()}</span>
-          <div>
+          <AvatarUploader name={name} current={p.avatar_url ?? null} />
+          <div className={styles.heroText}>
+            <span className={styles.kicker}>{t("prof.identity")}</span>
             <h2 className={styles.name}>{name}</h2>
             <p className={styles.email}>{user.email}</p>
             <span className={p.is_active ? styles.chipOk : styles.chipBad}>
               {p.is_active ? t("dash.active_account") : t("dash.inactive_account")}
             </span>
           </div>
+        </section>
+
+        <section className={styles.rankCard}>
+          <div className={styles.ring}>
+            <svg viewBox="0 0 140 140" width="140" height="140" aria-hidden="true">
+              <circle cx="70" cy="70" r={R} fill="none" stroke="#eef2f7" strokeWidth="10" />
+              <circle
+                cx="70" cy="70" r={R} fill="none" stroke="url(#gold)" strokeWidth="10"
+                strokeLinecap="round" strokeDasharray={C}
+                strokeDashoffset={C - (C * pct) / 100}
+                transform="rotate(-90 70 70)"
+              />
+              <defs>
+                <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#F3E1A6" />
+                  <stop offset="1" stopColor="#C8A24A" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div className={styles.ringCenter}>
+              <span className={styles.ringTier}>{tier}</span>
+              <span className={styles.ringPct}>{pct}%</span>
+            </div>
+          </div>
+          <p className={styles.rankText}>
+            {next
+              ? `${restant} ${t("prof.to_reach")} ${next.name}`
+              : t("prof.max_rank")}
+          </p>
         </section>
 
         <section className={styles.card}>
