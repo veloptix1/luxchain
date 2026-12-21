@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState, useEffect, FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useT } from "@/i18n/useT";
 import { useRouter } from "next/navigation";
@@ -16,6 +16,15 @@ export default function Connexion() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [showPw, setShowPw] = useState(false);
+
+  // Vide les champs à chaque affichage, y compris au retour arrière (cache du navigateur)
+  useEffect(() => {
+    setEmail("");
+    setPassword("");
+    const onShow = (e: PageTransitionEvent) => { if (e.persisted) { setEmail(""); setPassword(""); } };
+    window.addEventListener("pageshow", onShow as EventListener);
+    return () => window.removeEventListener("pageshow", onShow as EventListener);
+  }, []);
 
   const handleLogin = async (e: FormEvent) => {
     e.preventDefault();
@@ -187,7 +196,7 @@ export default function Connexion() {
 
         <main className="panel">
           <div className="wrap">
-            <form onSubmit={handleLogin} noValidate>
+            <form onSubmit={handleLogin} noValidate autoComplete="off">
               <h1 className="t">{t("cx.title")}</h1>
               <p className="sub">{t("cx.sub")}</p>
 
@@ -195,13 +204,13 @@ export default function Connexion() {
 
               <div className="field">
                 <label htmlFor="email">{t("cx.email")}</label>
-                <input className="ctl" id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="vous@exemple.com" required />
+                <input className="ctl" id="email" autoComplete="off" name="lc_email_x" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="vous@exemple.com" required />
               </div>
 
               <div className="field">
                 <label htmlFor="password">{t("cx.password")}</label>
                 <div className="pw">
-                  <input className="ctl" id="password" type={showPw ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t("cx.password_ph")} required />
+                  <input className="ctl" id="password" autoComplete="new-password" name="lc_pw_x" type={showPw ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t("cx.password_ph")} required />
                   <button type="button" onClick={() => setShowPw(!showPw)}>{showPw ? t("cx.hide") : t("cx.show")}</button>
                 </div>
               </div>
