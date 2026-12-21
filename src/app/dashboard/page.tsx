@@ -47,7 +47,7 @@ export default async function Dashboard() {
 
       {/* En-tête : burger à gauche, logo au centre, notifications à droite */}
       <header className={styles.header}>
-        <MenuDrawer name={fullName} tier={currentTier} />
+        <MenuDrawer name={fullName} tier={currentTier} avatar={profile?.avatar_url ?? null} />
 
         <Link href="/dashboard" className={styles.brand} aria-label="LuxChain, accueil">
           <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">

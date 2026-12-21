@@ -6,7 +6,6 @@ import { getLocale } from "@/i18n/server";
 import { translate } from "@/i18n/dict";
 import AppNav from "../components/AppNav";
 import Icon, { type IconName } from "../components/icons";
-import MenuDrawer from "../dashboard/MenuDrawer";
 import ReferralActions from "../dashboard/ReferralActions";
 import { rankFor } from "@/lib/rank";
 import AvatarUploader from "./AvatarUploader";
@@ -75,7 +74,9 @@ export default async function Profil() {
       <AppNav showAdmin={!!p.is_admin} />
 
       <header className={styles.top}>
-        <MenuDrawer name={name} tier={tier} avatar={p.avatar_url ?? null} />
+        <Link href="/dashboard" className={styles.back} aria-label={t("nav.home")}>
+          <Icon name="back" size={20} />
+        </Link>
         <h1 className={styles.title}>{t("prof.title")}</h1>
         <span />
       </header>
