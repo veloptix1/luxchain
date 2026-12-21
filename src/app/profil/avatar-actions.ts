@@ -17,7 +17,6 @@ export async function uploadAvatar(fd: FormData): Promise<{ ok: boolean; error?:
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { ok: false, error: "Session expirée. Reconnectez-vous." };
 
-  // Supprime l'ancienne photo, quelle que soit son extension
   const { data: old } = await supabase.storage.from("avatars").list(user.id);
   if (old?.length) {
     await supabase.storage.from("avatars").remove(old.map((f) => `${user.id}/${f.name}`));
