@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin, lisible } from "../shared";
 
-const KEYS = ["support_email", "support_whatsapp", "support_telegram", "support_horaires"];
+const KEYS = ["support_email", "support_whatsapp", "support_telegram", "support_horaires", "link_whatsapp_group", "link_telegram_channel"];
 
 export async function saveSettings(formData: FormData) {
   const { supabase } = await requireAdmin();

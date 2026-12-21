@@ -36,6 +36,14 @@ export default async function Reglages({ searchParams }: Props) {
             Horaires
             <input className={styles.input} name="support_horaires" defaultValue={v.support_horaires ?? ""} placeholder="Lun–Sam, 9h–18h" />
           </label>
+          <label className={styles.field}>
+            Lien du groupe WhatsApp (vide = masqué)
+            <input className={styles.input} name="link_whatsapp_group" defaultValue={v.link_whatsapp_group ?? ""} placeholder="https://chat.whatsapp.com/..." />
+          </label>
+          <label className={styles.field}>
+            Lien du canal Telegram (vide = masqué)
+            <input className={styles.input} name="link_telegram_channel" defaultValue={v.link_telegram_channel ?? ""} placeholder="https://t.me/..." />
+          </label>
           <button type="submit" className={styles.btnPrimary}>Enregistrer</button>
         </form>
       </section>
