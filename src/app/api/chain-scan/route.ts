@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 const USDT_BSC = "0x55d398326f99059fF775485246999027B3197955" as const;
 const TRANSFER = parseAbiItem("event Transfer(address indexed from, address indexed to, uint256 value)");
-const CHUNK = 1000n;
+const CHUNK = BigInt(1000);
 const MAX_CHUNKS = 3;
 
 export async function GET(req: Request) {
@@ -35,12 +35,12 @@ export async function GET(req: Request) {
   const latest = await client.getBlockNumber();
   const { data: st } = await db.from("chain_scan_state").select("last_block")
     .eq("currency_code", "USDT_BEP20").maybeSingle();
-  let from = st?.last_block ? BigInt(st.last_block) + 1n : latest - 500n;
+  let from = st?.last_block ? BigInt(st.last_block) + BigInt(1) : latest - BigInt(500);
 
   let chunks = 0;
   let found = 0;
   for (let i = 0; i < MAX_CHUNKS && from <= latest; i++) {
-    const to = from + CHUNK - 1n < latest ? from + CHUNK - 1n : latest;
+    const to = from + CHUNK - BigInt(1) < latest ? from + CHUNK - BigInt(1) : latest;
 
     const logs = await client.getLogs({
       address: USDT_BSC, event: TRANSFER, args: { to: receiver }, fromBlock: from, toBlock: to,
@@ -71,7 +71,7 @@ export async function GET(req: Request) {
     await db.from("chain_scan_state").upsert({
       currency_code: "USDT_BEP20", last_block: Number(to), updated_at: new Date().toISOString(),
     });
-    from = to + 1n;
+    from = to + BigInt(1);
     chunks++;
   }
 
