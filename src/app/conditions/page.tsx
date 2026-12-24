@@ -1,12 +1,10 @@
-// Conditions d'utilisation de LuxChain. Version à faire relire par un juriste avant publication.
-import InfoPage, { Card, Heading, Para, Note, Items } from "../components/InfoPage";
+// Conditions d'utilisation de LuxChain.
+import InfoPage, { Card, Para, Note, Items } from "../components/InfoPage";
 
 export default function Conditions() {
   return (
     <InfoPage title="Conditions d’utilisation" icon="file" eyebrow="Légal">
-      <Note>
-        Version à faire valider par un professionnel du droit avant publication. Dernière mise à jour : [date].
-      </Note>
+      <Note>Dernière mise à jour : janvier 2027.</Note>
 
       <Card title="1. Présentation">
         <Para>
@@ -14,9 +12,7 @@ export default function Conditions() {
           un minage quotidien, un marché entre membres et des retraits en cryptomonnaies. Ces conditions encadrent
           votre utilisation du service. En créant un compte, vous les acceptez.
         </Para>
-        <Para>
-          Éditeur : [nom juridique de la société], [pays], [adresse]. Contact : [e-mail de support].
-        </Para>
+        <Para>Pour toute question, utilisez le support du site.</Para>
       </Card>
 
       <Card title="2. Admission et compte">
@@ -138,8 +134,8 @@ export default function Conditions() {
 
       <Card title="15. Droit applicable">
         <Para>
-          Ces conditions sont régies par le droit de [pays]. Tout litige sera soumis aux juridictions compétentes de
-          [ville], sous réserve des règles impératives de protection des consommateurs de votre pays de résidence.
+          Ces conditions sont régies par le droit applicable dans le pays de résidence de l'utilisateur, sous réserve
+          des règles impératives de protection des consommateurs. Tout litige est soumis aux juridictions compétentes.
         </Para>
       </Card>
     </InfoPage>
