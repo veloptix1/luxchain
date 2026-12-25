@@ -5,6 +5,7 @@ import { submitPayment } from "./actions";
 import styles from "./activer.module.css";
 import AddressBox from "./AddressBox";
 import WalletPay from "./WalletPay";
+import AutoPay from "./AutoPay";
 import Web3Provider from "./Web3Provider";
 
 export type Currency = {
@@ -14,6 +15,7 @@ export type Currency = {
   network: string;
   memo: string | null;
   explanation: string | null;
+  auto_verify?: boolean;
 };
 
 export type PaymentItem = {
@@ -35,6 +37,7 @@ type Props = { currencies: Currency[]; history: PaymentItem[] };
 function Body({ currencies, history }: Props) {
   const [selectedId, setSelectedId] = useState(currencies[0]?.id ?? "");
   const selected = currencies.find((c) => c.id === selectedId) ?? null;
+  const isAuto = !!selected && (selected.auto_verify === true || selected.code.toUpperCase() === "USDT_BEP20");
 
   const [sheetOpen, setSheetOpen] = useState(false);
   const [hash, setHash] = useState("");
@@ -93,7 +96,14 @@ function Body({ currencies, history }: Props) {
         </div>
       </section>
 
-      {selected && (
+      {selected && isAuto && (
+        <section className={styles.card}>
+          <h2 className={styles.cardTitle}>2. Payez automatiquement</h2>
+          <AutoPay key={`a-${selected.id}`} currencyId={selected.id} />
+        </section>
+      )}
+
+      {selected && !isAuto && (
         <section className={styles.card}>
           <h2 className={styles.cardTitle}>2. Payez à cette adresse</h2>
           {selected.explanation && <p className={styles.explain}>{selected.explanation}</p>}
