@@ -90,6 +90,7 @@ export default function AutoPay({ currencyId }: { currencyId: string }) {
 
   const left = Math.max(0, Math.floor((new Date(req.expires_at).getTime() - now) / 1000));
   const expired = left === 0 && status === "pending";
+  useEffect(() => { if (expired) router.refresh(); }, [expired, router]);
 
   return (
     <div className={s.wallet}>
