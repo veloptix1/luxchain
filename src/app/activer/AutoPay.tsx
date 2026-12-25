@@ -38,14 +38,6 @@ export default function AutoPay({ currencyId }: { currencyId: string }) {
     });
   }, [currencyId, supabase]);
 
-  // 2. Lie le wallet connecté à la demande : c'est ainsi que le serveur reconnaît le payeur
-  useEffect(() => {
-    if (!req || !isConnected || !wallet) return;
-    supabase.rpc("chain_set_sender", { p_request: req.id, p_sender: wallet }).then(({ error }) => {
-      if (error) setErr(error.message);
-    });
-  }, [req?.id, isConnected, wallet, supabase]);
-
   // 3. Suivi du statut et des confirmations
   useEffect(() => {
     if (!req) return;
@@ -81,7 +73,7 @@ export default function AutoPay({ currencyId }: { currencyId: string }) {
         abi: [{ type: "function", name: "transfer", stateMutability: "nonpayable",
           inputs: [{ name: "to", type: "address" }, { name: "value", type: "uint256" }], outputs: [{ type: "bool" }] }],
         functionName: "transfer",
-        args: [to as `0x${string}`, parseUnits(req.amount.toFixed(2), 18)],
+        args: [to as `0x${string}`, parseUnits(req.amount.toFixed(3), 18)],
         chainId: 56,
       });
     } catch (e) {
@@ -102,7 +94,7 @@ export default function AutoPay({ currencyId }: { currencyId: string }) {
   return (
     <div className={s.wallet}>
       <span className={s.hint}>Montant à envoyer</span>
-      <strong className={s.quoteAmt}>{req.amount.toFixed(2)} USDT</strong>
+      <strong className={s.quoteAmt}>{req.amount.toFixed(3)} USDT</strong>
       <span className={s.hint}>Réseau BSC (BEP20). Délai : {Math.floor(left / 60)} min {String(left % 60).padStart(2, "0")} s.</span>
 
       {status === "approved" ? (
@@ -136,7 +128,7 @@ export default function AutoPay({ currencyId }: { currencyId: string }) {
             <>
               <span className={s.connected}>Connecté : {wallet?.slice(0, 6)}…{wallet?.slice(-4)}</span>
               <button type="button" className={s.payBtn} onClick={pay} disabled={busy}>
-                {busy ? "Confirmez dans votre wallet…" : `Payer ${req.amount.toFixed(2)} USDT`}
+                {busy ? "Confirmez dans votre wallet…" : `Payer ${req.amount.toFixed(3)} USDT`}
               </button>
               <button type="button" className={s.link} onClick={() => disconnect()}>Changer de wallet</button>
             </>
