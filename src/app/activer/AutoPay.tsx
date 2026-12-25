@@ -9,6 +9,7 @@ import { revealAddress } from "./actions";
 import s from "./wallet.module.css";
 
 const USDT_BSC = "0x55d398326f99059fF775485246999027B3197955" as const;
+const CONF_REQUIRED = 3;
 
 type Req = { id: string; amount: number; code: string; expires_at: string };
 
@@ -30,7 +31,7 @@ export default function AutoPay({ currencyId }: { currencyId: string }) {
   const { switchChainAsync } = useSwitchChain();
   const { writeContractAsync } = useWriteContract();
 
-  // 1. Demande (montant exact)
+  // 1. Création de la demande (montant exact)
   useEffect(() => {
     supabase.rpc("chain_create_request", { p_currency: currencyId }).then(({ data, error }) => {
       if (error) setErr(error.message);
@@ -38,7 +39,7 @@ export default function AutoPay({ currencyId }: { currencyId: string }) {
     });
   }, [currencyId, supabase]);
 
-  // 3. Suivi du statut et des confirmations
+  // 2. Suivi : statut, confirmations, et déclenchement de la vérification toutes les 10 secondes
   useEffect(() => {
     if (!req) return;
     const tick = async () => {
@@ -50,11 +51,26 @@ export default function AutoPay({ currencyId }: { currencyId: string }) {
       if (t) setConf({ n: t.confirmations });
       if (p?.status === "approved") router.refresh();
     };
+    const check = () => fetch("/api/check-my-payment", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ requestId: req.id }),
+    }).catch(() => null);
+
     tick();
+    check();
     const id = setInterval(tick, 8000);
+    const scan = setInterval(check, 10000);
     const clock = setInterval(() => setNow(Date.now()), 1000);
-    return () => { clearInterval(id); clearInterval(clock); };
+    return () => { clearInterval(id); clearInterval(scan); clearInterval(clock); };
   }, [req?.id, supabase, router]);
+
+  // 3. Délai dépassé : on recharge pour obtenir un nouveau montant
+  const left = req ? Math.max(0, Math.floor((new Date(req.expires_at).getTime() - now) / 1000)) : 1;
+  const expired = !!req && left === 0 && status === "pending";
+  useEffect(() => {
+    if (expired) router.refresh();
+  }, [expired, router]);
 
   async function copyAddress() {
     const a = await revealAddress(currencyId);
@@ -88,10 +104,6 @@ export default function AutoPay({ currencyId }: { currencyId: string }) {
     ? <p className={s.err} role="alert">{err}</p>
     : <p className={s.hint}>Préparation de votre paiement…</p>;
 
-  const left = Math.max(0, Math.floor((new Date(req.expires_at).getTime() - now) / 1000));
-  const expired = left === 0 && status === "pending";
-  useEffect(() => { if (expired) router.refresh(); }, [expired, router]);
-
   return (
     <div className={s.wallet}>
       <span className={s.hint}>Montant à envoyer</span>
@@ -101,10 +113,10 @@ export default function AutoPay({ currencyId }: { currencyId: string }) {
       {status === "approved" ? (
         <span className={s.connected}>Paiement reçu. Votre compte est activé.</span>
       ) : expired ? (
-        <span className={s.err}>Délai dépassé. Rechargez la page pour obtenir une nouvelle demande.</span>
+        <span className={s.err}>Délai dépassé. Une nouvelle demande est en cours de création…</span>
       ) : conf ? (
         <span className={s.hint}>
-          {conf.n >= 12 ? "Paiement confirmé, activation en cours…" : `Paiement détecté. Confirmations : ${conf.n} / 12`}
+          {conf.n >= CONF_REQUIRED ? "Paiement confirmé, activation en cours…" : `Paiement détecté. Confirmations : ${conf.n} / ${CONF_REQUIRED}`}
         </span>
       ) : (
         <span className={s.hint}>En attente de votre paiement. La validation est automatique.</span>
