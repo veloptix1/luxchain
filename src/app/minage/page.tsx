@@ -83,7 +83,7 @@ export default async function Minage({ searchParams }: Props) {
   const plans = (plansData ?? []) as any[];
 
   return (
-    <InfoPage title={t("min.title")} icon="tasks" eyebrow={t("min.eyebrow")} badge={st.boosted ? t("min.boost.badge") : undefined}>
+    <InfoPage title={t("min.title")} icon="tasks" eyebrow={t("min.eyebrow")} >
       {sp.ok && <p className={s.ok} role="status">{sp.ok}</p>}
       {sp.err && <p className={s.err} role="alert">{sp.err}</p>}
 
