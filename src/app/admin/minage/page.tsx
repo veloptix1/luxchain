@@ -1,4 +1,5 @@
-// Minage côté admin : activation, montant par minage, statistiques du jour.
+// Minage côté admin : activation, montant par minage, stats du jour + lien vers boosts.
+import Link from "next/link";
 import AdminShell from "../AdminShell";
 import styles from "../control.module.css";
 import { requireAdmin } from "../shared";
@@ -34,6 +35,14 @@ export default async function AdminMinage({ searchParams }: Props) {
         <h2 className={styles.cardTitle}>Aujourd’hui (UTC)</h2>
         <p className={styles.muted}>Minages effectués : {st.count}</p>
         <p className={styles.muted}>Total distribué : {Number(st.total).toFixed(2)} $</p>
+      </section>
+
+      <section className={styles.card}>
+        <h2 className={styles.cardTitle}>Boosts</h2>
+        <p className={styles.muted}>Gérer les paliers, les taux et les durées.</p>
+        <Link href="/admin/minage/boosts" className={styles.btnPrimary} style={{ display: "inline-block", marginTop: 12 }}>
+          Gérer les paliers de boost →
+        </Link>
       </section>
     </AdminShell>
   );
